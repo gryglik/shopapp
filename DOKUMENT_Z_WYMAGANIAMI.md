@@ -17,10 +17,11 @@ Michał Gryglicki
 # Funkcjonalności krytyczne
 - katalog produktów - **Michał Gryglicki**:
     - dodawanie/usuwanie produktów
-- obsługa zakupu - **Mateusz Woźniak**:
-    - dodawnie/kasowanie pozycji
-    - wystawianie paragonu/faktury
-    - obsługa zwrotów/reklamacji
+- zamówienie produktu z magazynu - **Mateusz Woźniak**:
+    - wysyłanie żądania na magazyn na sklepie
+    - zakup produktu "online" z innego magazynu
+    - sprawdzanie stanu zamówienia (w przygotowaniu / gotowe)
+    - wystawianie potwierdzenia zamówienia, kod odbioru
 - zarządzanie pracownikami(sprzedawcy, magazynierzy, obsługa sklepu) - **Aleksandra Szczypawka**:
     - podgląd grafiku
     - koordynacja zadań
@@ -37,9 +38,10 @@ Michał Gryglicki
 - program lojalnościowy dla klientów
 - automatyczne pobieranie danych z CEIDG podczas wystawiania faktur
 - zgłaszanie urlopu przez pracownika
+- potwierdzenie email zamówienia produktu
 
 # Makieta interfejsu
-![makieta głównego interfejsu](attachments/makieta.png)
+![makieta głównego interfejsu](attachments/makieta_inter.png)
 
 # Technologie
 - Java + Swing/React + MySQL
