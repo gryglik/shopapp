@@ -41,7 +41,7 @@ Michał Gryglicki
 - potwierdzenie email zamówienia produktu
 
 # Makieta interfejsu
-![makieta głównego interfejsu](attachments/makieta_inter.png)
+![makieta głównego interfejsu](attachments/interface_main_page.png)
 
 # Technologie
 - Java + Swing/React + MySQL
