@@ -14,29 +14,49 @@ import javafx.stage.Stage;
 public class LoginMenu {
   public void start(ArrayList<User> users) {
     Stage stage = new Stage();
-    GridPane gridPane = new GridPane();
-    gridPane.setAlignment(Pos.CENTER);
-    gridPane.setHgap(10);
-    gridPane.setVgap(10);
-    gridPane.getStyleClass().add("grid-pane");
+    GridPane gridPane = createGridPane();
+
+    // UI components
     Label usernameLabel = new Label("Login:");
-    usernameLabel.getStyleClass().add("label");
     TextField usernameField = new TextField();
-    usernameField.getStyleClass().add("text-field");
     Label passwordLabel = new Label("Password:");
-    passwordLabel.getStyleClass().add("label");
     PasswordField passwordField = new PasswordField();
-    passwordField.getStyleClass().add("text-field");
     Button loginButton = new Button("Sign in");
-    loginButton.getStyleClass().add("button");
-    Label errorMessage = new Label();
-    errorMessage.getStyleClass().add("error-label");
+    Label errorLabel = new Label();
+
+    // Layout setup
     gridPane.add(usernameLabel, 0, 0);
     gridPane.add(usernameField, 1, 0);
     gridPane.add(passwordLabel, 0, 1);
     gridPane.add(passwordField, 1, 1);
     gridPane.add(loginButton, 1, 2);
-    loginButton.setOnAction(event -> {
+    gridPane.add(errorLabel, 0, 3);
+
+    errorLabel.setVisible(false);
+    errorLabel.getStyleClass().add("error-label");
+
+    // Event handling
+    loginButton.setOnAction(event -> handleLogin(users, usernameField, passwordField, errorLabel, stage));
+
+    // Scene and stage setup
+    Scene loginMenu = new Scene(gridPane, 400, 200);
+    loginMenu.getStylesheets().add(getClass().getResource("stylesheets/login_style.css").toExternalForm());
+    stage.setScene(loginMenu);
+    stage.setResizable(false);
+    stage.show();
+  }
+
+  private GridPane createGridPane() {
+      GridPane gridPane = new GridPane();
+      gridPane.setAlignment(Pos.CENTER);
+      gridPane.setHgap(10);
+      gridPane.setVgap(10);
+      gridPane.getStyleClass().add("grid-pane");
+      return gridPane;
+  }
+
+  private void handleLogin(ArrayList<User> users, TextField usernameField,
+    TextField passwordField, Label errorLabel, Stage stage) {
       String login = usernameField.getText();
       String password = passwordField.getText();
       boolean credentialsFound = false;
@@ -50,16 +70,9 @@ public class LoginMenu {
         }
       }
       if (!credentialsFound){
-        errorMessage.setText("Invalid login/password!");
-        gridPane.add(errorMessage, 1, 3);
+        errorLabel.setText("Invalid login/password!");
         passwordField.clear();
       }
 
-    });
-    Scene loginMenu = new Scene(gridPane, 400, 200);
-    loginMenu.getStylesheets().add(getClass().getResource("stylesheets/login_style.css").toExternalForm());
-    stage.setScene(loginMenu);
-    stage.setResizable(false);
-    stage.show();
-  }
+    }
 }
