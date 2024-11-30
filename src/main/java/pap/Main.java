@@ -1,13 +1,17 @@
 package pap;
-import javax.swing.*;
 
-public class Main {
+import java.util.ArrayList;
+import java.util.Arrays;
+
+import javafx.application.Application;
+import javafx.stage.Stage;
+
+public class Main extends Application {
+  @Override
+    public void start(Stage primaryStage) {
+      ShopApplication.initialize(PublicVariables.users);
+    }
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            JFrame frame = new JFrame("Swing Example");
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.setSize(1200, 800);
-            frame.setVisible(true);
-        });
+        launch(args);
     }
 }
