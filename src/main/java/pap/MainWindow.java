@@ -25,7 +25,8 @@ public class MainWindow {
     topPanel.getMenuButton().setOnAction(event -> { sidePanel.movePane();});
 
     Scene scene = new Scene(root, 800, 600);
-    scene.getStylesheets().add(getClass().getResource("stylesheets/style.css").toExternalForm());
+    scene.getStylesheets().addAll(getClass().getResource("stylesheets/MainStyle.css").toExternalForm(),
+    getClass().getResource("stylesheets/MainWindowStyle.css").toExternalForm());
     stage.setScene(scene);
     stage.show();
   }

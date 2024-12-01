@@ -1,0 +1,15 @@
+.grid-pane {
+  -fx-background-color: rgb(147, 156, 156);
+}
+
+.login-button {
+  -fx-background-color: #4CAF50;
+}
+
+.login-button:hover {
+  -fx-background-color: #459349;
+}
+
+.error-label {
+  -fx-text-fill: red;
+}

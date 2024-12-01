@@ -30,9 +30,9 @@ public class LoginWindow {
     gridPane.add(passwordLabel, 0, 1);
     gridPane.add(passwordField, 1, 1);
     gridPane.add(loginButton, 1, 2);
-    gridPane.add(errorLabel, 0, 3);
+    gridPane.add(errorLabel, 1, 3);
 
-    errorLabel.setVisible(false);
+    loginButton.getStyleClass().add("login-button");
     errorLabel.getStyleClass().add("error-label");
 
     // Event handling
@@ -40,7 +40,8 @@ public class LoginWindow {
 
     // Scene and stage setup
     Scene loginMenu = new Scene(gridPane, 400, 200);
-    loginMenu.getStylesheets().add(getClass().getResource("stylesheets/login_style.css").toExternalForm());
+    loginMenu.getStylesheets().addAll(getClass().getResource("stylesheets/MainStyle.css").toExternalForm(),
+      getClass().getResource("stylesheets/LoginWindowStyle.css").toExternalForm());
     stage.setScene(loginMenu);
     stage.setResizable(false);
     stage.show();
@@ -71,7 +72,6 @@ public class LoginWindow {
       }
       if (!credentialsFound){
         errorLabel.setText("Invalid login/password!");
-        errorLabel.setVisible(true);
         passwordField.clear();
       }
 
