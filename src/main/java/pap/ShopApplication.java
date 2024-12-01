@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class ShopApplication {
   public static void initialize(ArrayList<User> users){
-    LoginMenu loginMenu = new LoginMenu();
+    LoginWindow loginMenu = new LoginWindow();
     loginMenu.start(users);
   }
 }

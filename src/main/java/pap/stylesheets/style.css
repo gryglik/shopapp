@@ -1,0 +1,47 @@
+.button {
+  -fx-background-color: transparent;
+  -fx-text-fill: black;
+  -fx-font-size: 20px;
+  -fx-padding: 5px;
+  -fx-cursor: hand;
+  -fx-border-radius: 1px;
+  -fx-border-width: 2px;
+  -fx-border-color: BLACK;
+}
+
+.button:hover {
+  -fx-text-fill: #919191;
+}
+
+.label {
+  -fx-text-fill: black;
+  -fx-font-size: 16px;
+}
+
+.label-bold {
+  -fx-font-weight: bold;
+}
+
+.welcome-panel {
+  -fx-background-color: rgb(255, 255, 255);
+}
+
+.top-panel {
+  -fx-background-color: rgb(205, 237, 246);
+}
+
+.side-panel {
+  -fx-background-color: rgb(205, 237, 246);
+  -fx-border-color: rgb(226, 226, 226);
+  -fx-border-width: 2px 2px 2px 0;
+  -fx-border-radius: 0 10px 10px 0;
+  -fx-background-radius: 0 10px 10px 0;
+}
+
+.icon-user {
+  -fx-background-color: transparent;
+}
+
+.button-logout:hover {
+  -fx-text-fill: #b80606;
+}

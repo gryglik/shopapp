@@ -11,7 +11,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 
-public class LoginMenu {
+public class LoginWindow {
   public void start(ArrayList<User> users) {
     Stage stage = new Stage();
     GridPane gridPane = createGridPane();
@@ -64,13 +64,14 @@ public class LoginMenu {
         if (login.equals(user.getLogin()) && password.equals(user.getPassword())){
           credentialsFound = !credentialsFound;
           stage.close();
-          MainMenu mainMenu = new MainMenu();
-          mainMenu.start(user);
+          MainWindow mainWindow = new MainWindow();
+          mainWindow.start(user);
           break;
         }
       }
       if (!credentialsFound){
         errorLabel.setText("Invalid login/password!");
+        errorLabel.setVisible(true);
         passwordField.clear();
       }
 

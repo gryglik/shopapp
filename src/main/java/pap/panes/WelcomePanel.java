@@ -1,0 +1,23 @@
+package pap.panes;
+
+import javafx.scene.layout.AnchorPane;
+import javafx.stage.Stage;
+
+public class WelcomePanel {
+  private final AnchorPane pane;
+
+  public WelcomePanel(Stage stage) {
+    pane = new AnchorPane();
+    pane.getStyleClass().add("welcome-panel");
+
+    // Setup
+    AnchorPane.setTopAnchor(pane, 50.0);
+    AnchorPane.setBottomAnchor(pane, 0.0);
+    AnchorPane.setLeftAnchor(pane, 0.0);
+    AnchorPane.setRightAnchor(pane, 0.0);
+  }
+
+  public AnchorPane getPane(){
+    return pane;
+  }
+}
