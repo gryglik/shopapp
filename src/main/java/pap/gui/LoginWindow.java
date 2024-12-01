@@ -1,4 +1,4 @@
-package pap;
+package pap.gui;
 
 import java.util.ArrayList;
 
@@ -10,6 +10,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
+import pap.model.User;
 
 public class LoginWindow {
   public void start(ArrayList<User> users) {
@@ -40,8 +41,8 @@ public class LoginWindow {
 
     // Scene and stage setup
     Scene loginMenu = new Scene(gridPane, 400, 200);
-    loginMenu.getStylesheets().addAll(getClass().getResource("stylesheets/MainStyle.css").toExternalForm(),
-      getClass().getResource("stylesheets/LoginWindowStyle.css").toExternalForm());
+    loginMenu.getStylesheets().addAll(getClass().getResource("/stylesheets/MainStyle.css").toExternalForm(),
+      getClass().getResource("/stylesheets/LoginWindowStyle.css").toExternalForm());
     stage.setScene(loginMenu);
     stage.setResizable(false);
     stage.show();

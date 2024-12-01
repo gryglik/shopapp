@@ -1,9 +1,10 @@
-package pap;
+package pap.gui;
 
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
-import pap.panes.*;
+import pap.gui.panes.*;
+import pap.model.User;
 
 public class MainWindow {
   public void start(User user) {
@@ -25,8 +26,8 @@ public class MainWindow {
     topPanel.getMenuButton().setOnAction(event -> { sidePanel.movePane();});
 
     Scene scene = new Scene(root, 800, 600);
-    scene.getStylesheets().addAll(getClass().getResource("stylesheets/MainStyle.css").toExternalForm(),
-    getClass().getResource("stylesheets/MainWindowStyle.css").toExternalForm());
+    scene.getStylesheets().addAll(getClass().getResource("/stylesheets/MainStyle.css").toExternalForm(),
+    getClass().getResource("/stylesheets/MainWindowStyle.css").toExternalForm());
     stage.setScene(scene);
     stage.show();
   }
