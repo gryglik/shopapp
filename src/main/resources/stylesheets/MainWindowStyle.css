@@ -1,0 +1,23 @@
+.welcome-panel {
+  -fx-background-color: rgb(255, 255, 255);
+}
+
+.top-panel {
+  -fx-background-color: rgb(205, 237, 246);
+}
+
+.side-panel {
+  -fx-background-color: rgb(205, 237, 246);
+  -fx-border-color: rgb(226, 226, 226);
+  -fx-border-width: 2px 2px 2px 0;
+  -fx-border-radius: 0 10px 10px 0;
+  -fx-background-radius: 0 10px 10px 0;
+}
+
+.icon-user {
+  -fx-background-color: transparent;
+}
+
+.logout-button:hover {
+  -fx-text-fill: #b80606;
+}

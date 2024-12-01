@@ -1,4 +1,4 @@
-package pap;
+package pap.model;
 
 public class User {
   private String login;

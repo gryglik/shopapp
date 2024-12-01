@@ -1,10 +1,12 @@
-package pap;
+package pap.gui;
 
 import java.util.ArrayList;
 
+import pap.model.User;
+
 public class ShopApplication {
   public static void initialize(ArrayList<User> users){
-    LoginMenu loginMenu = new LoginMenu();
+    LoginWindow loginMenu = new LoginWindow();
     loginMenu.start(users);
   }
 }
