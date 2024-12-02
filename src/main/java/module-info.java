@@ -2,6 +2,7 @@ module shopapp {
   requires java.desktop;
   requires transitive javafx.graphics;
   requires transitive javafx.controls;
+  requires static lombok;
 
   exports shopapp.gui;
   exports shopapp.gui.panes;
