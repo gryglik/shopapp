@@ -1,4 +1,4 @@
-package pap.gui.panes;
+package shopapp.gui.panes;
 
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;

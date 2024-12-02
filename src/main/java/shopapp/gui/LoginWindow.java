@@ -1,4 +1,4 @@
-package pap.gui;
+package shopapp.gui;
 
 import java.util.ArrayList;
 
@@ -10,7 +10,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
-import pap.model.User;
+import shopapp.model.User;
 
 public class LoginWindow {
   public void start(ArrayList<User> users) {

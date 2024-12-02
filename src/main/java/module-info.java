@@ -1,12 +1,12 @@
-module pap {
+module shopapp {
   requires java.desktop;
   requires transitive javafx.graphics;
   requires transitive javafx.controls;
 
-  exports pap.gui;
-  exports pap.gui.panes;
-  exports pap.model;
-  exports pap.repository;
+  exports shopapp.gui;
+  exports shopapp.gui.panes;
+  exports shopapp.model;
+  exports shopapp.repository;
 
-  exports pap;
+  exports shopapp;
 }

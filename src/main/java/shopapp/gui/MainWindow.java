@@ -1,10 +1,10 @@
-package pap.gui;
+package shopapp.gui;
 
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
-import pap.gui.panes.*;
-import pap.model.User;
+import shopapp.gui.panes.*;
+import shopapp.model.User;
 
 public class MainWindow {
   public void start(User user) {

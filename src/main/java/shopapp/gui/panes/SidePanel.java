@@ -1,4 +1,4 @@
-package pap.gui.panes;
+package shopapp.gui.panes;
 
 import javafx.stage.*;
 import javafx.animation.TranslateTransition;
@@ -10,8 +10,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
-import pap.gui.LoginWindow;
-import pap.repository.PublicVariables;
+import shopapp.gui.LoginWindow;
+import shopapp.repository.PublicVariables;
 
 public class SidePanel {
   private final AnchorPane pane;

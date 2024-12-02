@@ -1,4 +1,4 @@
-package pap.model;
+package shopapp.model;
 
 public class User {
   private String login;

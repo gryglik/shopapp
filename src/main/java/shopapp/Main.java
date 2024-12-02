@@ -1,9 +1,9 @@
-package pap;
+package shopapp;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
-import pap.gui.ShopApplication;
-import pap.repository.PublicVariables;
+import shopapp.gui.ShopApplication;
+import shopapp.repository.PublicVariables;
 
 public class Main extends Application {
     @Override

@@ -1,8 +1,8 @@
-package pap.gui;
+package shopapp.gui;
 
 import java.util.ArrayList;
 
-import pap.model.User;
+import shopapp.model.User;
 
 public class ShopApplication {
   public static void initialize(ArrayList<User> users){
