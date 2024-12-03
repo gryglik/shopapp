@@ -13,6 +13,5 @@ public class DatabaseManagerTest
   {
     EntityManagerFactory em = DatabaseManager.getEmf();
     assertTrue(em.isOpen());
-    DatabaseManager.close();
   }
 }

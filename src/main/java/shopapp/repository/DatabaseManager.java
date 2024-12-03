@@ -16,10 +16,4 @@ public class DatabaseManager {
       throw new RuntimeException("Failed to initialise EntityManager");
     }
   }
-
-  public static void close() {
-    if (emf.isOpen()) {
-      emf.close();
-    }
-  }
 }

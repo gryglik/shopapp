@@ -3,6 +3,7 @@ package shopapp.model;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Data @AllArgsConstructor @NoArgsConstructor
@@ -14,7 +15,7 @@ public class User {
   @Column(name = "id")
   private int id;
 
-  @Column(name = "login", nullable = false)
+  @Column(name = "login", nullable = false, unique = true)
   private String login;
 
   @Column(name = "password", nullable = false)
