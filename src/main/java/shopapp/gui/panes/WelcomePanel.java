@@ -4,7 +4,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 public class WelcomePanel {
-  private final AnchorPane pane;
+  protected final AnchorPane pane;
 
   public WelcomePanel(Stage stage) {
     pane = new AnchorPane();
