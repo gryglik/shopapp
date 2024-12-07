@@ -1,6 +1,5 @@
 package shopapp.gui.panes;
 import shopapp.repository.PublicVariables;
-import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.control.cell.PropertyValueFactory;
