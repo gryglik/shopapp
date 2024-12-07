@@ -13,7 +13,6 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import shopapp.gui.LoginWindow;
-import shopapp.repository.PublicVariables;
 
 public class SidePanel {
   private final AnchorPane pane;
@@ -75,7 +74,7 @@ public class SidePanel {
     logoutButton.setOnAction(event -> {
       stage.close();
       LoginWindow loginMenu = new LoginWindow();
-      loginMenu.start(PublicVariables.users);
+      loginMenu.start();
     });
     logoutButton.getStyleClass().addAll("button", "button-logout");
 

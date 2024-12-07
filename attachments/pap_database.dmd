@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="pap_database" id="5CDFD3B6-9328-5089-821B-BF1692D1C1CE" version="3.5">
+<createdBy>szczy</createdBy>
+<createdTime>2024-12-01 17:23:15 UTC</createdTime>
+<ownerDesignName>pap_database</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>5CDFD3B6-9328-5089-821B-BF1692D1C1CE</designId>
+</OSDM_Design>
