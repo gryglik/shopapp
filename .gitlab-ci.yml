@@ -1,0 +1,22 @@
+variables:
+  MAVEN_OPTS: >-
+    -Dhttps.protocols=TLSv1.2
+    -Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository
+    -Dorg.slf4j.simpleLogger.showDateTime=true
+    -Djava.awt.headless=true
+
+image: maven:3-openjdk-17
+
+# For merge requests do not `deploy` but only run `verify`.
+# See https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html
+.verify:
+  stage: test
+  script:
+    - 'mvn verify'
+
+# Verify merge requests using JDK17
+verify:jdk17:
+  extends:
+    - .verify
+  tags:
+#     - linux
