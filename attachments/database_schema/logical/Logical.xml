@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<LogicalDesign class="oracle.dbtools.crest.model.design.logical.LogicalDesign" name="Logical" id="3EAB7A45-7EBD-9AC4-69DE-48FEC6F5268D" mainViewID="66C123EF-32D3-C9C9-F93E-8D7B4781620D">
+<createdBy>szczy</createdBy>
+<createdTime>2024-12-01 17:23:15 UTC</createdTime>
+<ownerDesignName>pap_database</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</LogicalDesign>

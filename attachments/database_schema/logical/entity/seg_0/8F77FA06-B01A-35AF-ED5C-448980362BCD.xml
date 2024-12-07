@@ -1,0 +1,134 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="8F77FA06-B01A-35AF-ED5C-448980362BCD" name="Product">
+<createdBy>szczy</createdBy>
+<createdTime>2024-12-01 17:39:15 UTC</createdTime>
+<ownerDesignName>test1</ownerDesignName>
+<engineerTo>
+<item key="04C7A26D-6D86-588A-4D73-EB8945322416" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="Product_ID" id="A849D461-20FD-273D-7292-A563731D7C96">
+<createdBy>szczy</createdBy>
+<createdTime>2024-12-01 17:39:23 UTC</createdTime>
+<ownerDesignName>test1</ownerDesignName>
+<engineerTo>
+<item key="04C7A26D-6D86-588A-4D73-EB8945322416" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Product_Nr" id="28A27F4A-4B1C-2888-5986-FD03A59E0088">
+<createdBy>szczy</createdBy>
+<createdTime>2024-12-01 17:39:59 UTC</createdTime>
+<ownerDesignName>test1</ownerDesignName>
+<engineerTo>
+<item key="04C7A26D-6D86-588A-4D73-EB8945322416" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Name" id="33533379-8C6D-16FC-6721-49EFFAFB8605">
+<createdBy>szczy</createdBy>
+<createdTime>2024-12-01 17:39:40 UTC</createdTime>
+<ownerDesignName>test1</ownerDesignName>
+<engineerTo>
+<item key="04C7A26D-6D86-588A-4D73-EB8945322416" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Place" id="A6ED0433-81D3-1863-FB0E-30A4B1BCD76B">
+<createdBy>szczy</createdBy>
+<createdTime>2024-12-01 17:41:33 UTC</createdTime>
+<ownerDesignName>test1</ownerDesignName>
+<engineerTo>
+<item key="04C7A26D-6D86-588A-4D73-EB8945322416" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>1 CHAR</dataTypeSize>
+<ownDataTypeParameters>1 CHAR,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="State" id="500EE8C7-C436-DAD8-60F0-394E29493980">
+<createdBy>szczy</createdBy>
+<createdTime>2024-12-01 17:42:36 UTC</createdTime>
+<ownerDesignName>test1</ownerDesignName>
+<engineerTo>
+<item key="04C7A26D-6D86-588A-4D73-EB8945322416" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT033</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Price" id="23C61B2A-1FB6-414D-DDD1-CFB89C7FD4CB">
+<createdBy>szczy</createdBy>
+<createdTime>2024-12-01 17:47:01 UTC</createdTime>
+<ownerDesignName>test1</ownerDesignName>
+<engineerTo>
+<item key="04C7A26D-6D86-588A-4D73-EB8945322416" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT021</logicalDatatype>
+<dataTypePrecision>2</dataTypePrecision>
+<ownDataTypeParameters>,2,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Sell_date" id="F7272EC5-EB9B-CBB7-D750-7722413CCF4F">
+<createdBy>szczy</createdBy>
+<createdTime>2024-12-03 10:49:34 UTC</createdTime>
+<ownerDesignName>test1</ownerDesignName>
+<engineerTo>
+<item key="04C7A26D-6D86-588A-4D73-EB8945322416" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Delivery_ID" id="1BFEC0A5-3595-E0CB-E007-4CDF42BB220A">
+<createdBy>szczy</createdBy>
+<createdTime>2024-12-07 02:40:18 UTC</createdTime>
+<generatorID>3412AD37-3176-1CD0-F558-852D28585F8D</generatorID>
+<ownerDesignName>test1</ownerDesignName>
+<engineerTo>
+<item key="04C7A26D-6D86-588A-4D73-EB8945322416" value="true"/>
+</engineerTo>
+<referedAttribute>8C7D28C2-8DEC-34C0-99D0-939CDA12AE5B</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="1DBD8A32-2FD2-E37C-E0FC-8523569DD5AA" name="Product PK">
+<createdBy>szczy</createdBy>
+<createdTime>2024-12-01 17:39:38 UTC</createdTime>
+<ownerDesignName>test1</ownerDesignName>
+<engineerTo>
+<item key="04C7A26D-6D86-588A-4D73-EB8945322416" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>A849D461-20FD-273D-7292-A563731D7C96</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>
