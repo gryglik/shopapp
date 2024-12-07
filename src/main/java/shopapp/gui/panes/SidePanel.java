@@ -5,6 +5,8 @@ import javafx.animation.TranslateTransition;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Menu;
+import javafx.scene.control.MenuItem;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
@@ -22,6 +24,11 @@ public class SidePanel {
     pane.setPrefWidth(200);
     pane.getStyleClass().add("side-panel");
     pane.setTranslateX(-200);
+
+    Menu menu = new Menu("Menu");
+    MenuItem stock = new MenuItem("Stock");
+    MenuItem addItem = new MenuItem("Add Item");
+    menu.getItems().addAll(stock, addItem);
 
     AnchorPane.setTopAnchor(pane, 50.0);
     AnchorPane.setBottomAnchor(pane, 0.0);
