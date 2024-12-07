@@ -19,4 +19,4 @@ verify:jdk17:
   extends:
     - .verify
   tags:
-#     - linux
+    - linux
