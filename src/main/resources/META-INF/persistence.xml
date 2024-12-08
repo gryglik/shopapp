@@ -10,6 +10,7 @@
         </description>
 
         <class>shopapp.model.User</class>
+        <class>shopapp.model.Item</class>
 
         <properties>
             <!-- Database connection settings -->
