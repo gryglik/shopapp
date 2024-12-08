@@ -1,1 +1,1 @@
-INSERT INTO users VALUES (1, 'user1', 'pass1');
+INSERT INTO employees VALUES (1, 'user1', 'pass1');

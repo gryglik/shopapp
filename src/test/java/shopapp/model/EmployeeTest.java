@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 /**
  * Unit test for simple App.
  */
-public class UserTest
+public class EmployeeTest
 {
     /**
      * Rigorous Test :-)
@@ -18,12 +18,12 @@ public class UserTest
   }
 
   @Test
-  public void createUser() {
-    User user = new User();
-    user.setLogin("login");
-    user.setPassword("password");
+  public void createEmployee() {
+    Employee employee = new Employee();
+    employee.setLogin("login");
+    employee.setPassword("password");
 
-    assertTrue(user.getLogin().equals("login"));
-    assertTrue(user.getPassword().equals("password"));
+    assertTrue(employee.getLogin().equals("login"));
+    assertTrue(employee.getPassword().equals("password"));
   }
 }

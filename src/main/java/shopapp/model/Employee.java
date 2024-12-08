@@ -7,8 +7,8 @@ import lombok.NoArgsConstructor;
 
 @Data @AllArgsConstructor @NoArgsConstructor
 @Entity
-@Table(name = "users")
-public class User {
+@Table(name = "employees")
+public class Employee {
 
   @Id @GeneratedValue(strategy = GenerationType.AUTO)
   @Column(name = "id")
