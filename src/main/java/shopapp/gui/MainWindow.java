@@ -4,10 +4,10 @@ import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import shopapp.gui.panes.*;
-import shopapp.model.User;
+import shopapp.model.Employee;
 
 public class MainWindow {
-  public void start(User user) {
+  public void start(Employee user) {
     Stage stage = new Stage();
     AnchorPane root = new AnchorPane();
 

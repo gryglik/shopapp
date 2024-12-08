@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 import javafx.collections.ObservableList;
-import shopapp.model.User;
+import shopapp.model.Employee;
 import shopapp.model.Item;
 
 public class PublicVariables {
-  public static ArrayList<User> users = new ArrayList<>(Arrays.asList(new User(0, "admin", "admin"), new User(1, "mati", "mati")));
+  public static ArrayList<Employee> users = new ArrayList<>(Arrays.asList(new Employee(0, "admin", "admin"), new Employee(1, "mati", "mati")));
   public static ObservableList<Item> warehouse =  FXCollections.observableArrayList(new Item(0, "TEODORES Chair", "Dining Chair", 149, "blue", 54, 46, 80),
   new Item(1, "JANINGE Chair", "Dining Chair", 199, "white", 46, 50, 76));
 }
