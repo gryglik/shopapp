@@ -36,4 +36,9 @@
 .side-panel-button {
   -fx-background-color: transparent;
   -fx-border-color: none;
+  -fx-text-fill: rgb(0, 0, 0)
+}
+
+.side-panel-button:hover {
+  -fx-text-fill: rgb(103, 103, 103)
 }

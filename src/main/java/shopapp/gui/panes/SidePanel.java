@@ -1,6 +1,7 @@
 package shopapp.gui.panes;
 
 import javafx.stage.*;
+import lombok.Getter;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
@@ -9,6 +10,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import shopapp.gui.LoginWindow;
 
+@Getter
 public class SidePanel {
   private final AnchorPane pane;
   private final Button homeButton;
@@ -82,9 +84,5 @@ public class SidePanel {
 
     // Setup pane
     pane.getChildren().addAll(content, logoutButton, settingsButton);
-  }
-
-  public AnchorPane getPane() {
-    return pane;
   }
 }

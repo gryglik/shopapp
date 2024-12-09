@@ -1,11 +1,19 @@
 package shopapp.gui.panes;
 
 import javafx.animation.TranslateTransition;
+import javafx.geometry.Pos;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 import javafx.util.Duration;
+import javafx.scene.control.Button;
+import lombok.Getter;
 
+@Getter
 public class SlidingPanel {
   private final AnchorPane pane;
+  private final Button assignmentsButton;
+  private final Button timeTableButton;
   private final TranslateTransition slideIn;
   private final TranslateTransition slideOut;
 
@@ -18,10 +26,31 @@ public class SlidingPanel {
     pane.getStyleClass().add("side-panel");
     pane.setTranslateX(-200);
 
+    // content
+    VBox content = new VBox();
+    content.setSpacing(10);
+    content.setAlignment(Pos.TOP_LEFT);
+
+    // content-buttons
+    assignmentsButton = new Button("Zadania");
+    assignmentsButton.getStyleClass().add("side-panel-button");
+    content.getChildren().add(assignmentsButton);
+
+    timeTableButton = new Button("Grafik");
+    timeTableButton.getStyleClass().add("side-panel-button");
+    content.getChildren().add(timeTableButton);
+
+    AnchorPane.setTopAnchor(content, 75.0);
+    AnchorPane.setBottomAnchor(content, 0.0);
+    AnchorPane.setLeftAnchor(content, 14.0);
+    AnchorPane.setRightAnchor(content, 0.0);
+
+    pane.getChildren().add(content);
+
     // Animations
     slideIn = new TranslateTransition(Duration.millis(400), pane);
     slideOut = new TranslateTransition(Duration.millis(400), pane);
-    slideIn.setToX(-15);
+    slideIn.setToX(-12);
     slideOut.setToX(-200);
   }
 
@@ -32,8 +61,4 @@ public class SlidingPanel {
         slideOut.play();
       }
     }
-
-  public AnchorPane getPane() {
-    return this.pane;
-  }
 }

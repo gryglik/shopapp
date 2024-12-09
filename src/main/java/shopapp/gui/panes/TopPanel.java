@@ -5,7 +5,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+import lombok.Getter;
 
+@Getter
 public class TopPanel {
     private final AnchorPane pane;
     private final Button menuButton;
@@ -45,13 +47,5 @@ public class TopPanel {
       AnchorPane.setLeftAnchor(userLabel, 90.0);
 
       pane.getChildren().addAll(menuButton, textField, userLabel);
-    }
-
-    public AnchorPane getPane() {
-      return pane;
-    }
-
-    public Button getMenuButton() {
-      return menuButton;
     }
 }
