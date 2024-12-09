@@ -26,7 +26,8 @@ public class EmployeeRepository {
     try {
       return entityManager.createQuery(query).getSingleResult();
     } catch (NoResultException e) {
-      throw new EmployeeNotFoundException("Employee with login: " + login + " not found.");
+      //throw new EmployeeNotFoundException("Employee with login: " + login + " not found.");
+      throw new EmployeeNotFoundException("Invalid login");
     }
   }
 }
