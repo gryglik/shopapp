@@ -1,44 +1,27 @@
 package shopapp.gui.panes;
 
 import javafx.stage.*;
-import javafx.animation.TranslateTransition;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.Menu;
-import javafx.scene.control.MenuItem;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
-import javafx.util.Duration;
 import shopapp.gui.LoginWindow;
 
 public class SidePanel {
   private final AnchorPane pane;
-  private final TranslateTransition slideIn;
-  private final TranslateTransition slideOut;
+  private final Button homeButton;
+  private final Button settingsButton;
 
   public SidePanel(Stage stage) {
     pane = new AnchorPane();
-    pane.setPrefWidth(200);
+    pane.setPrefWidth(80);
     pane.getStyleClass().add("side-panel");
-    pane.setTranslateX(-200);
 
-    Menu menu = new Menu("Menu");
-    MenuItem stock = new MenuItem("Stock");
-    MenuItem addItem = new MenuItem("Add Item");
-    menu.getItems().addAll(stock, addItem);
-
-    AnchorPane.setTopAnchor(pane, 50.0);
+    AnchorPane.setTopAnchor(pane, 0.0);
     AnchorPane.setBottomAnchor(pane, 0.0);
     AnchorPane.setLeftAnchor(pane, 0.0);
-
-    // Animations
-    slideIn = new TranslateTransition(Duration.millis(300), pane);
-    slideOut = new TranslateTransition(Duration.millis(300), pane);
-    slideIn.setToX(0);
-    slideOut.setToX(-200);
 
     // Content
     VBox content = new VBox();
@@ -47,17 +30,12 @@ public class SidePanel {
     content.setSpacing(10);
     content.setAlignment(Pos.TOP_CENTER);
 
-    AnchorPane.setTopAnchor(content, 0.0);
+    AnchorPane.setTopAnchor(content, 10.0);
     AnchorPane.setBottomAnchor(content, 0.0);
     AnchorPane.setLeftAnchor(content, 10.0);
     AnchorPane.setRightAnchor(content, 10.0);
 
-    Label userLabel = new Label("Elo");
     ImageView userIcon = new ImageView(new Image(getClass().getResourceAsStream("/icons/user-icon.png")));
-
-    // Content - userLabel
-    userLabel.getStyleClass().addAll("label", "label-bold");
-    content.getChildren().add(userLabel);
 
     // Content - userIcon
     userIcon.setFitWidth(50);
@@ -65,32 +43,48 @@ public class SidePanel {
     userIcon.getStyleClass().add("icon-user");
     content.getChildren().add(userIcon);
 
-    // Panel - setup
-    Button logoutButton = new Button("Log out");
+    // home-button
+    homeButton = new Button();
+    ImageView homeButtonIcon = new ImageView(new Image(getClass().getResourceAsStream("/icons/home-button-icon.png")));
+    homeButtonIcon.setFitHeight(40);
+    homeButtonIcon.setFitWidth(40);
+    homeButton.setGraphic(homeButtonIcon);
+    homeButton.getStyleClass().add("side-panel-button");
+    content.getChildren().add(homeButton);
+
+    // settings-button
+    settingsButton = new Button();
+    ImageView settingsButtonIcon = new ImageView(new Image(getClass().getResourceAsStream("/icons/settings-button-icon.png")));
+    settingsButtonIcon.setFitHeight(40);
+    settingsButtonIcon.setFitWidth(40);
+    settingsButton.setGraphic(settingsButtonIcon);
+    settingsButton.getStyleClass().add("side-panel-button");
+
+    AnchorPane.setBottomAnchor(settingsButton, 60.0);
+    AnchorPane.setLeftAnchor(settingsButton, 17.0);
+
+    // log-out button
+    Button logoutButton = new Button();
+    ImageView signOutIcon = new ImageView(new Image(getClass().getResourceAsStream("/icons/sign-out-icon.png")));
+    signOutIcon.setFitHeight(40);
+    signOutIcon.setFitWidth(40);
+    logoutButton.setGraphic(signOutIcon);
 
     AnchorPane.setBottomAnchor(logoutButton, 10.0);
-    AnchorPane.setLeftAnchor(logoutButton, 10.0);
+    AnchorPane.setLeftAnchor(logoutButton, 20.0);
 
     logoutButton.setOnAction(event -> {
       stage.close();
       LoginWindow loginMenu = new LoginWindow();
       loginMenu.start();
     });
-    logoutButton.getStyleClass().addAll("button", "button-logout");
+    logoutButton.getStyleClass().add("side-panel-button");
 
     // Setup pane
-    pane.getChildren().addAll(content, logoutButton);
+    pane.getChildren().addAll(content, logoutButton, settingsButton);
   }
 
   public AnchorPane getPane() {
     return pane;
-  }
-
-  public void movePane() {
-    if (pane.getTranslateX() < 0) {
-      slideIn.play();
-    } else {
-      slideOut.play();
-    }
   }
 }

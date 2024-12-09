@@ -13,7 +13,7 @@ public class WelcomePanel {
     // Setup
     AnchorPane.setTopAnchor(pane, 50.0);
     AnchorPane.setBottomAnchor(pane, 0.0);
-    AnchorPane.setLeftAnchor(pane, 0.0);
+    AnchorPane.setLeftAnchor(pane, 80.0);
     AnchorPane.setRightAnchor(pane, 0.0);
   }
 

@@ -21,11 +21,15 @@ public class MainWindow {
     TopPanel topPanel = new TopPanel(stage);
     root.getChildren().add(topPanel.getPane());
 
+    // Sliding Panel
+    SlidingPanel slidingPanel = new SlidingPanel();
+    root.getChildren().add(slidingPanel.getPane());
+
     // Side Panel
     SidePanel sidePanel = new SidePanel(stage);
     root.getChildren().add(sidePanel.getPane());
 
-    topPanel.getMenuButton().setOnAction(event -> { sidePanel.movePane();});
+    topPanel.getMenuButton().setOnAction(event -> { slidingPanel.movePane();});
 
     Scene scene = new Scene(root, 800, 600);
     scene.getStylesheets().addAll(getClass().getResource("/stylesheets/MainStyle.css").toExternalForm(),
