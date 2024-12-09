@@ -36,9 +36,16 @@
 .side-panel-button {
   -fx-background-color: transparent;
   -fx-border-color: none;
-  -fx-text-fill: rgb(0, 0, 0)
+  -fx-text-fill: rgb(0, 0, 0);
+  -fx-font-weight: bold;
 }
 
 .side-panel-button:hover {
   -fx-text-fill: rgb(103, 103, 103)
+}
+
+.separator {
+  -fx-border-color: none;
+  -fx-border-radius: 2px;
+  -fx-background-radius: 2px;
 }

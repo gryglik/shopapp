@@ -3,10 +3,10 @@ package shopapp.gui.panes;
 import javafx.animation.TranslateTransition;
 import javafx.geometry.Pos;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import javafx.scene.control.Button;
+import javafx.scene.control.Separator;
 import lombok.Getter;
 
 @Getter
@@ -28,8 +28,7 @@ public class SlidingPanel {
     pane.setTranslateX(-200);
 
     // content
-    VBox content = new VBox();
-    content.setSpacing(10);
+    VBox content = new VBox(7);
     content.setAlignment(Pos.TOP_LEFT);
 
     // content-buttons
@@ -37,9 +36,18 @@ public class SlidingPanel {
     assignmentsButton.getStyleClass().add("side-panel-button");
     content.getChildren().add(assignmentsButton);
 
+    Separator separator1 = new Separator();
+    separator1.getStyleClass().add("separator");
+    content.getChildren().add(separator1);
+
+
     timeTableButton = new Button("Grafik");
     timeTableButton.getStyleClass().add("side-panel-button");
     content.getChildren().add(timeTableButton);
+
+    Separator separator2 = new Separator();
+    separator2.getStyleClass().add("separator");
+    content.getChildren().add(separator2);
 
     warehouseButton = new Button("Magazyn");
     warehouseButton.getStyleClass().add("side-panel-button");
@@ -48,7 +56,7 @@ public class SlidingPanel {
     AnchorPane.setTopAnchor(content, 75.0);
     AnchorPane.setBottomAnchor(content, 0.0);
     AnchorPane.setLeftAnchor(content, 14.0);
-    AnchorPane.setRightAnchor(content, 0.0);
+    AnchorPane.setRightAnchor(content, 10.0);
 
     pane.getChildren().add(content);
 
