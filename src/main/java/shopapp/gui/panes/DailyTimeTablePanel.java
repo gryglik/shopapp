@@ -26,7 +26,7 @@ public class DailyTimeTablePanel extends WelcomePanel {
         pane.getStyleClass().add("daily-work-schedue-panel");
 
         // Label z tytułem
-        Label titleLabel = new Label("Daily Work Schedule");
+        Label titleLabel = new Label("Grafik dzienny");
         titleLabel.getStyleClass().add("daily-work-schedue-panel-title-label");
         AnchorPane.setTopAnchor(titleLabel, 10.0);
         AnchorPane.setLeftAnchor(titleLabel, 10.0);
