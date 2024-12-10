@@ -49,3 +49,7 @@
   -fx-border-radius: 2px;
   -fx-background-radius: 2px;
 }
+
+.home-button {
+  -fx-font-size: 30px;
+}

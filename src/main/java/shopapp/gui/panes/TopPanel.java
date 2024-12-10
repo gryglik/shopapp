@@ -10,7 +10,6 @@ import lombok.Getter;
 @Getter
 public class TopPanel {
     private final AnchorPane pane;
-    private final Button menuButton;
     private final TextField textField;
 
     public TopPanel(Stage stage) {
@@ -23,13 +22,6 @@ public class TopPanel {
       AnchorPane.setRightAnchor(pane, 0.0);
       AnchorPane.setTopAnchor(pane, 0.0);
 
-      // Menu button
-      menuButton = new Button("☰");
-      menuButton.getStyleClass().add("button");
-
-      AnchorPane.setTopAnchor(menuButton, 4.0);
-      AnchorPane.setRightAnchor(menuButton, 5.0);
-
       // text-field
       textField = new TextField();
       textField.setPrefWidth(350);
@@ -37,7 +29,7 @@ public class TopPanel {
       textField.setPromptText("katalog produktów");
 
       AnchorPane.setTopAnchor(textField, 9.0);
-      AnchorPane.setRightAnchor(textField, 50.0);
+      AnchorPane.setRightAnchor(textField, 10.0);
 
       // user-label
       Label userLabel = new Label("Maria Nowak 🙂");
@@ -46,6 +38,6 @@ public class TopPanel {
       AnchorPane.setTopAnchor(userLabel, 9.0);
       AnchorPane.setLeftAnchor(userLabel, 90.0);
 
-      pane.getChildren().addAll(menuButton, textField, userLabel);
+      pane.getChildren().addAll(textField, userLabel);
     }
 }

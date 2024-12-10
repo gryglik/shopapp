@@ -37,6 +37,8 @@ public class LoginWindow {
 
     // Event handling
     loginButton.setOnAction(event -> handleLogin(loginField, passwordField, errorLabel, stage));
+    passwordField.setOnAction(event -> handleLogin(loginField, passwordField, errorLabel, stage));
+    loginField.setOnAction(event -> handleLogin(loginField, passwordField, errorLabel, stage));
 
     // Scene and stage setup
     Scene loginMenu = new Scene(gridPane, 400, 200);
