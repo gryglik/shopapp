@@ -14,12 +14,48 @@
 
 .top-panel-user-label {
   -fx-font-size: 19px;
-  -fx-padding: 2px;
+  -fx-padding: 2 10 2 10;
 }
 
 .top-panel-text-field {
   -fx-text-fill: black;
   -fx-prompt-text-fill: gray;
+}
+
+.assignments-panel{
+  -fx-background-color: white;
+}
+
+.assignments-panel-button {
+  -fx-border-color: none;
+  -fx-text-fill: rgb(0, 0, 0);
+  -fx-font-weight: bold;
+}
+
+.daily-work-schedue-panel-title-label {
+  -fx-font-size: 20px;
+}
+
+.daily-work-schedue-panel-date-label {
+  -fx-font-size: 15px;
+  -fx-text-fill: rgb(0, 0, 0);
+  -fx-font-weight: bold;
+}
+
+.daily-work-schedue-panel-button {
+  -fx-font-size: 15px;
+  -fx-background-color: rgb(205, 237, 246);
+  -fx-border-color: none;
+  -fx-text-fill: rgb(0, 0, 0);
+  -fx-font-weight: bold;
+}
+
+.daily-work-schedue-panel-next-date-button {
+  -fx-font-size: 15px;
+  -fx-background-color: none;
+  -fx-border-color: none;
+  -fx-text-fill: rgb(0, 0, 0);
+  -fx-font-weight: bold;
 }
 
 .side-panel {
@@ -48,4 +84,28 @@
   -fx-border-color: none;
   -fx-border-radius: 2px;
   -fx-background-radius: 2px;
+}
+
+.taskA {
+  -fx-background-color: lightblue;
+  -fx-text-fill: black;
+}
+
+.taskB {
+  -fx-background-color: lightgreen;
+  -fx-text-fill: black;
+}
+
+.taskC {
+  -fx-background-color: yellow;
+  -fx-text-fill: black;
+}
+
+.defaultTask {
+  -fx-background-color: white;
+  -fx-text-fill: black;
+}
+
+.home-button {
+  -fx-font-size: 30px;
 }

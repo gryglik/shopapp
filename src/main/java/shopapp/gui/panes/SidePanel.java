@@ -13,6 +13,7 @@ import shopapp.gui.LoginWindow;
 @Getter
 public class SidePanel {
   private final AnchorPane pane;
+  private final Button menuButton;
   private final Button homeButton;
   private final Button settingsButton;
 
@@ -26,10 +27,9 @@ public class SidePanel {
     AnchorPane.setLeftAnchor(pane, 0.0);
 
     // Content
-    VBox content = new VBox();
+    VBox content = new VBox(7);
 
     // Content - Setup
-    content.setSpacing(10);
     content.setAlignment(Pos.TOP_CENTER);
 
     AnchorPane.setTopAnchor(content, 10.0);
@@ -44,6 +44,11 @@ public class SidePanel {
     userIcon.setFitHeight(50);
     userIcon.getStyleClass().add("icon-user");
     content.getChildren().add(userIcon);
+
+    // menu-button
+    menuButton = new Button("☰");
+    menuButton.getStyleClass().addAll("side-panel-button", "home-button");
+    content.getChildren().add(menuButton);
 
     // home-button
     homeButton = new Button();
