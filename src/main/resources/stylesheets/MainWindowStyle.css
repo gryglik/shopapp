@@ -75,3 +75,23 @@
   -fx-border-radius: 2px;
   -fx-background-radius: 2px;
 }
+
+.taskA {
+  -fx-background-color: lightblue;
+  -fx-text-fill: black;
+}
+
+.taskB {
+  -fx-background-color: lightgreen;
+  -fx-text-fill: black;
+}
+
+.taskC {
+  -fx-background-color: lightyellow;
+  -fx-text-fill: black;
+}
+
+.defaultTask {
+  -fx-background-color: white;
+  -fx-text-fill: black;
+}

@@ -8,12 +8,13 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import shopapp.model.hoursTasks;
 import shopapp.repository.PublicVariables;
+import javafx.scene.control.TableCell;
+
 
 public class DailyTimeTablePanel extends WelcomePanel {
     private final TableView<hoursTasks> table = new TableView<>();
@@ -120,54 +121,71 @@ public class DailyTimeTablePanel extends WelcomePanel {
         // Tworzenie kolumn
         TableColumn<hoursTasks, String> hour6Col = new TableColumn<>("6");
         hour6Col.setCellValueFactory(new PropertyValueFactory<>("hour6"));
+        configureColumnStyle(hour6Col);
 
         TableColumn<hoursTasks, String> hour7Col = new TableColumn<>("7");
         hour7Col.setCellValueFactory(new PropertyValueFactory<>("hour7"));
+        configureColumnStyle(hour7Col);
 
         TableColumn<hoursTasks, String> hour8Col = new TableColumn<>("8");
         hour8Col.setCellValueFactory(new PropertyValueFactory<>("hour8"));
+        configureColumnStyle(hour8Col);
 
         TableColumn<hoursTasks, String> hour9Col = new TableColumn<>("9");
         hour9Col.setCellValueFactory(new PropertyValueFactory<>("hour9"));
+        configureColumnStyle(hour9Col);
 
         TableColumn<hoursTasks, String> hour10Col = new TableColumn<>("10");
         hour10Col.setCellValueFactory(new PropertyValueFactory<>("hour10"));
+        configureColumnStyle(hour10Col);
 
         TableColumn<hoursTasks, String> hour11Col = new TableColumn<>("11");
         hour11Col.setCellValueFactory(new PropertyValueFactory<>("hour11"));
+        configureColumnStyle(hour11Col);
 
         TableColumn<hoursTasks, String> hour12Col = new TableColumn<>("12");
         hour12Col.setCellValueFactory(new PropertyValueFactory<>("hour12"));
+        configureColumnStyle(hour12Col);
 
         TableColumn<hoursTasks, String> hour13Col = new TableColumn<>("13");
         hour13Col.setCellValueFactory(new PropertyValueFactory<>("hour13"));
+        configureColumnStyle(hour13Col);
 
         TableColumn<hoursTasks, String> hour14Col = new TableColumn<>("14");
         hour14Col.setCellValueFactory(new PropertyValueFactory<>("hour14"));
+        configureColumnStyle(hour14Col);
 
         TableColumn<hoursTasks, String> hour15Col = new TableColumn<>("15");
         hour15Col.setCellValueFactory(new PropertyValueFactory<>("hour15"));
+        configureColumnStyle(hour15Col);
 
         TableColumn<hoursTasks, String> hour16Col = new TableColumn<>("16");
         hour16Col.setCellValueFactory(new PropertyValueFactory<>("hour16"));
+        configureColumnStyle(hour16Col);
 
         TableColumn<hoursTasks, String> hour17Col = new TableColumn<>("17");
         hour17Col.setCellValueFactory(new PropertyValueFactory<>("hour17"));
+        configureColumnStyle(hour17Col);
 
         TableColumn<hoursTasks, String> hour18Col = new TableColumn<>("18");
         hour18Col.setCellValueFactory(new PropertyValueFactory<>("hour18"));
+        configureColumnStyle(hour18Col);
 
         TableColumn<hoursTasks, String> hour19Col = new TableColumn<>("19");
         hour19Col.setCellValueFactory(new PropertyValueFactory<>("hour19"));
+        configureColumnStyle(hour19Col);
 
         TableColumn<hoursTasks, String> hour20Col = new TableColumn<>("20");
         hour20Col.setCellValueFactory(new PropertyValueFactory<>("hour20"));
+        configureColumnStyle(hour20Col);
 
         TableColumn<hoursTasks, String> hour21Col = new TableColumn<>("21");
         hour21Col.setCellValueFactory(new PropertyValueFactory<>("hour21"));
+        configureColumnStyle(hour21Col);
 
         TableColumn<hoursTasks, String> hour22Col = new TableColumn<>("22");
         hour22Col.setCellValueFactory(new PropertyValueFactory<>("hour22"));
+        configureColumnStyle(hour22Col);
 
         // Dodawanie kolumn do tabeli
         table.getColumns().addAll(
@@ -191,5 +209,63 @@ public class DailyTimeTablePanel extends WelcomePanel {
         });
 
     }
+
+    // private void configureColumnStyle(TableColumn<hoursTasks, String> column) {
+    //     column.setCellFactory(col -> new TableCell<hoursTasks, String>() {
+    //         @Override
+    //         protected void updateItem(String item, boolean empty) {
+    //             super.updateItem(item, empty);
+    //             if (empty || item == null || item.isEmpty()) {
+    //                 setText(null);
+    //                 setStyle(""); // Domyślny styl
+    //             } else {
+    //                 setText(item);
+    //                 setStyle("-fx-background-color: lightblue; -fx-text-fill: black;"); // Styl dla wypełnionych
+    //             }
+    //         }
+    //     });
+    // }
+
+
+    private void configureColumnStyle(TableColumn<hoursTasks, String> column) {
+        column.setCellFactory(col -> new TableCell<hoursTasks, String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty || item == null || item.isEmpty()) {
+                    // Jeśli komórka jest pusta lub ma pusty tekst, usuń tekst i styl
+                    setText(null);
+                    setStyle(""); // Przywróć domyślny styl
+                } else {
+                    // Jeśli komórka zawiera tekst, ustaw odpowiednią klasę CSS
+                    setText(item);
+
+                    // Użycie switch do przypisania klasy CSS na podstawie tekstu
+                    String cssClass;
+                    switch (item) {
+                        case "A":
+                            cssClass = "taskA"; // Klasa CSS dla Task A
+                            break;
+                        case "B":
+                            cssClass = "taskB"; // Klasa CSS dla Task B
+                            break;
+                        case "C":
+                            cssClass = "taskC"; // Klasa CSS dla Task C
+                            break;
+                        default:
+                            cssClass = "defaultTask"; // Klasa CSS domyślna
+                            break;
+                    }
+
+                    // Ustawienie odpowiedniej klasy CSS na komórce
+                    getStyleClass().add(cssClass);
+                }
+            }
+        });
+    }
+
+
+
 
 }

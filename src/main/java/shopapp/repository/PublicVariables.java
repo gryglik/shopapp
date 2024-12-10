@@ -14,13 +14,13 @@ public class PublicVariables {
   new Item(1, "JANINGE Chair", "Dining Chair", 199, "white", 46, 50, 76));
   public static ObservableList<hoursTasks> hoursTasksList = FXCollections.observableArrayList
     (new hoursTasks(0, "10-12-2024",
-    " ", " ", " ta", "sk", "kk", " ",
-    " ", " ", " ta", "sk", "kk", " ",
-    " ", " ", " ta", "sk", " "),
+    "", "", " A", "A", "B", "",
+    "A", "B", "B", "sk", "kk", "",
+    " ", "", " ta", "sk", ""),
     new hoursTasks(1, "11-12-2024",
-    " ", " ", " ta", "sk", "kk", " ",
-    " ", "wl", " gg", "wc", "q", " ",
-    " ", " ", " gg", "sk", " ")
+    " ", "", "C", "C", "A", "B",
+    "", "wl", " gg", "wc", "q", " ",
+    "", "", " gg", "sk", " ")
     );
 
 }
