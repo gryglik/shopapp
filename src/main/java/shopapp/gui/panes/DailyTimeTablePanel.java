@@ -96,6 +96,27 @@ public class DailyTimeTablePanel extends WelcomePanel {
     }
 
     private void configureTable() {
+        createColumns();
+
+        // Wyłączanie edytowalności i innych funkcji
+        table.setEditable(false);
+        table.setSelectionModel(null);
+        table.setContextMenu(null);
+
+        // Ustawienie wysokości tabeli i wypełnienie danymi
+        // table.setPrefHeight(200);
+        table.setPrefHeight(70);
+        table.setFixedCellSize(40);
+        ObservableList<hoursTasks> filteredList = FXCollections.observableArrayList();
+        for (hoursTasks task : PublicVariables.hoursTasksList) {
+            if (task.getId() == 0) {
+                filteredList.add(task);
+            }
+        }
+        table.setItems(filteredList);
+    }
+
+    private void createColumns(){
         // Tworzenie kolumn
         TableColumn<hoursTasks, String> hour6Col = new TableColumn<>("6");
         hour6Col.setCellValueFactory(new PropertyValueFactory<>("hour6"));
@@ -115,24 +136,60 @@ public class DailyTimeTablePanel extends WelcomePanel {
         TableColumn<hoursTasks, String> hour11Col = new TableColumn<>("11");
         hour11Col.setCellValueFactory(new PropertyValueFactory<>("hour11"));
 
+        TableColumn<hoursTasks, String> hour12Col = new TableColumn<>("12");
+        hour12Col.setCellValueFactory(new PropertyValueFactory<>("hour12"));
+
+        TableColumn<hoursTasks, String> hour13Col = new TableColumn<>("13");
+        hour13Col.setCellValueFactory(new PropertyValueFactory<>("hour13"));
+
+        TableColumn<hoursTasks, String> hour14Col = new TableColumn<>("14");
+        hour14Col.setCellValueFactory(new PropertyValueFactory<>("hour14"));
+
+        TableColumn<hoursTasks, String> hour15Col = new TableColumn<>("15");
+        hour15Col.setCellValueFactory(new PropertyValueFactory<>("hour15"));
+
+        TableColumn<hoursTasks, String> hour16Col = new TableColumn<>("16");
+        hour16Col.setCellValueFactory(new PropertyValueFactory<>("hour16"));
+
+        TableColumn<hoursTasks, String> hour17Col = new TableColumn<>("17");
+        hour17Col.setCellValueFactory(new PropertyValueFactory<>("hour17"));
+
+        TableColumn<hoursTasks, String> hour18Col = new TableColumn<>("18");
+        hour18Col.setCellValueFactory(new PropertyValueFactory<>("hour18"));
+
+        TableColumn<hoursTasks, String> hour19Col = new TableColumn<>("19");
+        hour19Col.setCellValueFactory(new PropertyValueFactory<>("hour19"));
+
+        TableColumn<hoursTasks, String> hour20Col = new TableColumn<>("20");
+        hour20Col.setCellValueFactory(new PropertyValueFactory<>("hour20"));
+
+        TableColumn<hoursTasks, String> hour21Col = new TableColumn<>("21");
+        hour21Col.setCellValueFactory(new PropertyValueFactory<>("hour21"));
+
+        TableColumn<hoursTasks, String> hour22Col = new TableColumn<>("22");
+        hour22Col.setCellValueFactory(new PropertyValueFactory<>("hour22"));
+
         // Dodawanie kolumn do tabeli
-        table.getColumns().addAll(hour6Col, hour7Col, hour8Col, hour9Col, hour10Col, hour11Col);
+        table.getColumns().addAll(
+            hour6Col, hour7Col, hour8Col, hour9Col, hour10Col, hour11Col, hour12Col,
+            hour13Col, hour14Col, hour15Col, hour16Col, hour17Col, hour18Col, hour19Col,
+            hour20Col, hour21Col, hour22Col);
 
-        // Wyłączanie edytowalności i innych funkcji
-        table.setEditable(false);
-        table.setSelectionModel(null);
-        table.setContextMenu(null);
+        table.widthProperty().addListener((observable, oldValue, newValue) -> {
+            double tableWidth = newValue.doubleValue() - 18.0;
+            int columnCount = table.getColumns().size();
+            double columnWidth = tableWidth / columnCount;
+            table.getColumns().forEach(column -> column.setPrefWidth(columnWidth));
+        });
 
-        // Ustawienie wysokości tabeli i wypełnienie danymi
-        // table.setPrefHeight(200);
-        table.setPrefHeight(70);
-        table.setFixedCellSize(40);
-        ObservableList<hoursTasks> filteredList = FXCollections.observableArrayList();
-        for (hoursTasks task : PublicVariables.hoursTasksList) {
-            if (task.getId() == 0) {
-                filteredList.add(task);
-            }
-        }
-        table.setItems(filteredList);
+        table.getColumns().forEach(col -> col.setReorderable(false));
+        table.getColumns().forEach(column -> column.setSortable(false));
+
+        pane.widthProperty().addListener((observable, oldValue, newValue) -> {
+            System.out.println("Panel width: " + newValue);
+            System.out.println("Table width: " + table.getWidth());
+        });
+
     }
+
 }

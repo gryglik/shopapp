@@ -50,6 +50,40 @@ public class hoursTasks{
 
   @Column(name = "hour11", nullable = true)
   private String hour11;
+
+  @Column(name = "hour12", nullable = true)
+  private String hour12;
+
+  @Column(name = "hour13", nullable = true)
+  private String hour13;
+
+  @Column(name = "hour14", nullable = true)
+  private String hour14;
+
+  @Column(name = "hour15", nullable = true)
+  private String hour15;
+
+  @Column(name = "hour16", nullable = true)
+  private String hour16;
+
+  @Column(name = "hour17", nullable = true)
+  private String hour17;
+
+  @Column(name = "hour18", nullable = true)
+  private String hour18;
+
+  @Column(name = "hour19", nullable = true)
+  private String hour19;
+
+  @Column(name = "hour20", nullable = true)
+  private String hour20;
+
+  @Column(name = "hour21", nullable = true)
+  private String hour21;
+
+  @Column(name = "hour22", nullable = true)
+  private String hour22;
+
 }
 
 
