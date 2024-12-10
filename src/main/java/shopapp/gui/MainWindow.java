@@ -19,11 +19,6 @@ public class MainWindow {
     TopPanel topPanel = new TopPanel(stage);
     root.getChildren().add(topPanel.getPane());
 
-    // CurrentTaskPanel taskPanel = new CurrentTaskPanel(stage);
-    // root.getChildren().add(taskPanel.getPane());
-    TaskPanel taskPanel = new TaskPanel(stage);
-    root.getChildren().add(taskPanel.getPane());
-
     // Sliding Panel
     SlidingPanel slidingPanel = new SlidingPanel();
     root.getChildren().add(slidingPanel.getPane());
@@ -50,6 +45,12 @@ public class MainWindow {
       root.getChildren().remove(0);
       DailyTimeTablePanel dailyTimeTablePanel = new DailyTimeTablePanel(stage);
       root.getChildren().add(0, dailyTimeTablePanel.getPane());
+    });
+
+    slidingPanel.getAssignmentsButton().setOnAction(event -> {
+      root.getChildren().remove(0);
+      AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage);
+      root.getChildren().add(0, assignmentsPanel.getPane());
     });
 
     Scene scene = new Scene(root, 800, 600);

@@ -22,14 +22,6 @@
   -fx-prompt-text-fill: gray;
 }
 
-.top-panel {
-  -fx-background-color: rgb(255, 255, 255);
-}
-
-.current-task-panel-text-field {
-  -fx-text-fill: black;
-  -fx-prompt-text-fill: gray;
-}
 
 .side-panel {
   -fx-background-color: rgb(205, 237, 246);
