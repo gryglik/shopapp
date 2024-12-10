@@ -12,8 +12,8 @@ public class MainWindow {
     AnchorPane root = new AnchorPane();
 
     // Welcome Panel
-    WelcomePanel welcomePanel = new WelcomePanel(stage);
-    root.getChildren().add(welcomePanel.getPane());
+    StartPanel startPanel = new StartPanel(stage);
+    root.getChildren().add(startPanel.getPane());
 
     // Top Panel
     TopPanel topPanel = new TopPanel(stage);
