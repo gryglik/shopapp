@@ -86,6 +86,7 @@
   -fx-background-radius: 2px;
 }
 
+<<<<<<< src/main/resources/stylesheets/MainWindowStyle.css
 .taskA {
   -fx-background-color: lightblue;
   -fx-text-fill: black;
@@ -104,4 +105,8 @@
 .defaultTask {
   -fx-background-color: white;
   -fx-text-fill: black;
+}
+
+.home-button {
+  -fx-font-size: 30px;
 }
