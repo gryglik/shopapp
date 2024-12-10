@@ -22,6 +22,17 @@
   -fx-prompt-text-fill: gray;
 }
 
+.daily-work-schedue-panel-title-label {
+  -fx-font-size: 20px;
+}
+
+.daily-work-schedue-panel-button {
+  -fx-font-size: 15px;
+  -fx-background-color: rgb(205, 237, 246);
+  -fx-border-color: none;
+  -fx-text-fill: rgb(0, 0, 0);
+  -fx-font-weight: bold;
+}
 
 .side-panel {
   -fx-background-color: rgb(205, 237, 246);
