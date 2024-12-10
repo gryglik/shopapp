@@ -15,6 +15,7 @@ public class AssignmentsPanel extends WelcomePanel {
   private final Button checkStateButton;
   private final Button problemButton;
   private final Button manageButton;
+  private final Button addItemButton;
 
   public AssignmentsPanel(Stage stage) {
     super(stage);
@@ -74,6 +75,18 @@ public class AssignmentsPanel extends WelcomePanel {
     manageButton.getStyleClass().add("assignments-panel-button");
     AnchorPane.setTopAnchor(manageButton, 160.0);
     content.getChildren().add(manageButton);
+
+    Separator separator4 = new Separator();
+    separator4.getStyleClass().add("separator");
+    AnchorPane.setTopAnchor(separator4, 200.0);
+    AnchorPane.setLeftAnchor(separator4, 0.0);
+    AnchorPane.setRightAnchor(separator4, 10.0);
+    pane.getChildren().add(separator4);
+
+    addItemButton = new Button("Dodaj do magazynu");
+    addItemButton.getStyleClass().add("assignments-panel-button");
+    AnchorPane.setTopAnchor(addItemButton, 210.0);
+    content.getChildren().add(addItemButton);
 
     pane.getChildren().addAll(content);
   }

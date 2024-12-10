@@ -9,8 +9,8 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-public class AddToWarehouse extends WelcomePanel{
-  public AddToWarehouse(Stage stage){
+public class AddToWareHousePanel extends WelcomePanel{
+  public AddToWareHousePanel(Stage stage){
     super(stage);
 
     ObservableList<String> products = FXCollections.observableArrayList(

@@ -12,10 +12,8 @@ public class MainWindow {
     AnchorPane root = new AnchorPane();
 
     // Welcome Panel
-    /*WelcomePanel welcomePanel = new WelcomePanel(stage);
-    root.getChildren().add(welcomePanel.getPane());*/
-    AddToWarehouse addToWarehouse = new AddToWarehouse(stage);
-    root.getChildren().add(addToWarehouse.getPane());
+    WelcomePanel welcomePanel = new WelcomePanel(stage);
+    root.getChildren().add(welcomePanel.getPane());
 
     // Top Panel
     TopPanel topPanel = new TopPanel(stage);
@@ -56,6 +54,13 @@ public class MainWindow {
       AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage);
       root.getChildren().add(0, assignmentsPanel.getPane());
       slidingPanel.movePane();
+
+      assignmentsPanel.getAddItemButton().setOnAction(event2 -> {
+        root.getChildren().remove(0);
+        AddToWareHousePanel addToWareHousePanel = new AddToWareHousePanel(stage);
+        root.getChildren().add(0, addToWareHousePanel.getPane());
+        slidingPanel.movePane();
+      });
     });
 
     Scene scene = new Scene(root, 800, 600);
