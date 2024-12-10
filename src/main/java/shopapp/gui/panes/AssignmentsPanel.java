@@ -19,34 +19,32 @@ public class AssignmentsPanel extends WelcomePanel {
   public AssignmentsPanel(Stage stage) {
     super(stage);
     pane = new AnchorPane();
-    // pane.getStyleClass().add("assignments-panel");
-    // pane.setStyle("-fx-background-color: white;");
-    AnchorPane.setTopAnchor(pane, 70.0);
+    pane.getStyleClass().add("assignments-panel");
+    AnchorPane.setTopAnchor(pane, 50.0);
     AnchorPane.setBottomAnchor(pane, 0.0);
-    AnchorPane.setLeftAnchor(pane, 100.0);
+    AnchorPane.setLeftAnchor(pane, 80.0);
     AnchorPane.setRightAnchor(pane, 0.0);
 
-
-    // content
     VBox content = new VBox(20);
     content.setAlignment(Pos.TOP_LEFT);
 
     // content-buttons
     newOrderButton = new Button("Nowe Zamówienie");
-    newOrderButton.getStyleClass().add("side-panel-button");
+    newOrderButton.getStyleClass().add("assignments-panel-button");
     AnchorPane.setTopAnchor(newOrderButton, 10.0);
     content.getChildren().add(newOrderButton);
 
     // Separator 1
     Separator separator1 = new Separator();
     separator1.getStyleClass().add("separator");
-    AnchorPane.setTopAnchor(separator1, 50.0); // Ustaw pozycję względem góry
+    AnchorPane.setTopAnchor(separator1, 50.0);
     AnchorPane.setLeftAnchor(separator1, 0.0);
     AnchorPane.setRightAnchor(separator1, 10.0);
     pane.getChildren().add(separator1);
 
+    // checkStateButton
     checkStateButton = new Button("Sprawdź Status");
-    checkStateButton.getStyleClass().add("side-panel-button");
+    checkStateButton.getStyleClass().add("assignments-panel-button");
     AnchorPane.setTopAnchor(checkStateButton, 60.0);
     content.getChildren().add(checkStateButton);
 
@@ -58,8 +56,9 @@ public class AssignmentsPanel extends WelcomePanel {
     AnchorPane.setRightAnchor(separator2, 10.0);
     pane.getChildren().add(separator2);
 
+    // problemButton
     problemButton = new Button("Zgłoś problem");
-    problemButton.getStyleClass().add("side-panel-button");
+    problemButton.getStyleClass().add("assignments-panel-button");
     AnchorPane.setTopAnchor(problemButton, 110.0);
     content.getChildren().add(problemButton);
 
@@ -72,7 +71,7 @@ public class AssignmentsPanel extends WelcomePanel {
     pane.getChildren().add(separator3);
 
     manageButton = new Button("Zarządzaj");
-    manageButton.getStyleClass().add("side-panel-button");
+    manageButton.getStyleClass().add("assignments-panel-button");
     AnchorPane.setTopAnchor(manageButton, 160.0);
     content.getChildren().add(manageButton);
 

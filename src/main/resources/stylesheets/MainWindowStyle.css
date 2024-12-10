@@ -22,6 +22,16 @@
   -fx-prompt-text-fill: gray;
 }
 
+.assignments-panel{
+  -fx-background-color: white;
+}
+
+.assignments-panel-button {
+  -fx-border-color: none;
+  -fx-text-fill: rgb(0, 0, 0);
+  -fx-font-weight: bold;
+}
+
 .daily-work-schedue-panel-title-label {
   -fx-font-size: 20px;
 }
