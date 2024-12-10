@@ -76,7 +76,6 @@ public class AssignmentsPanel extends WelcomePanel {
     AnchorPane.setTopAnchor(manageButton, 160.0);
     content.getChildren().add(manageButton);
 
-    // Adding buttons to the AnchorPane
     pane.getChildren().addAll(content);
   }
 }

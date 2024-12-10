@@ -18,17 +18,16 @@ import javafx.scene.control.TableCell;
 
 public class DailyTimeTablePanel extends WelcomePanel {
     private final TableView<hoursTasks> table = new TableView<>();
+    private String today = "10-12-2024";
 
-    public DailyTimeTablePanel(Stage stage) {
+    public DailyTimeTablePanel(Stage stage, String date) {
         super(stage);
 
-        // Styl panelu
         pane.getStyleClass().add("daily-work-schedue-panel");
 
         // Label z tytułem
         Label titleLabel = new Label("Daily Work Schedule");
         titleLabel.getStyleClass().add("daily-work-schedue-panel-title-label");
-        // titleLabel.setFont(new Font("Arial", 40));
         AnchorPane.setTopAnchor(titleLabel, 10.0);
         AnchorPane.setLeftAnchor(titleLabel, 10.0);
 
@@ -56,7 +55,7 @@ public class DailyTimeTablePanel extends WelcomePanel {
         AnchorPane.setRightAnchor(buttonSeparator, 0.0);
 
         // Label z datą
-        Label dateLabel = new Label("10-12-2024");
+        Label dateLabel = new Label(this.today);
         dateLabel.getStyleClass().add("daily-work-schedue-panel-date-label");
         AnchorPane.setTopAnchor(dateLabel, 105.0);
         AnchorPane.setLeftAnchor(dateLabel, 0.0);
@@ -69,7 +68,23 @@ public class DailyTimeTablePanel extends WelcomePanel {
         AnchorPane.setTopAnchor(nextDateButton, 100.0);
         AnchorPane.setLeftAnchor(nextDateButton, 400.0);
         AnchorPane.setRightAnchor(nextDateButton, 290.0);
-        // dateLabel.setAlignment(Pos.CENTER);
+
+        nextDateButton.setOnAction(event -> {
+            // Zmień datę na "11-12-2024"
+            today = "11-12-2024";
+            loadProperDayToTable(today);
+            table.getColumns().forEach(column -> configureColumnStyle((TableColumn<hoursTasks, String>) column));
+            dateLabel.setText(this.today);
+            // updateColumns();
+        });
+
+        // nextDateButton.setOnAction(event -> {
+        //     today = "11-12-2024"; // Przykład, zmienisz w zależności od daty
+        //     pane.getChildren().clear();
+        //     DailyTimeTablePanel newPanel = new DailyTimeTablePanel(stage, today);
+        //     // pane.getChildren().addAll(newPanel.getChildren());
+        //     pane.getChildren().addAll(newPanel.getPane().getChildren());
+        // });
 
         Button prevDateButton = new Button("<");
         prevDateButton.getStyleClass().add("daily-work-schedue-panel-next-date-button");
@@ -77,6 +92,23 @@ public class DailyTimeTablePanel extends WelcomePanel {
         AnchorPane.setLeftAnchor(prevDateButton, 250.0);
         AnchorPane.setRightAnchor(prevDateButton, 400.0);
 
+        prevDateButton.setOnAction(event -> {
+            // Zmień datę na "11-12-2024"
+            today = "10-12-2024";
+            loadProperDayToTable(today);
+            table.getColumns().forEach(column -> configureColumnStyle((TableColumn<hoursTasks, String>) column));
+            dateLabel.setText(this.today);
+            // updateColumns();
+        });
+
+        // prevDateButton.setOnAction(event -> {
+        //     // Zmień datę na "09-12-2024"
+        //     today = "10-12-2024"; // Przykład, zmienisz w zależności od daty
+        //     pane.getChildren().clear();
+        //     DailyTimeTablePanel newPanel = new DailyTimeTablePanel(stage, today);
+        //     // pane.getChildren().addAll(newPanel.getChildren());
+        //     pane.getChildren().addAll(newPanel.getPane().getChildren());
+        // });
 
         // Separator data
         Separator dateSeparator = new Separator();
@@ -99,26 +131,28 @@ public class DailyTimeTablePanel extends WelcomePanel {
     private void configureTable() {
         createColumns();
 
-        // Wyłączanie edytowalności i innych funkcji
+        //Wyłączenie edytowania tabeli i ustawnieni jej rozmiaru
         table.setEditable(false);
         table.setSelectionModel(null);
         table.setContextMenu(null);
-
-        // Ustawienie wysokości tabeli i wypełnienie danymi
-        // table.setPrefHeight(200);
         table.setPrefHeight(70);
         table.setFixedCellSize(40);
+
+        loadProperDayToTable(today);
+    }
+
+    private void loadProperDayToTable(String date){
         ObservableList<hoursTasks> filteredList = FXCollections.observableArrayList();
         for (hoursTasks task : PublicVariables.hoursTasksList) {
-            if (task.getId() == 0) {
+            if (task.getDate().equals(date)) {
                 filteredList.add(task);
             }
         }
         table.setItems(filteredList);
     }
 
+
     private void createColumns(){
-        // Tworzenie kolumn
         TableColumn<hoursTasks, String> hour6Col = new TableColumn<>("6");
         hour6Col.setCellValueFactory(new PropertyValueFactory<>("hour6"));
         configureColumnStyle(hour6Col);
@@ -200,32 +234,10 @@ public class DailyTimeTablePanel extends WelcomePanel {
             table.getColumns().forEach(column -> column.setPrefWidth(columnWidth));
         });
 
+        // Wyłaczenie edytowania kolumn
         table.getColumns().forEach(col -> col.setReorderable(false));
-        table.getColumns().forEach(column -> column.setSortable(false));
-
-        pane.widthProperty().addListener((observable, oldValue, newValue) -> {
-            System.out.println("Panel width: " + newValue);
-            System.out.println("Table width: " + table.getWidth());
-        });
-
+        table.getColumns().forEach(col -> col.setSortable(false));
     }
-
-    // private void configureColumnStyle(TableColumn<hoursTasks, String> column) {
-    //     column.setCellFactory(col -> new TableCell<hoursTasks, String>() {
-    //         @Override
-    //         protected void updateItem(String item, boolean empty) {
-    //             super.updateItem(item, empty);
-    //             if (empty || item == null || item.isEmpty()) {
-    //                 setText(null);
-    //                 setStyle(""); // Domyślny styl
-    //             } else {
-    //                 setText(item);
-    //                 setStyle("-fx-background-color: lightblue; -fx-text-fill: black;"); // Styl dla wypełnionych
-    //             }
-    //         }
-    //     });
-    // }
-
 
     private void configureColumnStyle(TableColumn<hoursTasks, String> column) {
         column.setCellFactory(col -> new TableCell<hoursTasks, String>() {
@@ -240,32 +252,27 @@ public class DailyTimeTablePanel extends WelcomePanel {
                 } else {
                     // Jeśli komórka zawiera tekst, ustaw odpowiednią klasę CSS
                     setText(item);
+                    setStyle("-fx-font-weight: bold; -fx-alignment: center;");
 
-                    // Użycie switch do przypisania klasy CSS na podstawie tekstu
                     String cssClass;
                     switch (item) {
                         case "A":
-                            cssClass = "taskA"; // Klasa CSS dla Task A
+                            cssClass = "taskA";
                             break;
                         case "B":
-                            cssClass = "taskB"; // Klasa CSS dla Task B
+                            cssClass = "taskB";
                             break;
                         case "C":
-                            cssClass = "taskC"; // Klasa CSS dla Task C
+                            cssClass = "taskC";
                             break;
                         default:
-                            cssClass = "defaultTask"; // Klasa CSS domyślna
+                            cssClass = "defaultTask";
                             break;
                     }
 
-                    // Ustawienie odpowiedniej klasy CSS na komórce
                     getStyleClass().add(cssClass);
                 }
             }
         });
     }
-
-
-
-
 }
