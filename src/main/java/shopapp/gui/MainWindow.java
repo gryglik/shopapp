@@ -39,18 +39,21 @@ public class MainWindow {
       root.getChildren().remove(0);
       WareHousePanel wareHousePanel = new WareHousePanel(stage);
       root.getChildren().add(0, wareHousePanel.getPane());
+      slidingPanel.movePane();
     });
 
     slidingPanel.getTimeTableButton().setOnAction(event -> {
       root.getChildren().remove(0);
       DailyTimeTablePanel dailyTimeTablePanel = new DailyTimeTablePanel(stage, "10-12-2024");
       root.getChildren().add(0, dailyTimeTablePanel.getPane());
+      slidingPanel.movePane();
     });
 
     slidingPanel.getAssignmentsButton().setOnAction(event -> {
       root.getChildren().remove(0);
       AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage);
       root.getChildren().add(0, assignmentsPanel.getPane());
+      slidingPanel.movePane();
     });
 
     Scene scene = new Scene(root, 800, 600);
