@@ -56,12 +56,26 @@ public class DailyTimeTablePanel extends WelcomePanel {
 
         // Label z datą
         Label dateLabel = new Label("10-12-2024");
-        dateLabel.getStyleClass().add("daily-work-schedue-panel-title-label");
-        // dateLabel.setFont(new Font("Arial", 40));
-        AnchorPane.setTopAnchor(dateLabel, 100.0);
+        dateLabel.getStyleClass().add("daily-work-schedue-panel-date-label");
+        AnchorPane.setTopAnchor(dateLabel, 105.0);
         AnchorPane.setLeftAnchor(dateLabel, 0.0);
-        AnchorPane.setRightAnchor(dateLabel, 0.0);
+        AnchorPane.setRightAnchor(dateLabel, 20.0);
         dateLabel.setAlignment(Pos.CENTER);
+
+        //nextDateButton
+        Button nextDateButton = new Button(">");
+        nextDateButton.getStyleClass().add("daily-work-schedue-panel-next-date-button");
+        AnchorPane.setTopAnchor(nextDateButton, 100.0);
+        AnchorPane.setLeftAnchor(nextDateButton, 400.0);
+        AnchorPane.setRightAnchor(nextDateButton, 290.0);
+        // dateLabel.setAlignment(Pos.CENTER);
+
+        Button prevDateButton = new Button("<");
+        prevDateButton.getStyleClass().add("daily-work-schedue-panel-next-date-button");
+        AnchorPane.setTopAnchor(prevDateButton, 100.0);
+        AnchorPane.setLeftAnchor(prevDateButton, 250.0);
+        AnchorPane.setRightAnchor(prevDateButton, 400.0);
+
 
         // Separator data
         Separator dateSeparator = new Separator();
@@ -78,7 +92,7 @@ public class DailyTimeTablePanel extends WelcomePanel {
         AnchorPane.setRightAnchor(table, 10.0);
 
         // Dodawanie elementów do AnchorPane
-        pane.getChildren().addAll(titleLabel, dateLabel, titleSeparator, monthlyTimeTableButton, editTimeTableButton, buttonSeparator, dateSeparator, table);
+        pane.getChildren().addAll(titleLabel, dateLabel, titleSeparator, monthlyTimeTableButton, editTimeTableButton, nextDateButton, prevDateButton, buttonSeparator, dateSeparator, table);
     }
 
     private void configureTable() {

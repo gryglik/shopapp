@@ -26,9 +26,23 @@
   -fx-font-size: 20px;
 }
 
+.daily-work-schedue-panel-date-label {
+  -fx-font-size: 15px;
+  -fx-text-fill: rgb(0, 0, 0);
+  -fx-font-weight: bold;
+}
+
 .daily-work-schedue-panel-button {
   -fx-font-size: 15px;
   -fx-background-color: rgb(205, 237, 246);
+  -fx-border-color: none;
+  -fx-text-fill: rgb(0, 0, 0);
+  -fx-font-weight: bold;
+}
+
+.daily-work-schedue-panel-next-date-button {
+  -fx-font-size: 15px;
+  -fx-background-color: none;
   -fx-border-color: none;
   -fx-text-fill: rgb(0, 0, 0);
   -fx-font-weight: bold;
