@@ -14,11 +14,8 @@ public class AddToWarehouse extends WelcomePanel{
     super(stage);
 
     ObservableList<String> products = FXCollections.observableArrayList(
-                "Laptop",
-                "Smartfon",
-                "Tablet",
-                "Monitor",
-                "Klawiatura"
+                "TEODORES Chair",
+                "JANINGE Chair"
         );
 
     ComboBox<String> productComboBox = new ComboBox<>(products);
