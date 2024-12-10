@@ -59,7 +59,6 @@ public class MainWindow {
         root.getChildren().remove(0);
         AddToWareHousePanel addToWareHousePanel = new AddToWareHousePanel(stage);
         root.getChildren().add(0, addToWareHousePanel.getPane());
-        slidingPanel.movePane();
       });
     });
 
