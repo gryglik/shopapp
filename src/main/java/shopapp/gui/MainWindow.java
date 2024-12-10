@@ -19,6 +19,11 @@ public class MainWindow {
     TopPanel topPanel = new TopPanel(stage);
     root.getChildren().add(topPanel.getPane());
 
+    // CurrentTaskPanel taskPanel = new CurrentTaskPanel(stage);
+    // root.getChildren().add(taskPanel.getPane());
+    TaskPanel taskPanel = new TaskPanel(stage);
+    root.getChildren().add(taskPanel.getPane());
+
     // Sliding Panel
     SlidingPanel slidingPanel = new SlidingPanel();
     root.getChildren().add(slidingPanel.getPane());
