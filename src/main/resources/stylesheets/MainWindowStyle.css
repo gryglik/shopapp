@@ -14,7 +14,7 @@
 
 .top-panel-user-label {
   -fx-font-size: 19px;
-  -fx-padding: 2px;
+  -fx-padding: 2 10 2 10;
 }
 
 .top-panel-text-field {
@@ -86,7 +86,6 @@
   -fx-background-radius: 2px;
 }
 
-<<<<<<< src/main/resources/stylesheets/MainWindowStyle.css
 .taskA {
   -fx-background-color: lightblue;
   -fx-text-fill: black;
