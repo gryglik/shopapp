@@ -3,21 +3,49 @@
 }
 
 .top-panel {
-  -fx-background-color: rgb(205, 237, 246);
+  -fx-background-color: rgb(255, 255, 255);
+}
+
+.top-panel-item {
+  -fx-background-color:rgb(205, 237, 246);
+  -fx-border-radius: 10;
+  -fx-background-radius: 10;
+}
+
+.top-panel-user-label {
+  -fx-font-size: 19px;
+  -fx-padding: 2px;
+}
+
+.top-panel-text-field {
+  -fx-text-fill: black;
+  -fx-prompt-text-fill: gray;
 }
 
 .side-panel {
   -fx-background-color: rgb(205, 237, 246);
-  -fx-border-color: rgb(226, 226, 226);
   -fx-border-width: 2px 2px 2px 0;
-  -fx-border-radius: 0 10px 10px 0;
-  -fx-background-radius: 0 10px 10px 0;
+  -fx-border-radius: 0 15px 15px 0;
+  -fx-background-radius: 0 15px 15px 0;
 }
 
 .icon-user {
   -fx-background-color: transparent;
 }
 
-.logout-button:hover {
-  -fx-text-fill: #b80606;
+.side-panel-button {
+  -fx-background-color: transparent;
+  -fx-border-color: none;
+  -fx-text-fill: rgb(0, 0, 0);
+  -fx-font-weight: bold;
+}
+
+.side-panel-button:hover {
+  -fx-text-fill: rgb(103, 103, 103)
+}
+
+.separator {
+  -fx-border-color: none;
+  -fx-border-radius: 2px;
+  -fx-background-radius: 2px;
 }

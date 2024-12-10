@@ -4,13 +4,13 @@
   -fx-font-size: 20px;
   -fx-padding: 5px;
   -fx-cursor: hand;
-  -fx-border-radius: 1px;
+  -fx-border-radius: 4px;
   -fx-border-width: 2px;
   -fx-border-color: BLACK;
 }
 
 .button:hover {
-  -fx-text-fill: #373737;
+  -fx-text-fill: #424242;
 }
 
 .label {
@@ -29,4 +29,8 @@
   -fx-border-color: #ddd;
   -fx-border-radius: 5px;
   -fx-padding: 5px;
+}
+
+#my-table .table-column {
+  -fx-alignment: CENTER-RIGHT;
 }

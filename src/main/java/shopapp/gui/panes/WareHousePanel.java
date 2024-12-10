@@ -21,7 +21,6 @@ public class WareHousePanel extends WelcomePanel{
 
   public WareHousePanel(Stage stage){
     super(stage);
-    pane.getStyleClass().add("warehouse-panel");
 
     final Label label = new Label("Stock");
     label.setFont(new Font("Arial", 20));
@@ -50,10 +49,15 @@ public class WareHousePanel extends WelcomePanel{
     heightCol.setMinWidth(70);
     heightCol.setCellValueFactory(new PropertyValueFactory<Item, Float>("height"));
 
+    TableColumn<Item, Integer> amountCol = new TableColumn<Item, Integer>("Amount");
+    amountCol.setMinWidth(80);
+    amountCol.setCellValueFactory(new PropertyValueFactory<Item, Integer>("amount"));
+
     CatalogueService catalogueService = new CatalogueService();
     ObservableList<Item> items = FXCollections.observableArrayList(catalogueService.getAllItems());
     table.setItems(items);
-    List<TableColumn<Item, ?>> columns = Arrays.asList(nameCol, typeCol, priceCol, colourCol, lengthCol, widthCol, heightCol);
+    table.setId("my-table");
+    List<TableColumn<Item, ?>> columns = Arrays.asList(nameCol, typeCol, priceCol, colourCol, lengthCol, widthCol, heightCol, amountCol);
     table.getColumns().addAll(columns);
 
 

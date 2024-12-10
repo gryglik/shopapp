@@ -8,8 +8,8 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
-import shopapp.model.User;
-import shopapp.service.UserService;
+import shopapp.model.Employee;
+import shopapp.service.EmployeeService;
 
 public class LoginWindow {
   public void start() {
@@ -17,16 +17,16 @@ public class LoginWindow {
     GridPane gridPane = createGridPane();
 
     // UI components
-    Label usernameLabel = new Label("Login:");
-    TextField usernameField = new TextField();
+    Label loginLabel = new Label("Login:");
+    TextField loginField = new TextField();
     Label passwordLabel = new Label("Password:");
     PasswordField passwordField = new PasswordField();
     Button loginButton = new Button("Sign in");
     Label errorLabel = new Label();
 
     // Layout setup
-    gridPane.add(usernameLabel, 0, 0);
-    gridPane.add(usernameField, 1, 0);
+    gridPane.add(loginLabel, 0, 0);
+    gridPane.add(loginField, 1, 0);
     gridPane.add(passwordLabel, 0, 1);
     gridPane.add(passwordField, 1, 1);
     gridPane.add(loginButton, 1, 2);
@@ -36,7 +36,7 @@ public class LoginWindow {
     errorLabel.getStyleClass().add("error-label");
 
     // Event handling
-    loginButton.setOnAction(event -> handleLogin(usernameField, passwordField, errorLabel, stage));
+    loginButton.setOnAction(event -> handleLogin(loginField, passwordField, errorLabel, stage));
 
     // Scene and stage setup
     Scene loginMenu = new Scene(gridPane, 400, 200);
@@ -56,17 +56,17 @@ public class LoginWindow {
       return gridPane;
   }
 
-  private void handleLogin(TextField usernameField,
+  private void handleLogin(TextField employeenameField,
     TextField passwordField, Label errorLabel, Stage stage) {
-      String login = usernameField.getText();
+      String login = employeenameField.getText();
       String password = passwordField.getText();
-      UserService userService = new UserService();
+      EmployeeService employeeService = new EmployeeService();
 
       try {
-        User user = userService.authenticate(login, password);
+        Employee employee = employeeService.authenticate(login, password);
         stage.close();
         MainWindow mainWindow = new MainWindow();
-        mainWindow.start(user);
+        mainWindow.start(employee);
       } catch (Exception e) {
         errorLabel.setText(e.getMessage());
         passwordField.clear();

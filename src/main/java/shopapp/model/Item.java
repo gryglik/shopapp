@@ -34,4 +34,7 @@ public class Item {
 
   @Column(name = "height", nullable = false)
   private float height;
+
+  @Column(name = "amount", nullable = false)
+  private int amount;
 }

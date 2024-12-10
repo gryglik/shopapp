@@ -7,13 +7,16 @@ import lombok.NoArgsConstructor;
 
 @Data @AllArgsConstructor @NoArgsConstructor
 @Entity
-@Table(name = "ItemWarehouse")
-public class ItemWarehouse{
+@Table(name = "employees")
+public class Employee {
 
   @Id @GeneratedValue(strategy = GenerationType.AUTO)
   @Column(name = "id")
   private int id;
 
-  @Column(name = "amount", nullable = false)
-  private String amount;
+  @Column(name = "login", nullable = false, unique = true)
+  private String login;
+
+  @Column(name = "password", nullable = false)
+  private String password;
 }

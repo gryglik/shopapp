@@ -1,7 +1,7 @@
 package shopapp.repository;
 
-import shopapp.exception.UserNotFoundException;
-import shopapp.model.User;
+import shopapp.exception.EmployeeNotFoundException;
+import shopapp.model.Employee;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
@@ -9,24 +9,25 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Root;
 
-public class UserRepository {
+public class EmployeeRepository {
   private final EntityManager entityManager;
   private final CriteriaBuilder criteriaBuilder;
 
-  public UserRepository() {
+  public EmployeeRepository() {
     entityManager = DatabaseManager.getEmf().createEntityManager();
     criteriaBuilder = entityManager.getCriteriaBuilder();
   }
 
-  public User findByUsername(String login) {
-    CriteriaQuery<User> query = criteriaBuilder.createQuery(User.class);
-    Root<User> root = query.from(User.class);
+  public Employee findByLogin(String login) {
+    CriteriaQuery<Employee> query = criteriaBuilder.createQuery(Employee.class);
+    Root<Employee> root = query.from(Employee.class);
 
     query.select(root).where(criteriaBuilder.equal(root.get("login"), login));
     try {
       return entityManager.createQuery(query).getSingleResult();
     } catch (NoResultException e) {
-      throw new UserNotFoundException("User with login: " + login + " not found.");
+      //throw new EmployeeNotFoundException("Employee with login: " + login + " not found.");
+      throw new EmployeeNotFoundException("Invalid login");
     }
   }
 }
