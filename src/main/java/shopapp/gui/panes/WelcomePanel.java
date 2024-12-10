@@ -18,4 +18,5 @@ public class WelcomePanel {
     AnchorPane.setLeftAnchor(pane, 80.0);
     AnchorPane.setRightAnchor(pane, 0.0);
   }
+
 }

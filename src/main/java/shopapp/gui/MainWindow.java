@@ -41,6 +41,18 @@ public class MainWindow {
       root.getChildren().add(0, wareHousePanel.getPane());
     });
 
+    slidingPanel.getTimeTableButton().setOnAction(event -> {
+      root.getChildren().remove(0);
+      DailyTimeTablePanel dailyTimeTablePanel = new DailyTimeTablePanel(stage, "10-12-2024");
+      root.getChildren().add(0, dailyTimeTablePanel.getPane());
+    });
+
+    slidingPanel.getAssignmentsButton().setOnAction(event -> {
+      root.getChildren().remove(0);
+      AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage);
+      root.getChildren().add(0, assignmentsPanel.getPane());
+    });
+
     Scene scene = new Scene(root, 800, 600);
     scene.getStylesheets().addAll(getClass().getResource("/stylesheets/MainStyle.css").toExternalForm(),
     getClass().getResource("/stylesheets/MainWindowStyle.css").toExternalForm());
