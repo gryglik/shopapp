@@ -30,3 +30,7 @@
   -fx-border-radius: 5px;
   -fx-padding: 5px;
 }
+
+#my-table .table-column {
+  -fx-alignment: CENTER-RIGHT;
+}

@@ -1,5 +1,11 @@
 package shopapp.gui.panes;
-import shopapp.repository.PublicVariables;
+import shopapp.service.CatalogueService;
+
+import java.util.Arrays;
+import java.util.List;
+
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -15,7 +21,6 @@ public class WareHousePanel extends WelcomePanel{
 
   public WareHousePanel(Stage stage){
     super(stage);
-    pane.getStyleClass().add("warehouse-panel");
 
     final Label label = new Label("Stock");
     label.setFont(new Font("Arial", 20));
@@ -44,8 +49,16 @@ public class WareHousePanel extends WelcomePanel{
     heightCol.setMinWidth(70);
     heightCol.setCellValueFactory(new PropertyValueFactory<Item, Float>("height"));
 
-    table.setItems(PublicVariables.warehouse);
-    table.getColumns().addAll(nameCol, typeCol, priceCol, colourCol, lengthCol, widthCol, heightCol);
+    TableColumn<Item, Integer> amountCol = new TableColumn<Item, Integer>("Amount");
+    amountCol.setMinWidth(80);
+    amountCol.setCellValueFactory(new PropertyValueFactory<Item, Integer>("amount"));
+
+    CatalogueService catalogueService = new CatalogueService();
+    ObservableList<Item> items = FXCollections.observableArrayList(catalogueService.getAllItems());
+    table.setItems(items);
+    table.setId("my-table");
+    List<TableColumn<Item, ?>> columns = Arrays.asList(nameCol, typeCol, priceCol, colourCol, lengthCol, widthCol, heightCol, amountCol);
+    table.getColumns().addAll(columns);
 
 
     VBox vbox = new VBox(10);
