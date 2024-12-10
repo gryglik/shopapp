@@ -70,21 +70,12 @@ public class DailyTimeTablePanel extends WelcomePanel {
         AnchorPane.setRightAnchor(nextDateButton, 290.0);
 
         nextDateButton.setOnAction(event -> {
-            // Zmień datę na "11-12-2024"
+            // do zmiany po połączeniu z bd
             today = "11-12-2024";
             loadProperDayToTable(today);
             table.getColumns().forEach(column -> configureColumnStyle((TableColumn<hoursTasks, String>) column));
             dateLabel.setText(this.today);
-            // updateColumns();
         });
-
-        // nextDateButton.setOnAction(event -> {
-        //     today = "11-12-2024"; // Przykład, zmienisz w zależności od daty
-        //     pane.getChildren().clear();
-        //     DailyTimeTablePanel newPanel = new DailyTimeTablePanel(stage, today);
-        //     // pane.getChildren().addAll(newPanel.getChildren());
-        //     pane.getChildren().addAll(newPanel.getPane().getChildren());
-        // });
 
         Button prevDateButton = new Button("<");
         prevDateButton.getStyleClass().add("daily-work-schedue-panel-next-date-button");
@@ -101,14 +92,6 @@ public class DailyTimeTablePanel extends WelcomePanel {
             // updateColumns();
         });
 
-        // prevDateButton.setOnAction(event -> {
-        //     // Zmień datę na "09-12-2024"
-        //     today = "10-12-2024"; // Przykład, zmienisz w zależności od daty
-        //     pane.getChildren().clear();
-        //     DailyTimeTablePanel newPanel = new DailyTimeTablePanel(stage, today);
-        //     // pane.getChildren().addAll(newPanel.getChildren());
-        //     pane.getChildren().addAll(newPanel.getPane().getChildren());
-        // });
 
         // Separator data
         Separator dateSeparator = new Separator();
@@ -116,15 +99,12 @@ public class DailyTimeTablePanel extends WelcomePanel {
         AnchorPane.setLeftAnchor(dateSeparator, 0.0);
         AnchorPane.setRightAnchor(dateSeparator, 0.0);
 
-        // Konfiguracja tabeli
-        configureTable();
 
-        // Pozycjonowanie tabeli
+        configureTable();
         AnchorPane.setTopAnchor(table, 150.0);
         AnchorPane.setLeftAnchor(table, 10.0);
         AnchorPane.setRightAnchor(table, 10.0);
 
-        // Dodawanie elementów do AnchorPane
         pane.getChildren().addAll(titleLabel, dateLabel, titleSeparator, monthlyTimeTableButton, editTimeTableButton, nextDateButton, prevDateButton, buttonSeparator, dateSeparator, table);
     }
 
@@ -153,79 +133,14 @@ public class DailyTimeTablePanel extends WelcomePanel {
 
 
     private void createColumns(){
-        TableColumn<hoursTasks, String> hour6Col = new TableColumn<>("6");
-        hour6Col.setCellValueFactory(new PropertyValueFactory<>("hour6"));
-        configureColumnStyle(hour6Col);
 
-        TableColumn<hoursTasks, String> hour7Col = new TableColumn<>("7");
-        hour7Col.setCellValueFactory(new PropertyValueFactory<>("hour7"));
-        configureColumnStyle(hour7Col);
-
-        TableColumn<hoursTasks, String> hour8Col = new TableColumn<>("8");
-        hour8Col.setCellValueFactory(new PropertyValueFactory<>("hour8"));
-        configureColumnStyle(hour8Col);
-
-        TableColumn<hoursTasks, String> hour9Col = new TableColumn<>("9");
-        hour9Col.setCellValueFactory(new PropertyValueFactory<>("hour9"));
-        configureColumnStyle(hour9Col);
-
-        TableColumn<hoursTasks, String> hour10Col = new TableColumn<>("10");
-        hour10Col.setCellValueFactory(new PropertyValueFactory<>("hour10"));
-        configureColumnStyle(hour10Col);
-
-        TableColumn<hoursTasks, String> hour11Col = new TableColumn<>("11");
-        hour11Col.setCellValueFactory(new PropertyValueFactory<>("hour11"));
-        configureColumnStyle(hour11Col);
-
-        TableColumn<hoursTasks, String> hour12Col = new TableColumn<>("12");
-        hour12Col.setCellValueFactory(new PropertyValueFactory<>("hour12"));
-        configureColumnStyle(hour12Col);
-
-        TableColumn<hoursTasks, String> hour13Col = new TableColumn<>("13");
-        hour13Col.setCellValueFactory(new PropertyValueFactory<>("hour13"));
-        configureColumnStyle(hour13Col);
-
-        TableColumn<hoursTasks, String> hour14Col = new TableColumn<>("14");
-        hour14Col.setCellValueFactory(new PropertyValueFactory<>("hour14"));
-        configureColumnStyle(hour14Col);
-
-        TableColumn<hoursTasks, String> hour15Col = new TableColumn<>("15");
-        hour15Col.setCellValueFactory(new PropertyValueFactory<>("hour15"));
-        configureColumnStyle(hour15Col);
-
-        TableColumn<hoursTasks, String> hour16Col = new TableColumn<>("16");
-        hour16Col.setCellValueFactory(new PropertyValueFactory<>("hour16"));
-        configureColumnStyle(hour16Col);
-
-        TableColumn<hoursTasks, String> hour17Col = new TableColumn<>("17");
-        hour17Col.setCellValueFactory(new PropertyValueFactory<>("hour17"));
-        configureColumnStyle(hour17Col);
-
-        TableColumn<hoursTasks, String> hour18Col = new TableColumn<>("18");
-        hour18Col.setCellValueFactory(new PropertyValueFactory<>("hour18"));
-        configureColumnStyle(hour18Col);
-
-        TableColumn<hoursTasks, String> hour19Col = new TableColumn<>("19");
-        hour19Col.setCellValueFactory(new PropertyValueFactory<>("hour19"));
-        configureColumnStyle(hour19Col);
-
-        TableColumn<hoursTasks, String> hour20Col = new TableColumn<>("20");
-        hour20Col.setCellValueFactory(new PropertyValueFactory<>("hour20"));
-        configureColumnStyle(hour20Col);
-
-        TableColumn<hoursTasks, String> hour21Col = new TableColumn<>("21");
-        hour21Col.setCellValueFactory(new PropertyValueFactory<>("hour21"));
-        configureColumnStyle(hour21Col);
-
-        TableColumn<hoursTasks, String> hour22Col = new TableColumn<>("22");
-        hour22Col.setCellValueFactory(new PropertyValueFactory<>("hour22"));
-        configureColumnStyle(hour22Col);
-
-        // Dodawanie kolumn do tabeli
-        table.getColumns().addAll(
-            hour6Col, hour7Col, hour8Col, hour9Col, hour10Col, hour11Col, hour12Col,
-            hour13Col, hour14Col, hour15Col, hour16Col, hour17Col, hour18Col, hour19Col,
-            hour20Col, hour21Col, hour22Col);
+        for (int i = 6; i <= 22; i++) {
+            String hour = String.valueOf(i);
+            TableColumn<hoursTasks, String> hourCol = new TableColumn<>(hour);
+            hourCol.setCellValueFactory(new PropertyValueFactory<>("hour" + hour));
+            configureColumnStyle(hourCol);
+            table.getColumns().add(hourCol);
+        }
 
         table.widthProperty().addListener((observable, oldValue, newValue) -> {
             double tableWidth = newValue.doubleValue() - 18.0;
@@ -246,11 +161,9 @@ public class DailyTimeTablePanel extends WelcomePanel {
                 super.updateItem(item, empty);
 
                 if (empty || item == null || item.isEmpty()) {
-                    // Jeśli komórka jest pusta lub ma pusty tekst, usuń tekst i styl
                     setText(null);
-                    setStyle(""); // Przywróć domyślny styl
+                    setStyle("");
                 } else {
-                    // Jeśli komórka zawiera tekst, ustaw odpowiednią klasę CSS
                     setText(item);
                     setStyle("-fx-font-weight: bold; -fx-alignment: center;");
 
@@ -269,7 +182,6 @@ public class DailyTimeTablePanel extends WelcomePanel {
                             cssClass = "defaultTask";
                             break;
                     }
-
                     getStyleClass().add(cssClass);
                 }
             }
