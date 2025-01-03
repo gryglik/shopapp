@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 
 @Data @AllArgsConstructor @NoArgsConstructor
 @Entity
-@Table(name = "catalogue")
+@Table(name = "items")
 public class Item {
 
   @Id @GeneratedValue(strategy = GenerationType.AUTO)
@@ -17,9 +17,6 @@ public class Item {
   @Column(name = "name", nullable = false)
   private String name;
 
-  @Column(name = "type", nullable = false)
-  private String type;
-
   @Column(name = "price", nullable = false)
   private float price;
 
@@ -27,14 +24,11 @@ public class Item {
   private String colour;
 
   @Column(name = "length", nullable = false)
-  private float length;
+  private int length;
 
   @Column(name = "width", nullable = false)
-  private float width;
+  private int width;
 
   @Column(name = "height", nullable = false)
-  private float height;
-
-  @Column(name = "amount", nullable = false)
-  private int amount;
+  private int height;
 }

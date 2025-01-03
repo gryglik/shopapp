@@ -8,9 +8,14 @@ public class ItemTest
 
   @Test
   public void createItem() {
-    Item item = new Item(1, "JANINGE Chair", "Dining Chair", 199, "white", 46, 50, 76, 0);
+    Item item = new Item(1, "chair", 199, "blue", 60, 70, 150);
 
-    assertTrue(item.getId()==1);
-    assertTrue(item.getColour().equals("white"));
+    assertTrue(item.getId() ==1 );
+    assertTrue(item.getName().equals("chair"));
+    assertTrue(item.getPrice() == 199);
+    assertTrue(item.getColour().equals("blue"));
+    assertTrue(item.getLength() == 60);
+    assertTrue(item.getWidth() == 70);
+    assertTrue(item.getHeight() == 150);
   }
 }
