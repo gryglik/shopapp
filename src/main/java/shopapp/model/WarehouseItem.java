@@ -1,0 +1,22 @@
+package shopapp.model;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data @AllArgsConstructor @NoArgsConstructor
+@Entity @Table(name = "warehouse_items")
+public class WarehouseItem {
+
+  @Id @GeneratedValue(strategy = GenerationType.AUTO)
+  @Column(name = "id")
+  private int id;
+
+  @Column(name = "quantity", nullable = false)
+  private int quantity;
+
+  @ManyToOne
+  @JoinColumn(name = "item_id", nullable = false)
+  private Item item;
+}
