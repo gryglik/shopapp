@@ -10,23 +10,23 @@ import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Root;
 
 public class EmployeeRepository {
-  private final EntityManager entityManager;
-  private final CriteriaBuilder criteriaBuilder;
-
-  public EmployeeRepository() {
-    entityManager = DatabaseManager.getEmf().createEntityManager();
-    criteriaBuilder = entityManager.getCriteriaBuilder();
-  }
-
   public Employee findByLogin(String login) {
-    CriteriaQuery<Employee> query = criteriaBuilder.createQuery(Employee.class);
+    EntityManager em = DatabaseManager.getEmf().createEntityManager();
+    CriteriaBuilder cb = em.getCriteriaBuilder();
+
+    CriteriaQuery<Employee> query = cb.createQuery(Employee.class);
     Root<Employee> root = query.from(Employee.class);
 
-    query.select(root).where(criteriaBuilder.equal(root.get("login"), login));
+    query.select(root).where(cb.equal(root.get("login"), login));
+    Employee employee = null;
     try {
-      return entityManager.createQuery(query).getSingleResult();
+      employee = em.createQuery(query).getSingleResult();
     } catch (NoResultException e) {
       throw new EmployeeNotFoundException("Invalid login");
+    } finally {
+      em.close();
     }
+
+    return employee;
   }
 }
