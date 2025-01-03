@@ -9,19 +9,14 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 
 public class WarehouseItemRepository {
-  private final EntityManager entityManager;
-  private final CriteriaBuilder criteriaBuilder;
-
-  public WarehouseItemRepository() {
-    entityManager = DatabaseManager.getEmf().createEntityManager();
-    criteriaBuilder = entityManager.getCriteriaBuilder();
-  }
-
   public List<WarehouseItem> findAll() {
-    CriteriaQuery<WarehouseItem> query = criteriaBuilder.createQuery(WarehouseItem.class);
-    return entityManager.createQuery(query
-      .select(query
-      .from(WarehouseItem.class)))
-      .getResultList();
+    EntityManager em = DatabaseManager.getEmf().createEntityManager();
+    CriteriaBuilder cb = em.getCriteriaBuilder();
+
+    CriteriaQuery<WarehouseItem> query = cb.createQuery(WarehouseItem.class);
+    query.select(query.from(WarehouseItem.class));
+    List<WarehouseItem> items = em.createQuery(query).getResultList();
+    em.close();
+    return items;
   }
 }

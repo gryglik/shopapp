@@ -8,14 +8,6 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 
 public class ItemRepository {
-  private final EntityManager entityManager;
-  private final CriteriaBuilder criteriaBuilder;
-
-  public ItemRepository() {
-    entityManager = DatabaseManager.getEmf().createEntityManager();
-    criteriaBuilder = entityManager.getCriteriaBuilder();
-  }
-
   // public Item findByName(String name) {
   //   CriteriaQuery<Item> query = criteriaBuilder.createQuery(Item.class);
   //   Root<Item> root = query.from(Item.class);
@@ -29,8 +21,15 @@ public class ItemRepository {
   // }
 
   public List<Item> findAll() {
-    CriteriaQuery<Item> query = criteriaBuilder.createQuery(Item.class);
+    EntityManager em = DatabaseManager.getEmf().createEntityManager();
+    CriteriaBuilder cb = em.getCriteriaBuilder();
+
+    CriteriaQuery<Item> query = cb.createQuery(Item.class);
     query.select(query.from(Item.class));
-    return entityManager.createQuery(query).getResultList();
+
+    List<Item> items = em.createQuery(query).getResultList();
+    em.close();
+
+    return items;
   }
 }
