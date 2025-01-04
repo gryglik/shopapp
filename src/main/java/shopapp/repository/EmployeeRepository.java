@@ -26,7 +26,6 @@ public class EmployeeRepository {
     } finally {
       em.close();
     }
-
     return employee;
   }
 }
