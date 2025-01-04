@@ -9,9 +9,9 @@ import lombok.NoArgsConstructor;
 @Entity @Table(name = "warehouse_items")
 public class WarehouseItem {
 
-  @Id @GeneratedValue(strategy = GenerationType.AUTO)
+  @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
   @Column(name = "id")
-  private int id;
+  private Integer id;
 
   @Column(name = "quantity", nullable = false)
   private int quantity;

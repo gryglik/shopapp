@@ -32,4 +32,20 @@ public class ItemRepository {
 
     return items;
   }
+
+  public void create(Item item) {
+    EntityManager em = DatabaseManager.getEmf().createEntityManager();
+    try {
+      em.getTransaction().begin();
+      em.persist(item);
+      em.getTransaction().commit();
+    } catch (Exception e) {
+      if (em.getTransaction().isActive()) {
+        em.getTransaction().rollback();
+      }
+      throw new RuntimeException("Failed to create item: " + item, e);
+    } finally {
+      em.close();
+    }
+  }
 }
