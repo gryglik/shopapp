@@ -19,4 +19,25 @@ public class WarehouseItemRepository {
     em.close();
     return items;
   }
+
+  public void addById(int id, int amount) {
+    EntityManager em = DatabaseManager.getEmf().createEntityManager();
+    try {
+      em.getTransaction().begin();
+
+      em.createQuery("UPDATE WarehouseItem p SET p.quantity = p.quantity + :amount WHERE p.id = :id")
+              .setParameter("amount", amount)
+              .setParameter("id", id)
+              .executeUpdate();
+
+      em.getTransaction().commit();
+    } catch (Exception e) {
+      if (em.getTransaction().isActive()) {
+          em.getTransaction().rollback();
+      }
+      throw new RuntimeException("Failed to add given amount of item with id: " + id, e);
+    } finally {
+      em.close();
+    }
+  }
 }

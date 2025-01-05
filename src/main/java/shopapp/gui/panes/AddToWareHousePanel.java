@@ -1,60 +1,19 @@
 package shopapp.gui.panes;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import shopapp.repository.WarehouseItemRepository;
 
 public class AddToWareHousePanel extends WelcomePanel{
   public AddToWareHousePanel(Stage stage){
     super(stage);
+    WarehouseItemRepository warehouseRepository = new WarehouseItemRepository();
 
-    ObservableList<String> products = FXCollections.observableArrayList(
-                "TEODORES Chair",
-                "JANINGE Chair"
-        );
-
-    ComboBox<String> productComboBox = new ComboBox<>(products);
-
-    productComboBox.setEditable(true);
-    productComboBox.setPromptText("Wybierz produkt");
-
-    TextField comboBoxEditor = productComboBox.getEditor();
-
-    comboBoxEditor.textProperty().addListener((observable, oldValue, newValue) -> {
-        ObservableList<String> filteredItems = FXCollections.observableArrayList();
-        for (String item : products) {
-            if (item.toLowerCase().startsWith(newValue.toLowerCase())) {
-                filteredItems.add(item);
-            }
-        }
-        productComboBox.setItems(filteredItems);
-
-        if (newValue.isEmpty()) {
-            productComboBox.setItems(products);
-        }
-    });
-
-    productComboBox.focusedProperty().addListener((observable, oldValue, newValue) -> {
-        if (!newValue) {
-            String typedValue = comboBoxEditor.getText();
-            if (!products.contains(typedValue)) {
-                comboBoxEditor.setText("");
-            }
-        }
-    });
-
-    productComboBox.setEditable(true);
-    productComboBox.setPromptText("Wybierz produkt");
-
-    productComboBox.setOnAction(e -> {
-        String selectedProduct = productComboBox.getValue();
-        System.out.println("Wybrano produkt: " + selectedProduct);
-    });
+    TextField idField = new TextField();
+    idField.setPromptText("Podaj id");
 
     TextField quantityField = new TextField();
     quantityField.setPromptText("Podaj ilość");
@@ -67,21 +26,19 @@ public class AddToWareHousePanel extends WelcomePanel{
 
     Button addButton = new Button("Dodaj");
     addButton.setOnAction(e -> {
-        String selectedProduct = productComboBox.getValue();
-        String quantityText = quantityField.getText();
+      try {
+        int id = Integer.parseInt(idField.getText());
+        int quantity = Integer.parseInt(quantityField.getText());
 
-        if (selectedProduct == null || selectedProduct.isEmpty()) {
-            System.out.println("Wybierz produkt!");
-        } else if (quantityText.isEmpty()) {
-            System.out.println("Podaj ilość!");
-        } else {
-            int quantity = Integer.parseInt(quantityText);
-            System.out.println("Dodano: " + selectedProduct + " (ilość: " + quantity + ")");
-            quantityField.clear();
-        }
+        warehouseRepository.addById(id, quantity);
+        System.out.println("Sukces");
+      } catch (NumberFormatException ex) {
+        System.out.println("Błąd: Nieprawidłowe dane. Upewnij się, że wprowadziłeś liczby.");
+      }
+
     });
 
-    HBox inputRow = new HBox(10, productComboBox, quantityField, addButton);
+    HBox inputRow = new HBox(10, idField, quantityField, addButton);
     inputRow.setStyle("-fx-alignment: center;");
 
     VBox vbox = new VBox(15, inputRow);

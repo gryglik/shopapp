@@ -13,8 +13,8 @@ public class WarehouseItemRepositoryTest {
   @Test
   public void findAllBasic()
   {
-    WarehouseItemRepository warehouse = new WarehouseItemRepository();
-    List<WarehouseItem> items = warehouse.findAll();
+    WarehouseItemRepository warehouseRepository = new WarehouseItemRepository();
+    List<WarehouseItem> items = warehouseRepository.findAll();
 
     WarehouseItem wItem1 = items.get(0);
     WarehouseItem wItem2 = items.get(1);
@@ -28,5 +28,23 @@ public class WarehouseItemRepositoryTest {
     Item item1 = wItem1.getItem();
     assertTrue(item1.getId() == 1);
     assertTrue(item1.getName().equals("TEODORES Chair"));
+  }
+
+  @Test
+  public void addByIdBasic(){
+    WarehouseItemRepository warehouseRepository = new WarehouseItemRepository();
+    List<WarehouseItem> items = warehouseRepository.findAll();
+
+    WarehouseItem item = items.get(0);
+
+    assertTrue(item.getId() == 1);
+    assertTrue(item.getQuantity() == 1);
+
+    warehouseRepository.addById(1, 5);
+
+    items = warehouseRepository.findAll();
+    item = items.get(0);
+    assertTrue(item.getId() == 1);
+    assertTrue(item.getQuantity() == 6);
   }
 }
