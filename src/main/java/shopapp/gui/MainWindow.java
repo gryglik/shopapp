@@ -11,9 +11,17 @@ public class MainWindow {
     Stage stage = new Stage();
     AnchorPane root = new AnchorPane();
 
+    // panele które się nie zmieniają wystarczy zainicjalizować na początku
+    // te które powinnny się zmieniać/resetować - przy kliknięciu
+    // Nowe zamówienie, Sprawdź status, Dodaj przedmiot - resetowane
+    // Grafik dzienny, Magazyn - resetowane
+
     // Welcome Panel
     StartPanel startPanel = new StartPanel(stage);
     root.getChildren().add(startPanel.getPane());
+
+    // Assignments Panel - dla każdego typu pracownika inny panel
+    AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage);
 
     // Top Panel
     TopPanel topPanel = new TopPanel(stage);
@@ -31,8 +39,7 @@ public class MainWindow {
 
     sidePanel.getHomeButton().setOnAction(event -> {
       root.getChildren().remove(0);
-      WelcomePanel welcomePanel2 = new WelcomePanel(stage);
-      root.getChildren().add(0, welcomePanel2.getPane());
+      root.getChildren().add(0, startPanel.getPane());
     });
 
     slidingPanel.getWarehouseButton().setOnAction(event -> {
@@ -51,15 +58,21 @@ public class MainWindow {
 
     slidingPanel.getAssignmentsButton().setOnAction(event -> {
       root.getChildren().remove(0);
-      AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage);
+      // AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage);
       root.getChildren().add(0, assignmentsPanel.getPane());
       slidingPanel.movePane();
 
-      assignmentsPanel.getAddItemButton().setOnAction(event2 -> {
-        root.getChildren().remove(0);
-        AddToWareHousePanel addToWareHousePanel = new AddToWareHousePanel(stage);
-        root.getChildren().add(0, addToWareHousePanel.getPane());
-      });
+      // assignmentsPanel.getAddItemButton().setOnAction(event2 -> {
+      //   root.getChildren().remove(0);
+      //   AddToWareHousePanel addToWareHousePanel = new AddToWareHousePanel(stage);
+      //   root.getChildren().add(0, addToWareHousePanel.getPane());
+      // });
+    });
+
+    assignmentsPanel.getAddItemButton().setOnAction(event -> {
+      root.getChildren().remove(0);
+      AddToWareHousePanel addToWareHousePanel = new AddToWareHousePanel(stage);
+      root.getChildren().add(0, addToWareHousePanel.getPane());
     });
 
     Scene scene = new Scene(root, 800, 600);
