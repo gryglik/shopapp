@@ -1,15 +1,10 @@
 package shopapp.repository;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
 import java.util.List;
-
 import shopapp.model.Item;
 import org.junit.jupiter.api.Test;
-
 import shopapp.model.WarehouseItem;
-import shopapp.service.WarehouseItemService;
 
 public class WarehouseItemRepositoryTest {
   @Test

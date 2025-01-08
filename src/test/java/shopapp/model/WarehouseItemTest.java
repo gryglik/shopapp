@@ -1,5 +1,6 @@
 package shopapp.model;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -13,9 +14,9 @@ public class WarehouseItemTest {
     Warehouse warehouse = new Warehouse(1, "Sklep", address);
     WarehouseItem wItem = new WarehouseItem(1, 5, item, warehouse);
 
-    assertTrue(wItem.getId() == 1);
-    assertTrue(wItem.getQuantity() == 5);
+    assertEquals(1, (int) wItem.getId());
+    assertEquals(5, wItem.getQuantity());
     Item fetchedItem = wItem.getItem();
-    assertTrue(fetchedItem.getId() == 1);
+    assertEquals(1, (int) fetchedItem.getId());
   }
 }

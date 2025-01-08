@@ -1,6 +1,5 @@
 package shopapp.repository;
 
-import jakarta.persistence.NoResultException;
 import shopapp.model.Item;
 
 import java.util.List;

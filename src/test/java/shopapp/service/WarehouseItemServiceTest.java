@@ -44,8 +44,6 @@ public class WarehouseItemServiceTest {
   @Test
   public void addByIdProductNotInWarehouse(){
     WarehouseItemRepository warehouseRepository = new WarehouseItemRepository();
-    List<WarehouseItem> items = warehouseRepository.findAllFromWarehouse(1);
-
     assertNull(warehouseRepository.findById(3, 1));
 
     WarehouseItemService warehouseService = new WarehouseItemService();

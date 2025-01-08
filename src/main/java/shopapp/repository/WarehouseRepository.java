@@ -1,7 +1,6 @@
 package shopapp.repository;
 
 import jakarta.persistence.EntityManager;
-import shopapp.model.Item;
 import shopapp.model.Warehouse;
 
 

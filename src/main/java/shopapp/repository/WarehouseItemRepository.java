@@ -1,7 +1,5 @@
 package shopapp.repository;
 
-import jakarta.persistence.NoResultException;
-import jakarta.persistence.PersistenceException;
 import jakarta.persistence.criteria.Predicate;
 import shopapp.model.*;
 

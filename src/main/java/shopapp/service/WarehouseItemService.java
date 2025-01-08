@@ -7,7 +7,6 @@ import shopapp.model.Warehouse;
 import shopapp.model.WarehouseItem;
 import shopapp.repository.ItemRepository;
 import shopapp.repository.WarehouseItemRepository;
-import shopapp.repository.WarehouseRepository;
 
 public class WarehouseItemService {
   private final WarehouseItemRepository wItemRepository;

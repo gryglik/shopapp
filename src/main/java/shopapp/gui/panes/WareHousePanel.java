@@ -17,11 +17,10 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
 
 public class WareHousePanel extends WelcomePanel{
-  private TableView<WarehouseItem> table = new TableView<WarehouseItem>();
-
   public WareHousePanel(Stage stage){
     super(stage);
 
+    final TableView<WarehouseItem> table = new TableView<WarehouseItem>();
     final Label label = new Label("Stock");
     label.setFont(new Font("Arial", 20));
 
