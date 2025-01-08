@@ -1,0 +1,24 @@
+package shopapp.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Data @AllArgsConstructor @NoArgsConstructor
+@Entity
+public class OrderItem {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "order_item_id")
+  private Integer id;
+
+  @Column(name = "quantity", nullable = false)
+  private int quantity;
+
+  @ManyToOne
+  @JoinColumn(name = "item_id", nullable = false)
+  private Item item;
+
+  @ManyToOne
+  @JoinColumn(name = "order_id", nullable = false)
+  private Order order;
+}

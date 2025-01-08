@@ -1,7 +1,5 @@
 package shopapp.model;
 
-import java.math.BigInteger;
-
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -11,7 +9,7 @@ public class EmployeeCredentials {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   @Column(name = "employee_credentials_id")
-  private BigInteger id;
+  private Integer id;
 
   @Column(name = "username", nullable = false, unique = true)
   private String username;
