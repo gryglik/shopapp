@@ -1,22 +1,25 @@
 package shopapp.service;
 
-import shopapp.repository.EmployeeRepository;
+import shopapp.repository.EmployeeCredentialsRepository;
 import shopapp.exception.InvalidPasswordException;
 import shopapp.model.Employee;
+import shopapp.model.EmployeeCredentials;
 
 public class EmployeeService {
-  private final EmployeeRepository EmployeeRepository;
+  // private final EmployeeRepository EmployeeRepository;
 
-  public EmployeeService() {
-    EmployeeRepository = new EmployeeRepository();
-  }
+  // public EmployeeService() {
+  //   EmployeeRepository = new EmployeeRepository();
+  // }
 
-  public Employee authenticate(String login, String password) {
-    Employee employee = EmployeeRepository.findByLogin(login);
-    if (employee.getPassword().equals(password)) {
-      return employee;
+  public Employee authenticate(String username, String password) {
+    EmployeeCredentialsRepository employeecCredentialsRepository = new EmployeeCredentialsRepository();
+    EmployeeCredentials employeeCredentials = employeecCredentialsRepository.findByUsername(username);
+
+    if (employeeCredentials.getPassword().equals(password)) {
+      return employeeCredentials.getEmployee();
     } else {
-      throw new InvalidPasswordException("Invalid password");
+      throw new InvalidPasswordException("Invalid");
     }
   }
 }
