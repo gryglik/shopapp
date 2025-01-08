@@ -14,7 +14,7 @@ public class WarehouseItemRepositoryTest {
   public void findAllBasic()
   {
     WarehouseItemRepository warehouseRepository = new WarehouseItemRepository();
-    List<WarehouseItem> items = warehouseRepository.findAll();
+    List<WarehouseItem> items = warehouseRepository.findAllFromWarehouse(1);
 
     WarehouseItem wItem1 = items.get(0);
     WarehouseItem wItem2 = items.get(1);
@@ -33,16 +33,16 @@ public class WarehouseItemRepositoryTest {
   @Test
   public void addByIdBasic(){
     WarehouseItemRepository warehouseRepository = new WarehouseItemRepository();
-    List<WarehouseItem> items = warehouseRepository.findAll();
+    List<WarehouseItem> items = warehouseRepository.findAllFromWarehouse(1);
 
     WarehouseItem item = items.get(0);
 
     assertTrue(item.getId() == 1);
     assertTrue(item.getQuantity() == 1);
 
-    warehouseRepository.addById(1, 5);
+    warehouseRepository.addById(1, 5, 1);
 
-    items = warehouseRepository.findAll();
+    items = warehouseRepository.findAllFromWarehouse(1);
     item = items.get(0);
     assertTrue(item.getId() == 1);
     assertTrue(item.getQuantity() == 6);

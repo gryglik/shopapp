@@ -13,7 +13,7 @@ public class WarehouseItemServiceTest {
   public void testGetAll() {
     WarehouseItemService warehouseItemService = new WarehouseItemService();
 
-    List<WarehouseItem> items = warehouseItemService.getAll();
+    List<WarehouseItem> items = warehouseItemService.getAll(1);
 
     WarehouseItem wItem = items.get(0);
     assertTrue(wItem.getId() == 1);
