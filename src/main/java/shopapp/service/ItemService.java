@@ -5,13 +5,13 @@ import shopapp.model.Item;
 import java.util.List;
 
 public class ItemService {
-  private final ItemRepository catalogueRepository;
+  private final ItemRepository itemRepository;
 
   public ItemService() {
-    catalogueRepository = new ItemRepository();
+    itemRepository = new ItemRepository();
   }
 
   public List<Item> getAllItems() {
-    return catalogueRepository.findAll();
+    return itemRepository.findAll();
 }
 }

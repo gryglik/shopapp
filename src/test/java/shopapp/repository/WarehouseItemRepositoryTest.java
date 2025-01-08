@@ -1,6 +1,7 @@
 package shopapp.repository;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
 
@@ -8,6 +9,7 @@ import shopapp.model.Item;
 import org.junit.jupiter.api.Test;
 
 import shopapp.model.WarehouseItem;
+import shopapp.service.WarehouseItemService;
 
 public class WarehouseItemRepositoryTest {
   @Test
@@ -19,32 +21,38 @@ public class WarehouseItemRepositoryTest {
     WarehouseItem wItem1 = items.get(0);
     WarehouseItem wItem2 = items.get(1);
 
-    assertTrue(wItem1.getId() == 1);
-    assertTrue(wItem1.getQuantity() == 1);
+    assertEquals(1, (int) wItem1.getId());
+    assertEquals(1, wItem1.getQuantity());
 
-    assertTrue(wItem2.getId() == 2);
-    assertTrue(wItem2.getQuantity() == 2);
+    assertEquals(2, (int) wItem2.getId());
+    assertEquals(2, wItem2.getQuantity());
 
     Item item1 = wItem1.getItem();
-    assertTrue(item1.getId() == 1);
-    assertTrue(item1.getName().equals("TEODORES Chair"));
+    assertEquals(1, (int) item1.getId());
+    assertEquals("TEODORES Chair", item1.getName());
   }
 
   @Test
-  public void addByIdBasic(){
+  public void findAllBasicForSecondWarehouse()
+  {
     WarehouseItemRepository warehouseRepository = new WarehouseItemRepository();
-    List<WarehouseItem> items = warehouseRepository.findAllFromWarehouse(1);
+    List<WarehouseItem> items = warehouseRepository.findAllFromWarehouse(2);
 
-    WarehouseItem item = items.get(0);
+    WarehouseItem wItem1 = items.get(0);
+    WarehouseItem wItem2 = items.get(1);
 
-    assertTrue(item.getId() == 1);
-    assertTrue(item.getQuantity() == 1);
-
-    warehouseRepository.addById(1, 5, 1);
-
-    items = warehouseRepository.findAllFromWarehouse(1);
-    item = items.get(0);
-    assertTrue(item.getId() == 1);
-    assertTrue(item.getQuantity() == 6);
+    assertEquals(8, wItem1.getQuantity());
+    assertEquals(7, wItem2.getQuantity());
   }
+
+  @Test
+  public void findById(){
+    WarehouseItemRepository warehouseRepository = new WarehouseItemRepository();
+    WarehouseItem warehouseItem = warehouseRepository.findById(1, 2);
+
+    assertEquals(3, warehouseItem.getId());
+    assertEquals(8, warehouseItem.getQuantity());
+    assertEquals("TEODORES Chair", warehouseItem.getItem().getName());
+  }
+
 }

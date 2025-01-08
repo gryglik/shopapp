@@ -1,16 +1,18 @@
 package shopapp.gui.panes;
 
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import shopapp.repository.WarehouseItemRepository;
+import shopapp.service.WarehouseItemService;
 
 public class AddToWareHousePanel extends WelcomePanel{
   public AddToWareHousePanel(Stage stage){
     super(stage);
-    WarehouseItemRepository warehouseRepository = new WarehouseItemRepository();
+    WarehouseItemService warehouseService = new WarehouseItemService();
 
     TextField idField = new TextField();
     idField.setPromptText("Podaj id");
@@ -24,27 +26,41 @@ public class AddToWareHousePanel extends WelcomePanel{
         }
     });
 
+    VBox vbox = getVBox(idField, quantityField, warehouseService);
+
+
+    pane.getChildren().add(vbox);
+  }
+
+  private static VBox getVBox(TextField idField, TextField quantityField, WarehouseItemService warehouseService) {
+    Label messageLabel = new Label();
+
     Button addButton = new Button("Dodaj");
     addButton.setOnAction(e -> {
       try {
         int id = Integer.parseInt(idField.getText());
         int quantity = Integer.parseInt(quantityField.getText());
 
-        warehouseRepository.addById(id, quantity, 1);
-        System.out.println("Sukces");
-      } catch (NumberFormatException ex) {
-        System.out.println("Błąd: Nieprawidłowe dane. Upewnij się, że wprowadziłeś liczby.");
+        warehouseService.addById(id, quantity, 1);
+        messageLabel.setText("Sukces: Dane zostały dodane.");
+        messageLabel.setStyle("-fx-text-fill: green;");
+
+      } catch (IllegalArgumentException ex) {
+        messageLabel.setText("Błąd: " + ex.getMessage());
+        messageLabel.setStyle("-fx-text-fill: red;");
+      } catch (Exception ex) {
+        messageLabel.setText("Błąd: Wystąpił nieoczekiwany problem.");
+        messageLabel.setStyle("-fx-text-fill: red;");
       }
 
     });
 
+
     HBox inputRow = new HBox(10, idField, quantityField, addButton);
     inputRow.setStyle("-fx-alignment: center;");
 
-    VBox vbox = new VBox(15, inputRow);
+    VBox vbox = new VBox(15, inputRow, messageLabel);
     vbox.setStyle("-fx-padding: 20; -fx-alignment: center;");
-
-
-    pane.getChildren().add(vbox);
+    return vbox;
   }
 }

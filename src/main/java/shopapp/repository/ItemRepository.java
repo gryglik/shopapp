@@ -1,5 +1,6 @@
 package shopapp.repository;
 
+import jakarta.persistence.NoResultException;
 import shopapp.model.Item;
 
 import java.util.List;
@@ -8,17 +9,6 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 
 public class ItemRepository {
-  // public Item findByName(String name) {
-  //   CriteriaQuery<Item> query = criteriaBuilder.createQuery(Item.class);
-  //   Root<Item> root = query.from(Item.class);
-
-  //   query.select(root).where(criteriaBuilder.equal(root.get("name"), name));
-  //   try {
-  //     return entityManager.createQuery(query).getSingleResult();
-  //   } catch (NoResultException e) {
-  //     throw new ItemNotFoundException("Item with name: " + name + " not found.");
-  //   }
-  // }
 
   public List<Item> findAll() {
     EntityManager em = DatabaseManager.getEmf().createEntityManager();
@@ -37,8 +27,7 @@ public class ItemRepository {
     EntityManager em = DatabaseManager.getEmf().createEntityManager();
     try {
       em.getTransaction().begin();
-      //em.persist(item);
-      em.merge(item);
+      em.persist(item);
       em.getTransaction().commit();
     } catch (Exception e) {
       if (em.getTransaction().isActive()) {
@@ -49,4 +38,16 @@ public class ItemRepository {
       em.close();
     }
   }
+
+  public Item findById(int id) {
+    EntityManager em = DatabaseManager.getEmf().createEntityManager();
+    Item item = null;
+    try {
+      item = em.find(Item.class, id);
+    } finally {
+      em.close();
+    }
+    return item;
+  }
+
 }

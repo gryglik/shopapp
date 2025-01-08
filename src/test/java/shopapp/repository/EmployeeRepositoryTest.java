@@ -3,9 +3,9 @@ package shopapp.repository;
 import shopapp.exception.EmployeeNotFoundException;
 import shopapp.model.Employee;
 
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class EmployeeRepositoryTest {
   @Test
@@ -14,8 +14,8 @@ public class EmployeeRepositoryTest {
 
     Employee employee = employeeRepository.findByLogin("user1");
 
-    assertTrue(employee.getLogin().equals("user1"));
-    assertTrue(employee.getPassword().equals("pass1"));
+    assertEquals("user1", employee.getLogin());
+    assertEquals("pass1", employee.getPassword());
   }
 
   @Test
