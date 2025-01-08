@@ -1,0 +1,46 @@
+package shopapp.repository;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+
+import shopapp.model.*;
+import org.junit.jupiter.api.Test;
+
+public class OrderRepositoryTest {
+  @Test
+  public void findAllBasic() {
+    OrderRepository orderRepository = new OrderRepository();
+
+    List<Order> orders = orderRepository.findAll();
+
+    Order order1 = orders.get(0);
+
+    assertTrue(order1.getId() == 1);
+    assertTrue(order1.getEmployee().getId() == 1);
+    assertTrue(order1.getEmployee().getFirstName().equals("Jan"));
+
+    Order order2 = orders.get(1);
+    assertTrue(order2.getId() == 2);
+    assertTrue(order2.getEmployee().getId() == 1);
+    assertTrue(order2.getEmployee().getFirstName().equals("Jan"));
+  }
+
+  @Test
+  public void createBasic() {
+    OrderRepository orderRepository = new OrderRepository();
+    EmployeeCredentialsRepository employeeCredentialsRepository = new EmployeeCredentialsRepository();
+
+    Employee employee = employeeCredentialsRepository.findByUsername("user1").getEmployee();
+
+    Order order = new Order(null, employee);
+    orderRepository.create(order);
+
+    // to fix - check by different column
+    assertTrue(orderRepository.findAll()
+                             .stream()
+                             .filter(it -> it.getId() == 3)
+                             .findFirst()
+                             .isPresent());
+  }
+}

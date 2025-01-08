@@ -1,12 +1,13 @@
 package shopapp.service;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import org.junit.jupiter.api.Test;
 
 import shopapp.exception.InvalidPasswordException;
 import shopapp.exception.EmployeeNotFoundException;
 import shopapp.model.*;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 
 public class EmployeeServiceTest {
@@ -15,8 +16,10 @@ public class EmployeeServiceTest {
     EmployeeService employeeService = new EmployeeService();
     Employee employee = employeeService.authenticate("user1", "pass1");
 
-    assertEquals("user1", employee.getLogin());
-    assertEquals(1, (int) employee.getId());
+    assertTrue(employee.getFirstName().equals("Jan"));
+    assertTrue(employee.getLastName().equals("Kowalski"));
+    assertTrue(employee.getEmail().equals("jan.kowalski@example.com"));
+    assertTrue(employee.getPhoneNumber().equals("123456789"));
   }
 
   @Test

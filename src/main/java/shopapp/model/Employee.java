@@ -11,12 +11,18 @@ import lombok.NoArgsConstructor;
 public class Employee {
 
   @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "id")
+  @Column(name = "employee_id")
   private Integer id;
 
-  @Column(name = "login", nullable = false, unique = true)
-  private String login;
+  @Column(name = "first_name", nullable = false)
+  private String firstName;
 
-  @Column(name = "password", nullable = false)
-  private String password;
+  @Column(name = "last_name", nullable = false)
+  private String lastName;
+
+  @Column(name = "email", nullable = false)
+  private String email;
+
+  @Column(name = "phone_number", nullable = false)
+  private String phoneNumber;
 }
