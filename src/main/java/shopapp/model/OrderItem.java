@@ -5,6 +5,7 @@ import lombok.*;
 
 @Data @AllArgsConstructor @NoArgsConstructor
 @Entity
+@Table (name = "order_items")
 public class OrderItem {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
