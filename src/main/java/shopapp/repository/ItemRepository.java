@@ -37,7 +37,8 @@ public class ItemRepository {
     EntityManager em = DatabaseManager.getEmf().createEntityManager();
     try {
       em.getTransaction().begin();
-      em.persist(item);
+      //em.persist(item);
+      em.merge(item);
       em.getTransaction().commit();
     } catch (Exception e) {
       if (em.getTransaction().isActive()) {

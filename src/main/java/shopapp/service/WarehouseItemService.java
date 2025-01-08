@@ -12,7 +12,7 @@ public class WarehouseItemService {
     wItemRepository = new WarehouseItemRepository();
   }
 
-  public List<WarehouseItem> getAll() {
-    return wItemRepository.findAll();
+  public List<WarehouseItem> getAll(int warehouseId) {
+    return wItemRepository.findAllFromWarehouse(warehouseId);
   }
 }

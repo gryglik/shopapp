@@ -17,10 +17,6 @@ public class Warehouse {
   private String name;
 
   @ManyToOne
-  @JoinColumn(name = "warehouse_item_id", nullable = false)
-  private WarehouseItem warehouseItem;
-
-  @ManyToOne
   @JoinColumn(name = "address_id", nullable = false)
   private Address address;
 }

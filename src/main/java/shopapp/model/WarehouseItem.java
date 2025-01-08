@@ -19,4 +19,8 @@ public class WarehouseItem {
   @ManyToOne
   @JoinColumn(name = "item_id", nullable = false)
   private Item item;
+
+  @ManyToOne
+  @JoinColumn(name = "warehouse_id", nullable = false)
+  private Warehouse warehouse;
 }

@@ -48,7 +48,7 @@ public class WareHousePanel extends WelcomePanel{
     quantityCol.setCellValueFactory(new PropertyValueFactory<WarehouseItem, Integer>("quantity"));
 
     WarehouseItemService warehouseItemService = new WarehouseItemService();
-    ObservableList<WarehouseItem> items = FXCollections.observableArrayList(warehouseItemService.getAll());
+    ObservableList<WarehouseItem> items = FXCollections.observableArrayList(warehouseItemService.getAll(1));
     table.setItems(items);
     table.setId("my-table");
     table.getColumns().addAll(Arrays.asList(nameCol, priceCol, colourCol, lengthCol, widthCol, heightCol, quantityCol));

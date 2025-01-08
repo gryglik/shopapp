@@ -30,7 +30,7 @@ public class AddToWareHousePanel extends WelcomePanel{
         int id = Integer.parseInt(idField.getText());
         int quantity = Integer.parseInt(quantityField.getText());
 
-        warehouseRepository.addById(id, quantity);
+        warehouseRepository.addById(id, quantity, 1);
         System.out.println("Sukces");
       } catch (NumberFormatException ex) {
         System.out.println("Błąd: Nieprawidłowe dane. Upewnij się, że wprowadziłeś liczby.");
