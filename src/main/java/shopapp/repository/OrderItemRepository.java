@@ -1,0 +1,43 @@
+package shopapp.repository;
+
+import shopapp.model.Order;
+import shopapp.model.OrderItem;
+
+import java.util.List;
+
+import jakarta.persistence.*;
+import jakarta.persistence.criteria.*;
+
+public class OrderItemRepository {
+  List<OrderItem> findOrderItemsByOrder(Order order) {
+    EntityManager em = DatabaseManager.getEmf().createEntityManager();
+    CriteriaBuilder cb = em.getCriteriaBuilder();
+
+    CriteriaQuery<OrderItem> query = cb.createQuery(OrderItem.class);
+    Root<OrderItem> root = query.from(OrderItem.class);
+
+    query.select(root).where(cb.equal(root.get("order"), order));
+
+    List<OrderItem> orderItems = em.createQuery(query).getResultList();
+    em.close();
+
+    return orderItems;
+  }
+
+  void create(OrderItem orderItem) {
+    EntityManager em = DatabaseManager.getEmf().createEntityManager();
+
+    try {
+      em.getTransaction().begin();
+      em.persist(orderItem);
+      em.getTransaction().commit();
+    } catch (Exception e) {
+      if (em.getTransaction().isActive()) {
+        em.getTransaction().rollback();
+      }
+      throw new RuntimeException("Failed to create order item: " + orderItem, e);
+    } finally {
+      em.close();
+    }
+  }
+}

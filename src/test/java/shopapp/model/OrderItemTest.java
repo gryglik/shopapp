@@ -1,0 +1,25 @@
+package shopapp.model;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Test;
+
+public class OrderItemTest {
+  @Test
+  public void createOrderItem() {
+    Employee employee = new Employee(1, "Jan", "Kowalski", "jan.kowalski@example.com", "123456789");
+    Order order = new Order(1, employee);
+    Item item = new Item(1, "chair", 199, "blue", 60, 70, 150);
+
+    OrderItem orderItem = new OrderItem(1, 3, item, order);
+
+    assertTrue(null != orderItem);
+    assertTrue(orderItem.getId() == 1);
+    assertTrue(orderItem.getQuantity() == 3);
+    assertTrue(orderItem.getItem().getId() == 1);
+    assertTrue(orderItem.getItem().getName().equals("chair"));
+    assertTrue(orderItem.getOrder().getId() == 1);
+    assertTrue(orderItem.getOrder().getEmployee().getId() == 1);
+    assertTrue(orderItem.getOrder().getEmployee().getFirstName().equals("Jan"));
+  }
+}
