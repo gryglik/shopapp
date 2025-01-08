@@ -23,6 +23,10 @@ public class MainWindow {
     // Assignments Panel - dla każdego typu pracownika inny panel
     AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage);
 
+    // też mogą być statyczne, jedynie przy tworzeniu obiektu trzeba zawze pobrać aktualną datę
+    DailyTimeTablePanel dailyTimeTablePanel = new DailyTimeTablePanel(stage, "10-12-2024");
+    MonthlyScheduePanel monthlyScheduePanel = new MonthlyScheduePanel(stage, "stycz");
+
     // Top Panel
     TopPanel topPanel = new TopPanel(stage);
     root.getChildren().add(topPanel.getPane());
@@ -51,7 +55,7 @@ public class MainWindow {
 
     slidingPanel.getTimeTableButton().setOnAction(event -> {
       root.getChildren().remove(0);
-      DailyTimeTablePanel dailyTimeTablePanel = new DailyTimeTablePanel(stage, "10-12-2024");
+      // DailyTimeTablePanel dailyTimeTablePanel = new DailyTimeTablePanel(stage, "10-12-2024");
       root.getChildren().add(0, dailyTimeTablePanel.getPane());
       slidingPanel.movePane();
     });
@@ -73,6 +77,12 @@ public class MainWindow {
       root.getChildren().remove(0);
       AddToWareHousePanel addToWareHousePanel = new AddToWareHousePanel(stage);
       root.getChildren().add(0, addToWareHousePanel.getPane());
+    });
+
+    dailyTimeTablePanel.getMonthlyTimeTableButton().setOnAction(event -> {
+      root.getChildren().remove(0);
+      // MonthlyScheduePanel monthlyScheduePanel = new MonthlyScheduePanel(stage, "stycz");
+      root.getChildren().add(0, monthlyScheduePanel.getPane());
     });
 
     Scene scene = new Scene(root, 800, 600);

@@ -9,16 +9,22 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+import lombok.Getter;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import shopapp.model.hoursTasks;
 import shopapp.repository.PublicVariables;
 import javafx.scene.control.TableCell;
+import shopapp.gui.panes.MonthlyScheduePanel;
 
-
+@Getter
 public class DailyTimeTablePanel extends WelcomePanel {
     private final TableView<hoursTasks> table = new TableView<>();
     private String today = "10-12-2024";
+
+    private final Button monthlyTimeTableButton;
+    // private final Button checkStateButto;
+
 
     public DailyTimeTablePanel(Stage stage, String date) {
         super(stage);
@@ -43,10 +49,17 @@ public class DailyTimeTablePanel extends WelcomePanel {
         AnchorPane.setTopAnchor(editTimeTableButton, 50.0);
         AnchorPane.setLeftAnchor(editTimeTableButton, 10.0);
 
-        Button monthlyTimeTableButton = new Button("Grafik Miesięczny");
+        monthlyTimeTableButton = new Button("Grafik Miesięczny");
         monthlyTimeTableButton.getStyleClass().addAll("top-panel-item", "daily-work-schedue-panel-button");
         AnchorPane.setTopAnchor(monthlyTimeTableButton, 50.0);
         AnchorPane.setRightAnchor(monthlyTimeTableButton, 10.0);
+
+      //   monthlyTimeTableButton.setOnAction(event -> {
+      //     // Zmień datę na "11-12-2024"
+      //   MonthlyScheduePanel monthlyScheduePanel = new MonthlyScheduePanel(stage, "stycz");
+      //   // root.getChildren().add(0, monthlyScheduePanel.getPane());
+      //     // updateColumns();
+      // });
 
         // Separator pod przyciskiem
         Separator buttonSeparator = new Separator();
