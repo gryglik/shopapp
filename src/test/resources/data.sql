@@ -8,3 +8,6 @@ INSERT INTO items (id, name, price, colour, length, width, height) VALUES (defau
 
 INSERT INTO warehouse_items (id, quantity, item_id) VALUES (default, 1, 1);
 INSERT INTO warehouse_items (id, quantity, item_id) VALUES (default, 2, 2);
+
+INSERT INTO orders (order_id, employee_id) VALUES (default, 1);
+INSERT INTO orders (order_id, employee_id) VALUES (default, 1);
