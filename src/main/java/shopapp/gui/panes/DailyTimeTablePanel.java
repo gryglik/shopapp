@@ -146,7 +146,11 @@ public class DailyTimeTablePanel extends WelcomePanel {
             double tableWidth = newValue.doubleValue() - 18.0;
             int columnCount = table.getColumns().size();
             double columnWidth = tableWidth / columnCount;
-            table.getColumns().forEach(column -> column.setPrefWidth(columnWidth));
+            table.getColumns().forEach(column -> {
+              column.setPrefWidth(columnWidth);
+              column.setResizable(false);
+            }
+            );
         });
 
         // Wyłaczenie edytowania kolumn
