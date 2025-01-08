@@ -8,7 +8,7 @@ import shopapp.model.hoursTasks;
 import shopapp.model.Employee;
 
 public class PublicVariables {
-  public static ArrayList<Employee> users = new ArrayList<>(Arrays.asList(new Employee(0, "admin", "admin"), new Employee(1, "mati", "mati")));
+  // public static ArrayList<Employee> users = new ArrayList<>(Arrays.asList(new Employee(0, "admin", "admin"), new Employee(1, "mati", "mati")));
   public static ObservableList<hoursTasks> hoursTasksList = FXCollections.observableArrayList
     (new hoursTasks(0, "10-12-2024",
     "", "", "A", "A", "B", "BR",
