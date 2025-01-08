@@ -39,14 +39,9 @@ public class ItemRepository {
   }
 
   public Item findById(int id) {
-    EntityManager em = DatabaseManager.getEmf().createEntityManager();
-    Item item = null;
-    try {
-      item = em.find(Item.class, id);
-    } finally {
-      em.close();
-    }
-    return item;
+      try (EntityManager em = DatabaseManager.getEmf().createEntityManager()) {
+          return em.find(Item.class, id);
+      }
   }
 
 }

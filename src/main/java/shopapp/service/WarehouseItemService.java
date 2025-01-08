@@ -26,7 +26,7 @@ public class WarehouseItemService {
     ItemRepository itemRepository = new ItemRepository();
     Item item = itemRepository.findById(itemId);
 
-    if (item == null) throw new IllegalArgumentException("Produkt o ID " + itemId + " nie istnieje.");
+    if (item == null) throw new IllegalArgumentException("Produkt o id " + itemId + " nie istnieje.");
 
     WarehouseItem warehouseItem = wItemRepository.findById(itemId, warehouseId);
 

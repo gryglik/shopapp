@@ -59,8 +59,7 @@ public class WarehouseItemServiceTest {
   public void addNegativeQuantityThrowsExceptionTest() {
     WarehouseItemService warehouseService = new WarehouseItemService();
 
-    assertThrows(IllegalArgumentException.class, () -> {
-      warehouseService.addById(1, -5, 1);
-    });
+    assertThrows(IllegalArgumentException.class, () ->
+            warehouseService.addById(1, -5, 1));
   }
 }

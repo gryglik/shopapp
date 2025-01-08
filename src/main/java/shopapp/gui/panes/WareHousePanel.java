@@ -20,7 +20,7 @@ public class WareHousePanel extends WelcomePanel{
   public WareHousePanel(Stage stage){
     super(stage);
 
-    final TableView<WarehouseItem> table = new TableView<WarehouseItem>();
+    final TableView<WarehouseItem> table = new TableView<>();
     final Label label = new Label("Stock");
     label.setFont(new Font("Arial", 20));
 
@@ -42,14 +42,15 @@ public class WareHousePanel extends WelcomePanel{
     TableColumn<WarehouseItem, Integer> heightCol = new TableColumn<>("Height");
     heightCol.setCellValueFactory(cellData -> new SimpleIntegerProperty(cellData.getValue().getItem().getHeight()).asObject());
 
-    TableColumn<WarehouseItem, Integer> quantityCol = new TableColumn<WarehouseItem, Integer>("Quantity");
+    TableColumn<WarehouseItem, Integer> quantityCol = new TableColumn<>("Quantity");
     quantityCol.setMinWidth(80);
-    quantityCol.setCellValueFactory(new PropertyValueFactory<WarehouseItem, Integer>("quantity"));
+    quantityCol.setCellValueFactory(new PropertyValueFactory<>("quantity"));
 
     WarehouseItemService warehouseItemService = new WarehouseItemService();
     ObservableList<WarehouseItem> items = FXCollections.observableArrayList(warehouseItemService.getAll(1));
     table.setItems(items);
     table.setId("my-table");
+    table.getColumns().clear();
     table.getColumns().addAll(Arrays.asList(nameCol, priceCol, colourCol, lengthCol, widthCol, heightCol, quantityCol));
 
     VBox vbox = new VBox(10);

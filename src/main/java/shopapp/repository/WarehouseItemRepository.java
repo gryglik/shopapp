@@ -27,10 +27,7 @@ public class WarehouseItemRepository {
   }
 
   public WarehouseItem findById(int itemId, int warehouseId) {
-    EntityManager em = DatabaseManager.getEmf().createEntityManager();
-    WarehouseItem warehouseItem = null;
-
-    try {
+    try (EntityManager em = DatabaseManager.getEmf().createEntityManager()) {
       CriteriaBuilder cb = em.getCriteriaBuilder();
       CriteriaQuery<WarehouseItem> query = cb.createQuery(WarehouseItem.class);
       Root<WarehouseItem> root = query.from(WarehouseItem.class);
@@ -40,12 +37,8 @@ public class WarehouseItemRepository {
 
       query.select(root).where(cb.and(itemPredicate, warehousePredicate));
 
-      warehouseItem = em.createQuery(query).getResultList().stream().findFirst().orElse(null);
-    }finally {
-      em.close();
+      return em.createQuery(query).getResultList().stream().findFirst().orElse(null);
     }
-
-    return warehouseItem;
   }
 
   public void addWarehouseItem(Item item, Warehouse warehouse, int amount) {

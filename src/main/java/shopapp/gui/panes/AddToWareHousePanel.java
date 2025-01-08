@@ -44,6 +44,9 @@ public class AddToWareHousePanel extends WelcomePanel{
         messageLabel.setText("Sukces: Dane zostały dodane.");
         messageLabel.setStyle("-fx-text-fill: green;");
 
+        idField.clear();
+        quantityField.clear();
+
       } catch (IllegalArgumentException ex) {
         messageLabel.setText("Błąd: " + ex.getMessage());
         messageLabel.setStyle("-fx-text-fill: red;");
