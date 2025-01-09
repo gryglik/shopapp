@@ -79,10 +79,16 @@ public class MainWindow {
       root.getChildren().add(0, addToWareHousePanel.getPane());
     });
 
-    dailyTimeTablePanel.getMonthlyTimeTableButton().setOnAction(event -> {
+    dailyTimeTablePanel.getChangeTimeTableButton().setOnAction(event -> {
       root.getChildren().remove(0);
       // MonthlyScheduePanel monthlyScheduePanel = new MonthlyScheduePanel(stage, "stycz");
       root.getChildren().add(0, monthlyScheduePanel.getPane());
+    });
+
+    monthlyScheduePanel.getChangeTimeTableButton().setOnAction(event -> {
+      root.getChildren().remove(0);
+      // DailyTimeTablePanel dailyTimeTablePanel2 = new DailyTimeTablePanel(stage, "10-12-2024");
+      root.getChildren().add(0, dailyTimeTablePanel.getPane());
     });
 
     Scene scene = new Scene(root, 800, 600);

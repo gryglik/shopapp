@@ -15,14 +15,13 @@ import javafx.collections.ObservableList;
 import shopapp.model.hoursTasks;
 import shopapp.repository.PublicVariables;
 import javafx.scene.control.TableCell;
-import shopapp.gui.panes.MonthlyScheduePanel;
 
 @Getter
 public class DailyTimeTablePanel extends WelcomePanel {
     private final TableView<hoursTasks> table = new TableView<>();
     private String today = "10-12-2024";
 
-    private final Button monthlyTimeTableButton;
+    private final Button changeTimeTableButton;
     // private final Button checkStateButto;
 
 
@@ -49,10 +48,10 @@ public class DailyTimeTablePanel extends WelcomePanel {
         AnchorPane.setTopAnchor(editTimeTableButton, 50.0);
         AnchorPane.setLeftAnchor(editTimeTableButton, 10.0);
 
-        monthlyTimeTableButton = new Button("Grafik Miesięczny");
-        monthlyTimeTableButton.getStyleClass().addAll("top-panel-item", "daily-work-schedue-panel-button");
-        AnchorPane.setTopAnchor(monthlyTimeTableButton, 50.0);
-        AnchorPane.setRightAnchor(monthlyTimeTableButton, 10.0);
+        changeTimeTableButton = new Button("Grafik Miesięczny");
+        changeTimeTableButton.getStyleClass().addAll("top-panel-item", "daily-work-schedue-panel-button");
+        AnchorPane.setTopAnchor(changeTimeTableButton, 50.0);
+        AnchorPane.setRightAnchor(changeTimeTableButton, 10.0);
 
       //   monthlyTimeTableButton.setOnAction(event -> {
       //     // Zmień datę na "11-12-2024"
@@ -118,7 +117,7 @@ public class DailyTimeTablePanel extends WelcomePanel {
         AnchorPane.setLeftAnchor(table, 10.0);
         AnchorPane.setRightAnchor(table, 10.0);
 
-        pane.getChildren().addAll(titleLabel, dateLabel, titleSeparator, monthlyTimeTableButton, editTimeTableButton, nextDateButton, prevDateButton, buttonSeparator, dateSeparator, table);
+        pane.getChildren().addAll(titleLabel, dateLabel, titleSeparator, changeTimeTableButton, editTimeTableButton, nextDateButton, prevDateButton, buttonSeparator, dateSeparator, table);
     }
 
     private void configureTable() {

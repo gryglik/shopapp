@@ -21,6 +21,8 @@ public class MonthlyScheduePanel extends WelcomePanel {
     private final TableView<hoursTasks> table = new TableView<>();
     private String today = "styczeń";
 
+    private final Button changeTimeTableButton;
+
     public MonthlyScheduePanel(Stage stage, String date) {
         super(stage);
 
@@ -44,10 +46,10 @@ public class MonthlyScheduePanel extends WelcomePanel {
         AnchorPane.setTopAnchor(editTimeTableButton, 50.0);
         AnchorPane.setLeftAnchor(editTimeTableButton, 10.0);
 
-        Button monthlyTimeTableButton = new Button("Grafik Miesięczny");
-        monthlyTimeTableButton.getStyleClass().addAll("top-panel-item", "daily-work-schedue-panel-button");
-        AnchorPane.setTopAnchor(monthlyTimeTableButton, 50.0);
-        AnchorPane.setRightAnchor(monthlyTimeTableButton, 10.0);
+        changeTimeTableButton = new Button("Grafik Dzienny");
+        changeTimeTableButton.getStyleClass().addAll("top-panel-item", "daily-work-schedue-panel-button");
+        AnchorPane.setTopAnchor(changeTimeTableButton, 50.0);
+        AnchorPane.setRightAnchor(changeTimeTableButton, 10.0);
 
         // Separator pod przyciskiem
         Separator buttonSeparator = new Separator();
@@ -106,7 +108,7 @@ public class MonthlyScheduePanel extends WelcomePanel {
         AnchorPane.setLeftAnchor(table, 10.0);
         AnchorPane.setRightAnchor(table, 10.0);
 
-        pane.getChildren().addAll(titleLabel, dateLabel, titleSeparator, monthlyTimeTableButton, editTimeTableButton, nextDateButton, prevDateButton, buttonSeparator, dateSeparator, table);
+        pane.getChildren().addAll(titleLabel, dateLabel, titleSeparator, changeTimeTableButton, editTimeTableButton, nextDateButton, prevDateButton, buttonSeparator, dateSeparator, table);
     }
 
     private void configureTable() {
