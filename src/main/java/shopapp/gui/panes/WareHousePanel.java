@@ -51,6 +51,7 @@ public class WareHousePanel extends WelcomePanel{
     table.setItems(items);
     table.setId("my-table");
     table.getColumns().clear();
+    table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
     table.getColumns().addAll(Arrays.asList(nameCol, priceCol, colourCol, lengthCol, widthCol, heightCol, quantityCol));
 
     VBox vbox = new VBox(10);
