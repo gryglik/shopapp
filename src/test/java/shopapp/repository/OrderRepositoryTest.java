@@ -15,7 +15,6 @@ public class OrderRepositoryTest {
     List<Order> orders = orderRepository.findAll();
 
     Order order1 = orders.get(0);
-
     assertTrue(order1.getId() == 1);
     assertTrue(order1.getEmployee().getId() == 1);
     assertTrue(order1.getEmployee().getFirstName().equals("Jan"));
@@ -38,9 +37,7 @@ public class OrderRepositoryTest {
 
     // to fix - check by different column
     assertTrue(orderRepository.findAll()
-                             .stream()
-                             .filter(it -> it.getId() == 3)
-                             .findFirst()
-                             .isPresent());
+                              .stream()
+                              .anyMatch(it -> it.getId() == order.getId()));
   }
 }
