@@ -5,9 +5,14 @@ INSERT INTO employee_credentials (employee_credentials_id, username, password, e
 
 INSERT INTO items (id, name, price, colour, length, width, height) VALUES (default, 'TEODORES Chair', 149, 'blue', 54.0, 46.0, 80.0);
 INSERT INTO items (id, name, price, colour, length, width, height) VALUES (default, 'JANINGE Chair', 199, 'white', 46, 50, 76);
+INSERT INTO items (id, name, price, colour, length, width, height) VALUES (default, 'OSTANO Chair', 89, 'green', 46, 45, 76);
 
-INSERT INTO warehouse_items (id, quantity, item_id) VALUES (default, 1, 1);
-INSERT INTO warehouse_items (id, quantity, item_id) VALUES (default, 2, 2);
+INSERT INTO addresses (id, street, city, zip_code) VALUES (1, 'Małżowa 5', 'Wrocław',  '09-876');
 
-INSERT INTO orders (order_id, employee_id) VALUES (default, 1);
-INSERT INTO orders (order_id, employee_id) VALUES (default, 1);
+INSERT INTO warehouses (id, name, address_id) VALUES (1, 'Główny', '1');
+INSERT INTO warehouses (id, name, address_id) VALUES (2, 'Sklep', '1')
+
+INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 1, 1, 1);
+INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 2, 2, 1);
+INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 8, 1, 2);
+INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 7, 2, 2);
