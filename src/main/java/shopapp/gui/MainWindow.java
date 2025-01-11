@@ -69,6 +69,12 @@ public class MainWindow {
       // });
     });
 
+    assignmentsPanel.getCatalogueButton().setOnAction(event -> {
+      root.getChildren().remove(0);
+      CataloguePanel cataloguePanel = new CataloguePanel(stage);
+      root.getChildren().add(0, cataloguePanel.getPane());
+    });
+
     assignmentsPanel.getAddItemButton().setOnAction(event -> {
       root.getChildren().remove(0);
       AddToWareHousePanel addToWareHousePanel = new AddToWareHousePanel(stage);

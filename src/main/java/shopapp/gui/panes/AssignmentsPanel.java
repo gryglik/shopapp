@@ -13,6 +13,7 @@ public class AssignmentsPanel extends WelcomePanel {
   private final Button checkStateButton;
   private final Button problemButton;
   private final Button manageButton;
+  private final Button catalogueButton;
   private final Button addItemButton;
 
   public AssignmentsPanel(Stage stage) {
@@ -28,7 +29,6 @@ public class AssignmentsPanel extends WelcomePanel {
     newOrderButton.getStyleClass().add("assignments-panel-button");
     content.getChildren().add(newOrderButton);
 
-    // Separator 1
     Separator separator1 = new Separator();
     separator1.getStyleClass().add("separator");
     content.getChildren().add(separator1);
@@ -38,7 +38,6 @@ public class AssignmentsPanel extends WelcomePanel {
     checkStateButton.getStyleClass().add("assignments-panel-button");
     content.getChildren().add(checkStateButton);
 
-    // Separator 2
     Separator separator2 = new Separator();
     separator2.getStyleClass().add("separator");
     content.getChildren().add(separator2);
@@ -48,7 +47,6 @@ public class AssignmentsPanel extends WelcomePanel {
     problemButton.getStyleClass().add("assignments-panel-button");
     content.getChildren().add(problemButton);
 
-    // Separator 3
     Separator separator3 = new Separator();
     separator3.getStyleClass().add("separator");
     content.getChildren().add(separator3);
@@ -58,10 +56,18 @@ public class AssignmentsPanel extends WelcomePanel {
     manageButton.getStyleClass().add("assignments-panel-button");
     content.getChildren().add(manageButton);
 
-    // Separator 4
     Separator separator4 = new Separator();
     separator4.getStyleClass().add("separator");
     content.getChildren().add(separator4);
+
+    // manageButton
+    catalogueButton = new Button("Katalog");
+    catalogueButton.getStyleClass().add("assignments-panel-button");
+    content.getChildren().add(catalogueButton);
+
+    Separator separator5 = new Separator();
+    separator5.getStyleClass().add("separator");
+    content.getChildren().add(separator5);
 
     // addItemButton
     addItemButton = new Button("Dodaj do magazynu");
