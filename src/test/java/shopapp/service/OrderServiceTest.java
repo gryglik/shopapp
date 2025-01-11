@@ -27,7 +27,7 @@ public class OrderServiceTest {
     OrderService orderService = new OrderService();
     EmployeeService employeeService = new EmployeeService();
 
-    Employee employee = employeeService.authenticate("user1", "pass1" );
+    Employee employee = employeeService.authenticate("1", "1" );
     Order newOrder = new Order(null, employee);
 
     orderService.create(newOrder);

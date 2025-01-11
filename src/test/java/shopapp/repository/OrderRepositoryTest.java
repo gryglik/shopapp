@@ -49,7 +49,7 @@ public class OrderRepositoryTest {
     OrderRepository orderRepository = new OrderRepository();
     EmployeeCredentialsRepository employeeCredentialsRepository = new EmployeeCredentialsRepository();
 
-    Employee employee = employeeCredentialsRepository.findByUsername("user1").getEmployee();
+    Employee employee = employeeCredentialsRepository.findByUsername("1").getEmployee();
 
     Order order = new Order(null, employee);
     orderRepository.create(order);

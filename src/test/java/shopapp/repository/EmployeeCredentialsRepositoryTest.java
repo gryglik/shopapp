@@ -11,10 +11,10 @@ public class EmployeeCredentialsRepositoryTest {
   public void findByUsernameBasic() {
     EmployeeCredentialsRepository employeeCredentialsRepository = new EmployeeCredentialsRepository();
 
-    EmployeeCredentials employeeCredentials = employeeCredentialsRepository.findByUsername("user1");
+    EmployeeCredentials employeeCredentials = employeeCredentialsRepository.findByUsername("1");
 
-    assertTrue(employeeCredentials.getUsername().equals("user1"));
-    assertTrue(employeeCredentials.getPassword().equals("pass1"));
+    assertTrue(employeeCredentials.getUsername().equals("1"));
+    assertTrue(employeeCredentials.getPassword().equals("1"));
 
     assertTrue(employeeCredentials.getEmployee().getFirstName().equals("Jan"));
     assertTrue(employeeCredentials.getEmployee().getLastName().equals("Kowalski"));

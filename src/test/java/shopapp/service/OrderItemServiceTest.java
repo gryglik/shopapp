@@ -19,7 +19,7 @@ public class OrderItemServiceTest {
     OrderItemService orderItemService = new OrderItemService();
     ItemService itemService = new ItemService();
 
-    Employee employee = employeeService.authenticate("user1", "pass1");
+    Employee employee = employeeService.authenticate("1", "1");
 
     Order order = new Order(null, employee);
     orderService.create(order);
