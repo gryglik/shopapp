@@ -21,18 +21,21 @@ public class CataloguePanel extends WelcomePanel {
         ItemService service = new ItemService();
         List<Item> items = service.getAllItems();
 
+        VBox itemsBox = new VBox();
+
+        for (Item item : items) {
+            HBox itemContainer = createBlock(item);
+            itemsBox.getChildren().add(itemContainer);
+        }
+
+        itemsBox.getStyleClass().add("items-box");
+
         VBox vbox = new VBox(15);
-        vbox.setAlignment(Pos.TOP_LEFT);
         vbox.setPadding(new Insets(15));
 
         Label label = new Label("Catalogue");
-        vbox.getChildren().addAll(label);
-
-        for (Item item : items) {
-            System.out.println(item.getName());
-            HBox itemContainer = createBlock(item);
-            vbox.getChildren().add(itemContainer);
-        }
+        label.getStyleClass().add("label-bold");
+        vbox.getChildren().addAll(label, itemsBox);
 
         pane.getChildren().add(vbox);
     }
@@ -46,7 +49,7 @@ public class CataloguePanel extends WelcomePanel {
         }
 
         ImageView imageView = new ImageView(new Image(inputStream));
-        imageView.setFitHeight(100);
+        imageView.setFitHeight(150);
         imageView.setPreserveRatio(true);
 
         VBox details = new VBox(5);
@@ -60,7 +63,7 @@ public class CataloguePanel extends WelcomePanel {
         details.getChildren().addAll(nameText, priceText, colourText, lengthText, widthText, heightText);
 
         HBox container = new HBox(10, imageView, details);
-        //container.setStyle("-fx-padding: 10; -fx-border-color: gray; -fx-border-width: 1; -fx-border-radius: 5;");
+        container.getStyleClass().add("item-container");
         return container;
     }
 }

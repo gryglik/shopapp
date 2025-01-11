@@ -34,3 +34,15 @@
 #my-table .table-column {
   -fx-alignment: CENTER-RIGHT;
 }
+
+.item-container {
+  -fx-alignment: center;
+  -fx-padding: 10;
+  -fx-spacing: 10;
+  -fx-background-color: rgb(218, 240, 246);
+  -fx-border-radius: 5px;
+}
+
+.items-box{
+  -fx-alignment: center;
+}
