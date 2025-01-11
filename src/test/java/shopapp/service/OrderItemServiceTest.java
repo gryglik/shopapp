@@ -1,0 +1,36 @@
+package shopapp.service;
+
+import org.junit.jupiter.api.Test;
+
+import shopapp.model.Employee;
+import shopapp.model.Order;
+import shopapp.model.OrderItem;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.util.List;
+
+
+public class OrderItemServiceTest {
+  @Test
+  public void getOrderItemsByOrderBasic() {
+    EmployeeService employeeService = new EmployeeService();
+    OrderService orderService = new OrderService();
+    OrderItemService orderItemService = new OrderItemService();
+    ItemService itemService = new ItemService();
+
+    Employee employee = employeeService.authenticate("user1", "pass1");
+
+    Order order = new Order(null, employee);
+    orderService.create(order);
+
+    OrderItem item1 = new OrderItem(null, 2, itemService.getItemByID(1), order);
+    OrderItem item2 = new OrderItem(null, 3, itemService.getItemByID(2), order);
+
+    orderItemService.create(item1);
+    orderItemService.create(item2);
+
+    List<OrderItem> orderItems = orderItemService.getOrderItemsByOrder(order);
+    assertEquals(orderItems.size(), 2);
+  }
+}

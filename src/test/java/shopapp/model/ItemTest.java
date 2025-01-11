@@ -8,7 +8,7 @@ public class ItemTest
 
   @Test
   public void createItem() {
-    Item item = new Item(1, "chair", 199, "blue", 60, 70, 150, null);
+    Item item = new Item(1, "chair", 199f, "blue", 60, 70, 150, null);
 
     assertTrue(item.getId() ==1 );
     assertTrue(item.getName().equals("chair"));

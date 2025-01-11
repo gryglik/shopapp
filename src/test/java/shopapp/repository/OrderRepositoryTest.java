@@ -8,6 +8,25 @@ import shopapp.model.*;
 import org.junit.jupiter.api.Test;
 
 public class OrderRepositoryTest {
+
+  @Test
+  public void findByIdBasic() {
+    OrderRepository orderRepository = new OrderRepository();
+
+    Order order = orderRepository.findById(1);
+
+    assertTrue(order.getId() == 1);
+    assertTrue(order.getEmployee().getId() == 1);
+    assertTrue(order.getEmployee().getFirstName().equals("Jan"));
+  }
+
+  @Test
+  public void findByIdNotFound() {
+    OrderRepository orderRepository = new OrderRepository();
+
+    assertTrue(null == orderRepository.findById(-1));
+  }
+
   @Test
   public void findAllBasic() {
     OrderRepository orderRepository = new OrderRepository();
