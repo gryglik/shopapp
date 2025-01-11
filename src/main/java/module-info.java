@@ -5,6 +5,8 @@ module shopapp {
   requires jakarta.persistence;
   requires static lombok;
   requires org.hibernate.orm.core;
+  requires java.mail;
+  requires java.base;
 
   exports shopapp.gui;
   exports shopapp.gui.panes;
