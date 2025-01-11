@@ -35,7 +35,7 @@ public class MainWindow {
     SidePanel sidePanel = new SidePanel(stage);
     root.getChildren().add(sidePanel.getPane());
 
-    sidePanel.getMenuButton().setOnAction(event -> { slidingPanel.movePane();});
+    sidePanel.getMenuButton().setOnAction(event -> slidingPanel.movePane());
 
     sidePanel.getHomeButton().setOnAction(event -> {
       root.getChildren().remove(0);

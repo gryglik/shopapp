@@ -29,4 +29,7 @@ public class Item {
 
   @Column(name = "height", nullable = false)
   private int height;
+
+  @Column(name = "filename")
+  private String filename;
 }

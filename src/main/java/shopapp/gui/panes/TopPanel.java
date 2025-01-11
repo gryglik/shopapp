@@ -27,6 +27,7 @@ public class TopPanel {
       textField.setPrefWidth(350);
       textField.getStyleClass().addAll("top-panel-text-field", "top-panel-item");
       textField.setPromptText("katalog produktów");
+      //to_do when searching - panel with results showed
 
       AnchorPane.setTopAnchor(textField, 9.0);
       AnchorPane.setRightAnchor(textField, 10.0);
