@@ -14,6 +14,7 @@ public class AssignmentsPanel extends WelcomePanel {
   private final Button problemButton;
   private final Button manageButton;
   private final Button catalogueButton;
+  private final Button searchButton;
   private final Button addItemButton;
 
   public AssignmentsPanel(Stage stage) {
@@ -68,6 +69,15 @@ public class AssignmentsPanel extends WelcomePanel {
     Separator separator5 = new Separator();
     separator5.getStyleClass().add("separator");
     content.getChildren().add(separator5);
+
+    // searchButton
+    searchButton = new Button("Wyszukaj");
+    searchButton.getStyleClass().add("assignments-panel-button");
+    content.getChildren().add(searchButton);
+
+    Separator separator6 = new Separator();
+    separator6.getStyleClass().add("separator");
+    content.getChildren().add(separator6);
 
     // addItemButton
     addItemButton = new Button("Dodaj do magazynu");

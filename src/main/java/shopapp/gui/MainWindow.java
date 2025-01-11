@@ -75,6 +75,12 @@ public class MainWindow {
       root.getChildren().add(0, cataloguePanel.getPane());
     });
 
+    assignmentsPanel.getSearchButton().setOnAction(event -> {
+      root.getChildren().remove(0);
+      SearchResultPanel searchPanel = new SearchResultPanel(stage);
+      root.getChildren().add(0, searchPanel.getPane());
+    });
+
     assignmentsPanel.getAddItemButton().setOnAction(event -> {
       root.getChildren().remove(0);
       AddToWareHousePanel addToWareHousePanel = new AddToWareHousePanel(stage);
