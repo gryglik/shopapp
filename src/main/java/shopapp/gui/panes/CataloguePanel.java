@@ -1,6 +1,7 @@
 package shopapp.gui.panes;
 
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -11,6 +12,7 @@ import javafx.stage.Stage;
 import shopapp.model.Item;
 import shopapp.service.ItemService;
 
+import java.io.InputStream;
 import java.util.List;
 
 public class CataloguePanel extends WelcomePanel {
@@ -19,27 +21,31 @@ public class CataloguePanel extends WelcomePanel {
         ItemService service = new ItemService();
         List<Item> items = service.getAllItems();
 
-        VBox vbox = new VBox(10);
-
-//        for (Item item : items) {
-//            System.out.println(item.getName());
-//            HBox itemContainer = createBlock(item);
-//            vbox.getChildren().add(itemContainer);
-//        }
+        VBox vbox = new VBox(15);
+        vbox.setAlignment(Pos.TOP_LEFT);
+        vbox.setPadding(new Insets(15));
 
         Label label = new Label("Catalogue");
-        label.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
-        vbox.setSpacing(5);
-        vbox.setPadding(new Insets(10, 0, 0, 10));
         vbox.getChildren().addAll(label);
+
+        for (Item item : items) {
+            System.out.println(item.getName());
+            HBox itemContainer = createBlock(item);
+            vbox.getChildren().add(itemContainer);
+        }
 
         pane.getChildren().add(vbox);
     }
 
     private HBox createBlock(Item item) {
-        Image image = new Image("src/main/resources/images/" + item.getFilename());
-        ImageView imageView;
-        imageView = new ImageView(image);
+        String path = "/images/" + item.getFilename();
+        InputStream inputStream = getClass().getResourceAsStream(path);
+
+        if (inputStream == null) {
+            inputStream = getClass().getResourceAsStream("/images/no_photo.jpg");
+        }
+
+        ImageView imageView = new ImageView(new Image(inputStream));
         imageView.setFitHeight(100);
         imageView.setPreserveRatio(true);
 
@@ -54,7 +60,7 @@ public class CataloguePanel extends WelcomePanel {
         details.getChildren().addAll(nameText, priceText, colourText, lengthText, widthText, heightText);
 
         HBox container = new HBox(10, imageView, details);
-        container.setStyle("-fx-padding: 10; -fx-border-color: gray; -fx-border-width: 1; -fx-border-radius: 5;");
+        //container.setStyle("-fx-padding: 10; -fx-border-color: gray; -fx-border-width: 1; -fx-border-radius: 5;");
         return container;
     }
 }

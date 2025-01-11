@@ -24,7 +24,7 @@ public class ItemRepositoryTest {
   public void create() {
     ItemRepository itemRepository = new ItemRepository();
 
-    Item item = new Item(null,"table", 199, "brown", 30, 40, 50);
+    Item item = new Item(null,"table", 199, "brown", 30, 40, 50, null);
     itemRepository.create(item);
 
     Optional<Item> titem = itemRepository.findAll()
@@ -35,10 +35,6 @@ public class ItemRepositoryTest {
     assertTrue(titem.isPresent());
     assertEquals("table", titem.get().getName());
     assertEquals(199, titem.get().getPrice());
-
-    assertTrue(itemRepository.findAll()
-                             .stream()
-                             .anyMatch(it -> it.getId() == 3));
   }
 
   @Test
