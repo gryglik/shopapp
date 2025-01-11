@@ -3,6 +3,7 @@ package shopapp.gui.panes;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import lombok.Getter;
+import shopapp.model.Employee;
 
 @Getter
 public class WelcomePanel {

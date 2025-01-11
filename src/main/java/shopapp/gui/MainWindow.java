@@ -71,6 +71,12 @@ public class MainWindow {
       slidingPanel.movePane();
     });
 
+    assignmentsPanel.getNewOrderButton().setOnAction(event -> {
+      root.getChildren().remove(0);
+      NewOrderPanel newOrderPanel = new NewOrderPanel(stage);
+      root.getChildren().add(0, newOrderPanel.getPane());
+    });
+
     assignmentsPanel.getCatalogueButton().setOnAction(event -> {
       root.getChildren().remove(0);
       CataloguePanel cataloguePanel = new CataloguePanel(stage);
