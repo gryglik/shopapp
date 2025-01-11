@@ -3,7 +3,6 @@ package shopapp.repository;
 import java.util.List;
 
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.NoResultException;
 import jakarta.persistence.criteria.*;
 import shopapp.model.Order;
 
