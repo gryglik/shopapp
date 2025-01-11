@@ -3,13 +3,17 @@ package shopapp.gui;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+import lombok.Getter;
 import shopapp.gui.panes.*;
 import shopapp.model.Employee;
 
 
 public class MainWindow {
+  @Getter
+  static Employee employee;
 
   public void start(Employee user) {
+    employee = user;
     Stage stage = new Stage();
     AnchorPane root = new AnchorPane();
 
@@ -69,6 +73,12 @@ public class MainWindow {
       // AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage);
       root.getChildren().add(0, assignmentsPanel.getPane());
       slidingPanel.movePane();
+    });
+
+    assignmentsPanel.getNewOrderButton().setOnAction(event -> {
+      root.getChildren().remove(0);
+      NewOrderPanel newOrderPanel = new NewOrderPanel(stage);
+      root.getChildren().add(0, newOrderPanel.getPane());
     });
 
     assignmentsPanel.getCatalogueButton().setOnAction(event -> {

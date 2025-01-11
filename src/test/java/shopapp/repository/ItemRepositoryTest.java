@@ -24,7 +24,7 @@ public class ItemRepositoryTest {
   public void create() {
     ItemRepository itemRepository = new ItemRepository();
 
-    Item item = new Item(null,"table", 199, "brown", 30, 40, 50, null);
+    Item item = new Item(null,"table", 199f, "brown", 30, 40, 50, null);
     itemRepository.create(item);
 
     Optional<Item> titem = itemRepository.findAll()
@@ -44,5 +44,21 @@ public class ItemRepositoryTest {
 
     assertEquals(1, item.getId());
     assertEquals(149, item.getPrice());
+  }
+
+  @Test
+  public void complexSearchBasic() {
+    ItemRepository itemRepository = new ItemRepository();
+    Item item = itemRepository.complexSearch("TEOdor");
+
+    assertEquals("TEODORES Chair", item.getName());
+  }
+
+  @Test
+  public void complexSearchNotFound() {
+    ItemRepository itemRepository = new ItemRepository();
+    Item item = itemRepository.complexSearch("notfound");
+
+    assertTrue(item == null);
   }
 }

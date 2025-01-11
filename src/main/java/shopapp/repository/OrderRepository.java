@@ -4,11 +4,17 @@ import java.util.List;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.criteria.*;
-
 import shopapp.model.Order;
 
 public class OrderRepository {
-  List<Order> findAll() {
+
+  public Order findById(Integer id) {
+    try (EntityManager em = DatabaseManager.getEmf().createEntityManager()) {
+      return em.find(Order.class, id);
+    }
+  }
+
+  public List<Order> findAll() {
     EntityManager em = DatabaseManager.getEmf().createEntityManager();
     CriteriaBuilder cb = em.getCriteriaBuilder();
 
@@ -21,7 +27,7 @@ public class OrderRepository {
     return orders;
   }
 
-  void create(Order order) {
+  public void create(Order order) {
     EntityManager em = DatabaseManager.getEmf().createEntityManager();
     try {
       em.getTransaction().begin();

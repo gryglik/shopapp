@@ -16,7 +16,7 @@ public class Item {
   private String name;
 
   @Column(name = "price", nullable = false)
-  private float price;
+  private Float price;
 
   @Column(name = "colour")
   private String colour;

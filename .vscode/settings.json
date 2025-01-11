@@ -10,5 +10,6 @@
   ],
   "java.project.resourcePaths": [
       "src/main/resources",
-  ]
+  ],
+  "java.debug.settings.onBuildFailureProceed": true
 }

@@ -14,7 +14,7 @@ public class EmployeeServiceTest {
   @Test
   public void authenticateTestBasic() {
     EmployeeService employeeService = new EmployeeService();
-    Employee employee = employeeService.authenticate("user1", "pass1");
+    Employee employee = employeeService.authenticate("1", "1");
 
     assertTrue(employee.getFirstName().equals("Jan"));
     assertTrue(employee.getLastName().equals("Kowalski"));
@@ -26,6 +26,6 @@ public class EmployeeServiceTest {
   public void authenticateWrongLoginOrPassword() {
     EmployeeService employeeService = new EmployeeService();
     assertThrows(EmployeeNotFoundException.class, () -> employeeService.authenticate("nouser", "pass1"));
-    assertThrows(InvalidPasswordException.class, () -> employeeService.authenticate("user1", "nopass"));
+    assertThrows(InvalidPasswordException.class, () -> employeeService.authenticate("1", "nopass"));
   }
 }
