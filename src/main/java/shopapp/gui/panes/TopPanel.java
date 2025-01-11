@@ -5,6 +5,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import lombok.Getter;
+import shopapp.gui.MainWindow;
 
 @Getter
 public class TopPanel {
@@ -32,7 +33,7 @@ public class TopPanel {
       AnchorPane.setRightAnchor(textField, 10.0);
 
       // user-label
-      Label userLabel = new Label("Maria Nowak 🙂");
+      Label userLabel = new Label(MainWindow.getEmployee().getFirstName() + " " + MainWindow.getEmployee().getLastName());
       userLabel.getStyleClass().addAll("top-panel-item", "top-panel-user-label");
 
       AnchorPane.setTopAnchor(userLabel, 9.0);

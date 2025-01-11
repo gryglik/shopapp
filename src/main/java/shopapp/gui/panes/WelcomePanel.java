@@ -8,7 +8,7 @@ import shopapp.model.Employee;
 @Getter
 public class WelcomePanel {
   protected final AnchorPane pane;
-
+  
   public WelcomePanel(Stage stage) {
     pane = new AnchorPane();
     pane.getStyleClass().add("welcome-panel");
