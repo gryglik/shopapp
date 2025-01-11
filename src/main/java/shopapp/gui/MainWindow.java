@@ -99,6 +99,12 @@ public class MainWindow {
       root.getChildren().add(0, addToWareHousePanel.getPane());
     });
 
+    assignmentsPanel.getManageButton().setOnAction(event -> {
+      root.getChildren().remove(0);
+      ManagerAdministrationPanel managerAdministrationPanel = new ManagerAdministrationPanel(stage);
+      root.getChildren().add(0, managerAdministrationPanel.getPane());
+    });
+
     dailyTimeTable.getChangeToMonthlyButton().setOnAction(event -> {
       root.getChildren().remove(0);
       // MonthlyScheduePanel monthlySchedue2 = new MonthlyScheduePanel(stage, "stycz");
