@@ -8,10 +8,10 @@ import shopapp.model.Employee;
 
 
 public class MainWindow {
+
   public void start(Employee user) {
     Stage stage = new Stage();
     AnchorPane root = new AnchorPane();
-
 
     // panele które się nie zmieniają wystarczy zainicjalizować na początku
     // te które powinnny się zmieniać/resetować - przy kliknięciu
@@ -24,11 +24,11 @@ public class MainWindow {
 
     // Assignments Panel - dla każdego typu pracownika inny panel
     AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage);
+    // Poprawić timetable, aby było tworzone na podstawie id użytkownika
+    // a data autmoatycznie pobierana z systemu
+    DailyTimeTablePanel dailyTimeTable = new DailyTimeTablePanel(stage, "10-12-2024");
+    MonthlyScheduePanel monthlySchedue = new MonthlyScheduePanel(stage, "stycz");
 
-    // też mogą być statyczne, jedynie przy tworzeniu obiektu trzeba zawze pobrać aktualną datę
-    TimeTablePanel timeTablePanel = new TimeTablePanel(stage, "10-12-2024");
-    // DailyTimeTablePanel dailyTimeTablePanel = new DailyTimeTablePanel(stage, "10-12-2024");
-    // MonthlyScheduePanel monthlyScheduePanel = new MonthlyScheduePanel(stage, "stycz");
 
     // Top Panel
     TopPanel topPanel = new TopPanel(stage);
@@ -58,9 +58,9 @@ public class MainWindow {
 
     slidingPanel.getTimeTableButton().setOnAction(event -> {
       root.getChildren().remove(0);
-      // DailyTimeTablePanel dailyTimeTablePanel = new DailyTimeTablePanel(stage, "10-12-2024");
+      // dailyTimeTable = new DailyTimeTablePanel(stage, "10-12-2024");
       // root.getChildren().add(0, dailyTimeTablePanel.getPane());
-      root.getChildren().add(0, timeTablePanel.getPane());
+      root.getChildren().add(0, dailyTimeTable.getPane());
       slidingPanel.movePane();
     });
 
@@ -69,12 +69,6 @@ public class MainWindow {
       // AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage);
       root.getChildren().add(0, assignmentsPanel.getPane());
       slidingPanel.movePane();
-
-      // assignmentsPanel.getAddItemButton().setOnAction(event2 -> {
-      //   root.getChildren().remove(0);
-      //   AddToWareHousePanel addToWareHousePanel = new AddToWareHousePanel(stage);
-      //   root.getChildren().add(0, addToWareHousePanel.getPane());
-      // });
     });
 
     assignmentsPanel.getAddItemButton().setOnAction(event -> {
@@ -83,26 +77,17 @@ public class MainWindow {
       root.getChildren().add(0, addToWareHousePanel.getPane());
     });
 
-    timeTablePanel.getChangeTimeTableButton().setOnAction(event -> {
+    dailyTimeTable.getChangeToMonthlyButton().setOnAction(event -> {
       root.getChildren().remove(0);
-      if (timeTablePanel.getTimeTableType().equals("daily")){
-        MonthlyScheduePanel monthlyScheduePanel = new MonthlyScheduePanel(stage, "stycz");
-        timeTablePanel.setTimeTableType("monthly");
-        root.getChildren().add(0, monthlyScheduePanel.getPane());
-      }
-      else{
-        DailyTimeTablePanel dailyTimeTablePanel = new DailyTimeTablePanel(stage, "10-12-2024");
-        timeTablePanel.setTimeTableType("daily");
-        root.getChildren().add(0, dailyTimeTablePanel.getPane());
-      }
+      // MonthlyScheduePanel monthlySchedue2 = new MonthlyScheduePanel(stage, "stycz");
+      root.getChildren().add(0, monthlySchedue.getPane());
     });
 
-    // monthlyScheduePanel.getChangeTimeTableButton().setOnAction(event -> {
-    //   root.getChildren().remove(0);
-    //   // DailyTimeTablePanel dailyTimeTablePanel2 = new DailyTimeTablePanel(stage, "10-12-2024");
-    //   root.getChildren().add(0, dailyTimeTablePanel.getPane());
-    // });
-
+    monthlySchedue.getChangeToDailyButton().setOnAction(event -> {
+      root.getChildren().remove(0);
+      // DailyTimeTablePanel dailyTimeTable2 = new DailyTimeTablePanel(stage, "10-12-2024");
+      root.getChildren().add(0, dailyTimeTable.getPane());
+    });
 
     Scene scene = new Scene(root, 800, 600);
     scene.getStylesheets().addAll(getClass().getResource("/stylesheets/MainStyle.css").toExternalForm(),

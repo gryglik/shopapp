@@ -10,13 +10,13 @@ import lombok.Getter;
 
 @Getter
 public class TimeTablePanel extends WelcomePanel {
-    // private final TableView<hoursTasks> table = new TableView<>();
     private String today = "10-12-2024";
     protected static String timeTableType = "daily";
 
     protected Label titleLabel;
     protected Button editTimeTableButton;
-    protected Button changeTimeTableButton;
+    protected Button changeToDailyButton;
+    protected Button changeToMonthlyButton;
     protected Label dateLabel;
     protected Button nextDateButton;
     protected Button prevDateButton;
@@ -53,18 +53,15 @@ public class TimeTablePanel extends WelcomePanel {
         AnchorPane.setTopAnchor(editTimeTableButton, 50.0);
         AnchorPane.setLeftAnchor(editTimeTableButton, 10.0);
 
-        changeTimeTableButton = new Button("Change scheduea");
-        changeTimeTableButton.getStyleClass().addAll("top-panel-item", "daily-work-schedue-panel-button");
-        AnchorPane.setTopAnchor(changeTimeTableButton, 50.0);
-        AnchorPane.setRightAnchor(changeTimeTableButton, 10.0);
+        changeToDailyButton = new Button("Dzienny");
+        changeToDailyButton.getStyleClass().addAll("top-panel-item", "daily-work-schedue-panel-button");
+        AnchorPane.setTopAnchor(changeToDailyButton, 50.0);
+        AnchorPane.setRightAnchor(changeToDailyButton, 130.0);
 
-      //   monthlyTimeTableButton.setOnAction(event -> {
-      //     // Zmień datę na "11-12-2024"
-      //   MonthlyScheduePanel monthlyScheduePanel = new MonthlyScheduePanel(stage, "stycz");
-      //   // root.getChildren().add(0, monthlyScheduePanel.getPane());
-      //     // updateColumns();
-      // });
-
+        changeToMonthlyButton = new Button("Miesięczny");
+        changeToMonthlyButton.getStyleClass().addAll("top-panel-item", "daily-work-schedue-panel-button");
+        AnchorPane.setTopAnchor(changeToMonthlyButton, 50.0);
+        AnchorPane.setRightAnchor(changeToMonthlyButton, 10.0);
 
         // Separator pod przyciskiem
         Separator buttonSeparator = new Separator();
@@ -87,29 +84,11 @@ public class TimeTablePanel extends WelcomePanel {
         AnchorPane.setLeftAnchor(nextDateButton, 400.0);
         AnchorPane.setRightAnchor(nextDateButton, 290.0);
 
-        // nextDateButton.setOnAction(event -> {
-        //     // do zmiany po połączeniu z bd
-        //     today = "11-12-2024";
-        //     loadProperDayToTable(today);
-        //     table.getColumns().forEach(column -> configureColumnStyle((TableColumn<hoursTasks, String>) column));
-        //     dateLabel.setText(this.today);
-        // });
-
         prevDateButton = new Button("<");
         prevDateButton.getStyleClass().add("daily-work-schedue-panel-next-date-button");
         AnchorPane.setTopAnchor(prevDateButton, 100.0);
         AnchorPane.setLeftAnchor(prevDateButton, 250.0);
         AnchorPane.setRightAnchor(prevDateButton, 400.0);
-
-        // prevDateButton.setOnAction(event -> {
-        //     // Zmień datę na "11-12-2024"
-        //     today = "10-12-2024";
-        //     loadProperDayToTable(today);
-        //     table.getColumns().forEach(column -> configureColumnStyle((TableColumn<hoursTasks, String>) column));
-        //     dateLabel.setText(this.today);
-        //     // updateColumns();
-        // });
-
 
         // Separator data
         Separator dateSeparator = new Separator();
@@ -117,13 +96,7 @@ public class TimeTablePanel extends WelcomePanel {
         AnchorPane.setLeftAnchor(dateSeparator, 0.0);
         AnchorPane.setRightAnchor(dateSeparator, 0.0);
 
-
-        // // configureTable();
-        // AnchorPane.setTopAnchor(table, 150.0);
-        // AnchorPane.setLeftAnchor(table, 10.0);
-        // AnchorPane.setRightAnchor(table, 10.0);
-
-        pane.getChildren().addAll(titleLabel, titleSeparator, editTimeTableButton, changeTimeTableButton, buttonSeparator, dateLabel, nextDateButton, prevDateButton, dateSeparator);
+        pane.getChildren().addAll(titleLabel, titleSeparator, editTimeTableButton, changeToDailyButton, changeToMonthlyButton, buttonSeparator, dateLabel, nextDateButton, prevDateButton, dateSeparator);
     }
 
 

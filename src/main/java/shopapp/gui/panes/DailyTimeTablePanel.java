@@ -17,70 +17,13 @@ public class DailyTimeTablePanel extends TimeTablePanel {
     private final TableView<hoursTasks> table = new TableView<>();
     private String today = "10-12-2024";
 
-    // private final Button changeTimeTableButton;
-    // private final Button checkStateButto;
-
-
     public DailyTimeTablePanel(Stage stage, String date) {
         super(stage, date);
 
         pane.getStyleClass().add("daily-work-schedue-panel");
 
-
-
-        // Label z tytułem
-        // Label titleLabel = new Label("Grafik dzienny");
-        // titleLabel.getStyleClass().add("daily-work-schedue-panel-title-label");
-        // AnchorPane.setTopAnchor(titleLabel, 10.0);
-        // AnchorPane.setLeftAnchor(titleLabel, 10.0);
-
         titleLabel.setText("Grafik dzienny");
-
-        // Separator pod tytułem
-        // Separator titleSeparator = new Separator();
-        // AnchorPane.setTopAnchor(titleSeparator, 40.0);
-        // AnchorPane.setLeftAnchor(titleSeparator, 0.0);
-        // AnchorPane.setRightAnchor(titleSeparator, 0.0);
-
-        // Przycisk dodany pod separatorem
-        // Button editTimeTableButton = new Button("Edytuj");
-        // editTimeTableButton.getStyleClass().addAll("top-panel-item", "daily-work-schedue-panel-button");
-        // AnchorPane.setTopAnchor(editTimeTableButton, 50.0);
-        // AnchorPane.setLeftAnchor(editTimeTableButton, 10.0);
-
-        // changeTimeTableButton = new Button("Grafik Miesięczny");
-        // changeTimeTableButton.getStyleClass().addAll("top-panel-item", "daily-work-schedue-panel-button");
-        // AnchorPane.setTopAnchor(changeTimeTableButton, 50.0);
-        // AnchorPane.setRightAnchor(changeTimeTableButton, 10.0);
-        changeTimeTableButton.setText("Grafik miesięczny");
-
-      //   monthlyTimeTableButton.setOnAction(event -> {
-      //     // Zmień datę na "11-12-2024"
-      //   MonthlyScheduePanel monthlyScheduePanel = new MonthlyScheduePanel(stage, "stycz");
-      //   // root.getChildren().add(0, monthlyScheduePanel.getPane());
-      //     // updateColumns();
-      // });
-
-        // Separator pod przyciskiem
-        // Separator buttonSeparator = new Separator();
-        // AnchorPane.setTopAnchor(buttonSeparator, 90.0);
-        // AnchorPane.setLeftAnchor(buttonSeparator, 0.0);
-        // AnchorPane.setRightAnchor(buttonSeparator, 0.0);
-
-        // Label z datą
-        // Label dateLabel = new Label(this.today);
-        // dateLabel.getStyleClass().add("daily-work-schedue-panel-date-label");
-        // AnchorPane.setTopAnchor(dateLabel, 105.0);
-        // AnchorPane.setLeftAnchor(dateLabel, 0.0);
-        // AnchorPane.setRightAnchor(dateLabel, 20.0);
-        // dateLabel.setAlignment(Pos.CENTER);
-
-        //nextDateButton
-        // Button nextDateButton = new Button(">");
-        // nextDateButton.getStyleClass().add("daily-work-schedue-panel-next-date-button");
-        // AnchorPane.setTopAnchor(nextDateButton, 100.0);
-        // AnchorPane.setLeftAnchor(nextDateButton, 400.0);
-        // AnchorPane.setRightAnchor(nextDateButton, 290.0);
+        // changeTimeTableButton.setText("Grafik miesięczny");
 
         nextDateButton.setOnAction(event -> {
             // do zmiany po połączeniu z bd
@@ -90,12 +33,6 @@ public class DailyTimeTablePanel extends TimeTablePanel {
             dateLabel.setText(this.today);
         });
 
-        // Button prevDateButton = new Button("<");
-        // prevDateButton.getStyleClass().add("daily-work-schedue-panel-next-date-button");
-        // AnchorPane.setTopAnchor(prevDateButton, 100.0);
-        // AnchorPane.setLeftAnchor(prevDateButton, 250.0);
-        // AnchorPane.setRightAnchor(prevDateButton, 400.0);
-
         prevDateButton.setOnAction(event -> {
             // Zmień datę na "11-12-2024"
             today = "10-12-2024";
@@ -104,14 +41,6 @@ public class DailyTimeTablePanel extends TimeTablePanel {
             dateLabel.setText(this.today);
             // updateColumns();
         });
-
-
-        // // Separator data
-        // Separator dateSeparator = new Separator();
-        // AnchorPane.setTopAnchor(dateSeparator, 140.0);
-        // AnchorPane.setLeftAnchor(dateSeparator, 0.0);
-        // AnchorPane.setRightAnchor(dateSeparator, 0.0);
-
 
         configureTable();
         AnchorPane.setTopAnchor(table, 150.0);

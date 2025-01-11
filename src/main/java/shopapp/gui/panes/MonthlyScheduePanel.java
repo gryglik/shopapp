@@ -17,8 +17,6 @@ public class MonthlyScheduePanel extends TimeTablePanel {
     private final TableView<hoursTasks> table = new TableView<>();
     private String today = "styczeń";
 
-    // private final Button changeTimeTableButton;
-
     public MonthlyScheduePanel(Stage stage, String date) {
         super(stage, date);
 
@@ -26,7 +24,7 @@ public class MonthlyScheduePanel extends TimeTablePanel {
 
         // Label z tytułem
         titleLabel.setText("Grafik miesięczny");
-        changeTimeTableButton.setText("Grafik dzienny");
+        // changeTimeTableButton.setText("Grafik dzienny");
 
         nextDateButton.setOnAction(event -> {
             // do zmiany po połączeniu z bd
