@@ -11,8 +11,6 @@ import javafx.stage.Stage;
 import shopapp.model.Item;
 import shopapp.service.ItemService;
 
-import java.util.List;
-
 public class SearchResultPanel extends WelcomePanel{
     public SearchResultPanel(Stage stage){
         super(stage);
@@ -24,15 +22,14 @@ public class SearchResultPanel extends WelcomePanel{
         TextField filterField = new TextField();
         filterField.setPromptText("Wpisz nazwę produktu...");
 
-        filterField.textProperty().addListener((observable, oldValue, newValue) -> {
-            filteredList.setPredicate(item -> {
-                if (newValue == null || newValue.isEmpty()) {
-                    return true;
-                }
-                String filter = newValue.toLowerCase();
-                return item.getName().toLowerCase().contains(filter);
-            });
-        });
+        filterField.textProperty().addListener((observable, oldValue, newValue) ->
+                filteredList.setPredicate(item -> {
+            if (newValue == null || newValue.isEmpty()) {
+                return true;
+            }
+            String filter = newValue.toLowerCase();
+            return item.getName().toLowerCase().contains(filter);
+        }));
 
         ListView<Item> listView = new ListView<>(filteredList);
 
