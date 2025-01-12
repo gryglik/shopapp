@@ -32,6 +32,8 @@ public class TimeTablePanel extends WelcomePanel {
     protected Label dateLabel;
     protected Button nextDateButton;
     protected Button prevDateButton;
+    protected GridPane gridPane;
+    protected VBox calendarBox;
 
 
     public TimeTablePanel(Stage stage, String date) {
@@ -39,7 +41,7 @@ public class TimeTablePanel extends WelcomePanel {
 
         pane.getStyleClass().add("daily-work-schedue-panel");
 
-        GridPane gridPane = new GridPane();
+        gridPane = new GridPane();
         gridPane.setPadding(new Insets(10));
         gridPane.setHgap(10);
         gridPane.setVgap(10);
@@ -69,8 +71,6 @@ public class TimeTablePanel extends WelcomePanel {
         titleLabel.getStyleClass().add("daily-work-schedue-panel-title-label");
         Separator titleSeparator = new Separator();
         titleBox.getChildren().addAll(titleLabel, titleSeparator);
-
-
 
 
         // Buttons
@@ -104,6 +104,8 @@ public class TimeTablePanel extends WelcomePanel {
         // Separator data
         Separator dateSeparator = new Separator();
 
+        // VBox calendarBox = new VBox(10);
+        // calendarBox.setAlignment(Pos.CENTER);
 
         gridPane.add(titleBox, 0, 0, 5, 1);
         gridPane.add(editTimeTableButton, 0, 1);
@@ -112,6 +114,10 @@ public class TimeTablePanel extends WelcomePanel {
         gridPane.add(buttonSeparator, 0, 2, 5, 1);
         gridPane.add(dateBox, 0, 3, 5, 1);
         gridPane.add(dateSeparator, 0, 4, 5, 1);
+        // gridPane.add(calendarBox, 0, 5, 5, 1);
+
+        // GridPane.setHgrow(calendarBox, Priority.ALWAYS);
+        // GridPane.setVgrow(calendarBox, Priority.ALWAYS);
 
         pane.getChildren().addAll(gridPane);
     }
