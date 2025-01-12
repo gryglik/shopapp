@@ -2,9 +2,11 @@ package shopapp.gui.panes;
 
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
@@ -20,22 +22,38 @@ public class CataloguePanel extends WelcomePanel {
         ItemService service = new ItemService();
         List<Item> items = service.getAllItems();
 
-        VBox itemsBox = new VBox();
+        VBox itemsBox = new VBox(10);
 
         for (Item item : items) {
             HBox itemContainer = createBlock(item);
+            HBox.setHgrow(itemContainer, Priority.ALWAYS);
             itemsBox.getChildren().add(itemContainer);
         }
 
-        itemsBox.getStyleClass().add("items-box");
+        ScrollPane scrollPane = new ScrollPane();
+        scrollPane.setContent(itemsBox);
+
+        HBox dual = new HBox(10);
+
+        Button addItem = new Button("Dodaj nowy produkt");
+
+
+        dual.getChildren().addAll(scrollPane, addItem);
+        dual.widthProperty().addListener((obs, oldWidth, newWidth) -> {
+            double totalWidth = newWidth.doubleValue();
+            scrollPane.setPrefWidth(totalWidth * 0.7);
+            addItem.setPrefWidth(totalWidth * 0.3);
+        });
 
         VBox vbox = new VBox(15);
         vbox.setPadding(new Insets(15));
+        vbox.prefWidthProperty().bind(pane.widthProperty());
+        vbox.prefHeightProperty().bind(pane.heightProperty());
 
-        Label label = new Label("Catalogue");
+        Label label = new Label("Katalog");
         label.getStyleClass().add("label-bold");
-        vbox.getChildren().addAll(label, itemsBox);
 
+        vbox.getChildren().addAll(label, dual);
         pane.getChildren().add(vbox);
     }
 
@@ -61,7 +79,7 @@ public class CataloguePanel extends WelcomePanel {
 
         details.getChildren().addAll(nameText, priceText, colourText, lengthText, widthText, heightText);
 
-        HBox container = new HBox(10, imageView, details);
+        HBox container = new HBox(imageView, details);
         container.getStyleClass().add("item-container");
         return container;
     }
