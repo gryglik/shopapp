@@ -11,19 +11,20 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import shopapp.gui.dialogs.AddItemDialog;
 import shopapp.model.Item;
 import shopapp.service.ItemService;
-
 import java.io.InputStream;
 import java.util.List;
 
 public class CataloguePanel extends WelcomePanel {
+    private List<Item> items;
+    private final ItemService service = new ItemService();
+    private VBox itemsBox = new VBox(10);
+
     public CataloguePanel(Stage stage) {
         super(stage);
-        ItemService service = new ItemService();
-        List<Item> items = service.getAllItems();
-
-        VBox itemsBox = new VBox(10);
+        items = service.getAllItems();
 
         for (Item item : items) {
             HBox itemContainer = createBlock(item);
@@ -37,6 +38,10 @@ public class CataloguePanel extends WelcomePanel {
         HBox dual = new HBox(10);
 
         Button addItem = new Button("Dodaj nowy produkt");
+        addItem.setOnAction(event -> {
+            new AddItemDialog(stage);
+            refresh();
+        });
 
 
         dual.getChildren().addAll(scrollPane, addItem);
@@ -83,5 +88,15 @@ public class CataloguePanel extends WelcomePanel {
         HBox container = new HBox(imageView, details);
         container.getStyleClass().add("item-container");
         return container;
+    }
+
+    private void refresh() {
+        items = service.getAllItems();
+        itemsBox.getChildren().clear();
+        for (Item item : items) {
+            HBox itemContainer = createBlock(item);
+            HBox.setHgrow(itemContainer, Priority.ALWAYS);
+            itemsBox.getChildren().add(itemContainer);
+        }
     }
 }
