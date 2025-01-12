@@ -28,6 +28,7 @@ public class CataloguePanel extends WelcomePanel {
         for (Item item : items) {
             HBox itemContainer = createBlock(item);
             HBox.setHgrow(itemContainer, Priority.ALWAYS);
+            HBox.setHgrow(itemContainer, Priority.ALWAYS);
             itemsBox.getChildren().add(itemContainer);
         }
 
@@ -37,6 +38,7 @@ public class CataloguePanel extends WelcomePanel {
         HBox dual = new HBox(10);
 
         Button addItem = new Button("Dodaj nowy produkt");
+
 
         dual.getChildren().addAll(scrollPane, addItem);
         dual.widthProperty().addListener((obs, oldWidth, newWidth) -> {
@@ -49,10 +51,13 @@ public class CataloguePanel extends WelcomePanel {
         vbox.setPadding(new Insets(15));
         vbox.prefWidthProperty().bind(pane.widthProperty());
         vbox.prefHeightProperty().bind(pane.heightProperty());
+        vbox.prefWidthProperty().bind(pane.widthProperty());
+        vbox.prefHeightProperty().bind(pane.heightProperty());
 
         Label label = new Label("Katalog");
         label.getStyleClass().add("label-bold");
 
+        vbox.getChildren().addAll(label, dual);
         vbox.getChildren().addAll(label, dual);
         pane.getChildren().add(vbox);
     }
