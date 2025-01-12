@@ -2,11 +2,11 @@ package shopapp.gui.panes;
 
 import javafx.animation.TranslateTransition;
 import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.control.Separator;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
-import javafx.scene.control.Button;
-import javafx.scene.control.Separator;
 import lombok.Getter;
 
 @Getter
@@ -32,7 +32,7 @@ public class SlidingPanel {
     content.setAlignment(Pos.TOP_LEFT);
 
     // content-buttons
-    assignmentsButton = new Button("Zadania");
+    assignmentsButton = new Button("Mój pulpit");
     assignmentsButton.getStyleClass().add("side-panel-button");
     content.getChildren().add(assignmentsButton);
 
