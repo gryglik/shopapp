@@ -117,14 +117,21 @@ public class AddItemDialog{
                         filePathField.getText()
                     );
 
-                    try {
-                        itemService.create(item);
-                        newItemStage.close();
-                    } catch (Exception e) {
+                    if(itemService.exists(item)){
                         ErrorDialog.showErrorDialog(
                                 "Error",
-                                "Nie udało się dodać produktu do zamówienia",
-                                "Nie udało się dodać produktu do katalogu: " + e.getMessage());
+                                "Błedne dane",
+                                "Błąd: Taki produkt już istnieje!");
+                    }else{
+                        try {
+                            itemService.create(item);
+                            newItemStage.close();
+                        } catch (Exception e) {
+                            ErrorDialog.showErrorDialog(
+                                    "Error",
+                                    "Nie udało się dodać produktu do zamówienia",
+                                    "Nie udało się dodać produktu do katalogu: " + e.getMessage());
+                        }
                     }
                 }catch (NumberFormatException e) {
                     ErrorDialog.showErrorDialog(

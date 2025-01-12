@@ -24,4 +24,6 @@ public class ItemService {
   public Item getComplexSearch(String name) {
     return itemRepository.complexSearch(name);
   }
+
+  public Boolean exists(Item item) { return itemRepository.exists(item); }
 }
