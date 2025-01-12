@@ -12,10 +12,10 @@ public class OrderService {
   }
 
   public void create(Order newOrder) {
-    try {
-      orderRepository.create(newOrder);
-    } catch (Exception e) {
-      throw new RuntimeException("Failed to create order ", e);
-    }
+    orderRepository.create(newOrder);
+  }
+
+  public void update(Order order) {
+    orderRepository.update(order);
   }
 }
