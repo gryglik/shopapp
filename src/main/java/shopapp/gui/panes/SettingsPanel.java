@@ -1,57 +1,49 @@
 package shopapp.gui.panes;
 
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.text.Text;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import shopapp.gui.MainWindow;
 
 public class SettingsPanel extends WelcomePanel{
   public SettingsPanel(Stage stage){
     super(stage);
-    GridPane gridPane = new GridPane();
-    gridPane.setPadding(new Insets(10, 10, 10, 10)); // Odstępy od krawędzi
-    gridPane.setHgap(10); // Odstępy poziome
-    gridPane.setVgap(10); // Odstępy pionowe
-    gridPane.setAlignment(Pos.CENTER); // Wyśrodkowanie
+    VBox vbox = new VBox(10);
+    vbox.getStyleClass().add("vbox");
 
-    // Tworzenie pierwszego pola tekstowego
-    TextField textField1 = new TextField();
-    textField1.setPromptText("Wprowadź tekst 1");
-    textField1.setText("asda@gmail.com");
-    // Tworzenie drugiego pola tekstowego
-    TextField textField2 = new TextField();
-    textField2.setPromptText("Wprowadź tekst 2");
-    textField2.setText("5115231312");
-    // Tworzenie przycisku "Zastosuj"
+    TextField emailField = new TextField();
+    emailField.setPromptText("Wprowadź e-mail");
+    emailField.setText(MainWindow.getEmployee().getEmail());
+
+    Label emailLabel = new Label("E-mail:");
+    emailLabel.getStyleClass().add("label");
+
+    TextField phoneField = new TextField();
+    phoneField.setPromptText("Wprowadź numer telefonu");
+    phoneField.setText(MainWindow.getEmployee().getPhoneNumber());
+
+    Label phoneLabel = new Label("Numer telefonu:");
+    phoneLabel.getStyleClass().add("label");
+
     Button applyButton = new Button("Zastosuj");
 
-    // Obsługa kliknięcia przycisku
     applyButton.setOnAction(event -> {
-        // Pobieranie tekstu z pól tekstowych
-        String input1 = textField1.getText();
-        String input2 = textField2.getText();
+      String input1 = emailField.getText();
+      String input2 = phoneField.getText();
 
-        // Wyświetlenie w konsoli (lub dowolna inna logika)
-        System.out.println("Tekst 1: " + input1);
-        System.out.println("Tekst 2: " + input2);
+      System.out.println("Tekst 1: " + input1);
+      System.out.println("Tekst 2: " + input2);
     });
 
-    // Dodanie komponentów do GridPane
-    gridPane.add(new Text("Pole tekstowe 1:"), 0, 0); // Etykieta dla pierwszego pola
-    gridPane.add(textField1, 1, 0); // Pierwsze pole tekstowe
+    vbox.getChildren().addAll(emailLabel, emailField, phoneLabel, phoneField, applyButton);
 
-    gridPane.add(new Text("Pole tekstowe 2:"), 0, 1); // Etykieta dla drugiego pola
-    gridPane.add(textField2, 1, 1); // Drugie pole tekstowe
-
-    gridPane.add(applyButton, 1, 2); // Przyciski "Zastosuj" w trzecim wierszu
-    AnchorPane.setTopAnchor(gridPane, 0.0);
-    AnchorPane.setBottomAnchor(gridPane, 0.0);
-    AnchorPane.setLeftAnchor(gridPane, 0.0);
-    AnchorPane.setRightAnchor(gridPane, 0.0);
-    pane.getChildren().add(gridPane);
+    AnchorPane.setTopAnchor(vbox, 0.0);
+    AnchorPane.setBottomAnchor(vbox, 0.0);
+    AnchorPane.setLeftAnchor(vbox, 0.0);
+    AnchorPane.setRightAnchor(vbox, 0.0);
+    pane.getChildren().add(vbox);
   }
 }
