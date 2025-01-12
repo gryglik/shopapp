@@ -37,7 +37,7 @@ public class NewOrderPanel extends WelcomePanel {
   }
 
   private Order createNewOrder() {
-    Order order = new Order(null, MainWindow.getEmployee());
+    Order order = new Order(null, null, MainWindow.getEmployee());
     try {
       orderService.create(order);
     } catch (Exception e) {

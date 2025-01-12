@@ -8,7 +8,7 @@ public class OrderItemTest {
   @Test
   public void createOrderItem() {
     Employee employee = new Employee(1, "Jan", "Kowalski", "jan.kowalski@example.com", "123456789");
-    Order order = new Order(1, employee);
+    Order order = new Order(1, null, employee);
     Item item = new Item(1, "chair", 199f, "blue", 60, 70, 150, null);
 
     OrderItem orderItem = new OrderItem(1, 3, item, order);

@@ -51,12 +51,12 @@ public class OrderRepositoryTest {
 
     Employee employee = employeeCredentialsRepository.findByUsername("1").getEmployee();
 
-    Order order = new Order(null, employee);
+    Order order = new Order(null, null, employee);
     orderRepository.create(order);
 
-    // to fix - check by different column
-    assertTrue(orderRepository.findAll()
-                              .stream()
-                              .anyMatch(it -> it.getId() == order.getId()));
+    List<Order> orders = orderRepository.findAll();
+    Order lastOrder = orders.get(orders.size() - 1);
+    assertTrue(null != lastOrder.getId());
+    assertTrue(lastOrder.getEmployee().getId() == 1);
   }
 }

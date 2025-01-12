@@ -15,7 +15,7 @@ public class OrderItemRepositoryTest {
     Employee employee = ec.findByUsername("1").getEmployee();
 
     // Creating order
-    Order order = new Order(null, employee);
+    Order order = new Order(null, null, employee);
     OrderRepository orderRepository = new OrderRepository();
     orderRepository.create(order);
 
