@@ -14,7 +14,7 @@ public class SlidingPanel {
   private final AnchorPane pane;
   private final Button assignmentsButton;
   private final Button timeTableButton;
-  private final Button warehouseButton;
+  private final Button problemButton;
   private final TranslateTransition slideIn;
   private final TranslateTransition slideOut;
 
@@ -49,9 +49,9 @@ public class SlidingPanel {
     separator2.getStyleClass().add("separator");
     content.getChildren().add(separator2);
 
-    warehouseButton = new Button("Magazyn");
-    warehouseButton.getStyleClass().add("side-panel-button");
-    content.getChildren().add(warehouseButton);
+    problemButton = new Button("Zgłoś problem");
+    problemButton.getStyleClass().add("side-panel-button");
+    content.getChildren().add(problemButton);
 
     AnchorPane.setTopAnchor(content, 75.0);
     AnchorPane.setBottomAnchor(content, 0.0);
