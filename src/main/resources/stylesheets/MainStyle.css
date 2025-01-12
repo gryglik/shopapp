@@ -44,3 +44,7 @@
   -fx-hgrow: always;
   -fx-border-radius: 10px;
 }
+
+.vbox {
+  -fx-padding: 10px;
+}
