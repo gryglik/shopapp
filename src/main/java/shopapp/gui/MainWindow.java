@@ -53,6 +53,12 @@ public class MainWindow {
       root.getChildren().add(0, startPanel.getPane());
     });
 
+    sidePanel.getSettingsButton().setOnAction(event-> {
+      root.getChildren().remove(0);
+      SettingsPanel settingsPanel = new SettingsPanel(stage);
+      root.getChildren().add(0, settingsPanel.getPane());
+    });
+
     slidingPanel.getProblemButton().setOnAction(event -> {
       root.getChildren().remove(0);
       ReportProblemPanel problemPanel = new ReportProblemPanel(stage);
