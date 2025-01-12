@@ -1,16 +1,17 @@
 package shopapp.service;
 
-import shopapp.repository.EmployeeCredentialsRepository;
 import shopapp.exception.InvalidPasswordException;
 import shopapp.model.Employee;
 import shopapp.model.EmployeeCredentials;
+import shopapp.repository.EmployeeCredentialsRepository;
+import shopapp.repository.EmployeeRepository;
 
 public class EmployeeService {
-  // private final EmployeeRepository EmployeeRepository;
+  private final EmployeeRepository employeeRepository;
 
-  // public EmployeeService() {
-  //   EmployeeRepository = new EmployeeRepository();
-  // }
+  public EmployeeService() {
+    employeeRepository = new EmployeeRepository();
+  }
 
   public Employee authenticate(String username, String password) {
     EmployeeCredentialsRepository employeecCredentialsRepository = new EmployeeCredentialsRepository();
@@ -21,5 +22,9 @@ public class EmployeeService {
     } else {
       throw new InvalidPasswordException("Invalid");
     }
+  }
+
+  public void update(Employee employee) {
+    employeeRepository.update(employee);
   }
 }
