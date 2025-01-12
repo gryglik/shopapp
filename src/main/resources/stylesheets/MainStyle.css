@@ -40,9 +40,7 @@
   -fx-padding: 10;
   -fx-spacing: 10;
   -fx-background-color: rgb(218, 240, 246);
-  -fx-border-radius: 5px;
-}
-
-.items-box{
-  -fx-alignment: center;
+  -fx-pref-width: 100%;
+  -fx-hgrow: always;
+  -fx-border-radius: 10px;
 }

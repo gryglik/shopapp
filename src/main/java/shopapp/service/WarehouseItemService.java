@@ -33,9 +33,15 @@ public class WarehouseItemService {
     if (warehouseItem == null) {
       WarehouseService warehouseService = new WarehouseService();
       Warehouse warehouse = warehouseService.getWarehouseById(warehouseId);
-      wItemRepository.addWarehouseItem(item, warehouse, amount);
+      WarehouseItem wItem = new WarehouseItem();
+      wItem.setItem(item);
+      wItem.setWarehouse(warehouse);
+      wItem.setQuantity(amount);
+      wItemRepository.create(wItem);
     } else {
-      wItemRepository.updateWarehouseItemQuantity(warehouseItem, amount);
+      amount += warehouseItem.getQuantity();
+      warehouseItem.setQuantity(amount);
+      wItemRepository.update(warehouseItem);
     }
   }
 }
