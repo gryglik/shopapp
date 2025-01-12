@@ -19,9 +19,10 @@ public class AssignedTaskRepository {
     Root<AssignedTask> root = query.from(AssignedTask.class);
 
     Predicate datePredicate = cb.equal(cb.toString(root.get("dateStart")), date);
-    Predicate employeePredicate = cb.equal(cb.toString(root.get("employee")), employee);
+    Predicate employeePredicate = cb.equal(root.get("employee"), employee);
 
     query.select(root).where(cb.and(datePredicate, employeePredicate));
+    // query.select(root).where(cb.equal(root.get("order"), order));
 
     List<AssignedTask> assignedTask;
     try {

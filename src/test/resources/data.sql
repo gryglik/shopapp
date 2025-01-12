@@ -20,4 +20,14 @@ INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (defaul
 INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 8, 1, 2);
 INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 7, 2, 2);
 
-INSERT INTO assigned_tasks (id, employee_id, date_start, hours) VALUES (default, 1, '2021-01-01', 8);
+INSERT INTO tasks (id, task_name) VALUES (default, 'A');
+INSERT INTO tasks (id, task_name) VALUES (default, 'B');
+INSERT INTO tasks (id, task_name) VALUES (default, 'C');
+INSERT INTO tasks (id, task_name) VALUES (default, 'D');
+
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 1, '2025-01-12', 8, 3);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 2, '2025-01-12', 11, 2);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 3, '2025-01-12', 13, 1);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 1, '2025-01-12', 14, 2);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 2, '2025-01-13', 10, 4);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 4, '2025-01-13', 14, 2);

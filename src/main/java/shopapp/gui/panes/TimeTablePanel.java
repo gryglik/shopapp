@@ -1,5 +1,7 @@
 package shopapp.gui.panes;
 
+import java.time.LocalDate;
+
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -7,11 +9,15 @@ import javafx.scene.control.Separator;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import lombok.Getter;
+import shopapp.model.Employee;
 
 @Getter
 public class TimeTablePanel extends WelcomePanel {
-    private String today = "10-12-2024";
+    // private String today = "10-12-2024";
     protected static String timeTableType = "daily";
+
+    protected LocalDate today = LocalDate.now();
+    protected Employee employee;
 
     protected Label titleLabel;
     protected Button editTimeTableButton;
@@ -22,13 +28,13 @@ public class TimeTablePanel extends WelcomePanel {
     protected Button prevDateButton;
 
 
-    public void setTimeTableType(String timeTableType) {
-        TimeTablePanel.timeTableType = timeTableType;
-    }
+    // public void setTimeTableType(String timeTableType) {
+    //     TimeTablePanel.timeTableType = timeTableType;
+    // }
 
-    public String getTimeTableType() {
-        return TimeTablePanel.timeTableType;
-    }
+    // public String getTimeTableType() {
+    //     return TimeTablePanel.timeTableType;
+    // }
 
     public TimeTablePanel(Stage stage, String date) {
         super(stage);
@@ -70,7 +76,7 @@ public class TimeTablePanel extends WelcomePanel {
         AnchorPane.setRightAnchor(buttonSeparator, 0.0);
 
         // Label z datą
-        dateLabel = new Label(this.today);
+        dateLabel = new Label(this.today.toString());
         dateLabel.getStyleClass().add("daily-work-schedue-panel-date-label");
         AnchorPane.setTopAnchor(dateLabel, 105.0);
         AnchorPane.setLeftAnchor(dateLabel, 0.0);

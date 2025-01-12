@@ -28,6 +28,6 @@ public class Employee {
   @Column(name = "phone_number", nullable = false)
   private String phoneNumber;
 
-  @OneToMany(mappedBy = "employee")
-  private List<AssignedTask> assignedTasks;
+  // @OneToMany(mappedBy = "employee")
+  // private List<AssignedTask> assignedTasks;
 }

@@ -11,18 +11,22 @@ import lombok.NoArgsConstructor;
 public class AssignedTask {
 
   @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "assigned_task_id")
+  @Column(name = "id")
   private Integer id;
 
   @ManyToOne
   @JoinColumn(name = "employee_id", nullable = false)
   private Employee employee;
 
-  @Column(name = "task_name", nullable = false)
-  private String taskName;
+  @ManyToOne
+  @JoinColumn(name = "task_id", nullable = false)
+  private Task task;
 
   @Column(name = "date_start", nullable = false)
   private String dateStart;
+
+  @Column(name = "start_hour", nullable = false)
+  private Integer startHour;
 
   @Column(name = "hours", nullable = false)
   private Integer hours;

@@ -13,7 +13,7 @@ public class AssignedTaskService {
     assignedTaskRepository = new AssignedTaskRepository();
   }
 
-  public List<AssignedTask> getAssignedTasksByEmoloyeeAndDate(Employee employee, String date) {
+  public List<AssignedTask> getAssignedTasksByEmployeeAndDate(Employee employee, String date) {
     return assignedTaskRepository.findByEmployeeIDAndDate(employee, date);
   }
 }
