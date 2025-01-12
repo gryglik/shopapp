@@ -16,6 +16,8 @@ import javafx.scene.control.Separator;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 // import lombok.Getter;
+import shopapp.model.Employee;
+import shopapp.service.EmployeeService;
 
 public class ManagerAdministrationPanel extends WelcomePanel {
     public ManagerAdministrationPanel(Stage stage) {
@@ -60,10 +62,35 @@ public class ManagerAdministrationPanel extends WelcomePanel {
         Separator nameFieldSeparator = new Separator();
         nameFieldSeparator.setMaxWidth(Double.MAX_VALUE);
 
+
+
+
+        // RESULTS
         Label resultIdLabel = new Label("ID pracownika:");
         TextField resultIdField = new TextField();
-        resultIdField.setText("098765678");
+        // resultIdField.setText("098765678");
         resultIdField.setEditable(false);
+
+        Label resultNameLabel = new Label("Imię i nazwisko:");
+        TextField resultNameField = new TextField();
+        // resultNameField.setText("Jan Kowalski");
+        resultNameField.setEditable(false);
+
+        Button searchButton = new Button("Szukaj");
+
+        EmployeeService employeeService = new EmployeeService();
+        searchButton.setOnAction(event -> {
+            try {
+                Integer id = Integer.parseInt(employeeIdField.getText());
+                Employee employee = employeeService.getEmployeeByID(id);
+                resultIdField.setText(employee.getId().toString());
+                resultNameField.setText(employee.getFirstName() + " " + employee.getLastName());
+            } catch (NumberFormatException e) {
+                resultIdField.setText("Błąd");
+                resultNameField.setText("Błąd");
+            }
+        });
+
 
         // Dodanie elementów do GridPane
         gridPane.add(titleBox, 0, 0, 2, 1); // Tytuł zajmuje 2 kolumny
@@ -74,7 +101,9 @@ public class ManagerAdministrationPanel extends WelcomePanel {
         gridPane.add(nameFieldSeparator, 0, 3, 2, 1); // Separator zajmuje 2 kolumny
         gridPane.add(resultIdLabel, 0, 4); // Label w kolumnie 0, wiersz 4
         gridPane.add(resultIdField, 1, 4); // TextField w kolumnie 1, wiersz 4
-
+        gridPane.add(resultNameLabel, 0, 5); // Label w kolumnie 0, wiersz 5
+        gridPane.add(resultNameField, 1, 5); // TextField w kolumnie 1, wiersz 5
+        gridPane.add(searchButton, 1, 6); // Button w kolumnie 1, wiersz 6
         // Rozciąganie TextField
         // GridPane.setHgrow(employeeIdField, Priority.ALWAYS);
         // GridPane.setHgrow(nameField, Priority.ALWAYS);
