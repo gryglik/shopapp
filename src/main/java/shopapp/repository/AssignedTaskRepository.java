@@ -22,7 +22,6 @@ public class AssignedTaskRepository {
     Predicate employeePredicate = cb.equal(root.get("employee"), employee);
 
     query.select(root).where(cb.and(datePredicate, employeePredicate));
-    // query.select(root).where(cb.equal(root.get("order"), order));
 
     List<AssignedTask> assignedTask;
     try {

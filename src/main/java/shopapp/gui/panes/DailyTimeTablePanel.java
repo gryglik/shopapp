@@ -19,6 +19,7 @@ import shopapp.model.Task;
 // import shopapp.repository.PublicVariables;
 import shopapp.service.AssignedTaskService;
 import shopapp.service.EmployeeService;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 
 
@@ -36,6 +37,7 @@ public class DailyTimeTablePanel extends TimeTablePanel {
         pane.getStyleClass().add("daily-work-schedue-panel");
 
         titleLabel.setText("Grafik dzienny");
+        table.setPlaceholder(new Label("Brak grafiku na ten dzień"));
         // changeTimeTableButton.setText("Grafik miesięczny");
 
         // hardocoded employee id
