@@ -4,7 +4,20 @@ import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import lombok.Getter;
-import shopapp.gui.panes.*;
+import shopapp.gui.panes.AddToWareHousePanel;
+import shopapp.gui.panes.AssignmentsPanel;
+import shopapp.gui.panes.CataloguePanel;
+import shopapp.gui.panes.DailyTimeTablePanel;
+import shopapp.gui.panes.ManagerAdministrationPanel;
+import shopapp.gui.panes.MonthlyScheduePanel;
+import shopapp.gui.panes.NewOrderPanel;
+import shopapp.gui.panes.ReportProblemPanel;
+import shopapp.gui.panes.SettingsPanel;
+import shopapp.gui.panes.SidePanel;
+import shopapp.gui.panes.SlidingPanel;
+import shopapp.gui.panes.StartPanel;
+import shopapp.gui.panes.TopPanel;
+import shopapp.gui.panes.WareHousePanel;
 import shopapp.model.Employee;
 
 
@@ -59,10 +72,10 @@ public class MainWindow {
       root.getChildren().add(0, settingsPanel.getPane());
     });
 
-    slidingPanel.getWarehouseButton().setOnAction(event -> {
+    slidingPanel.getProblemButton().setOnAction(event -> {
       root.getChildren().remove(0);
-      WareHousePanel wareHousePanel = new WareHousePanel(stage);
-      root.getChildren().add(0, wareHousePanel.getPane());
+      ReportProblemPanel problemPanel = new ReportProblemPanel(stage);
+      root.getChildren().add(0, problemPanel.getPane());
       slidingPanel.movePane();
     });
 
@@ -93,16 +106,10 @@ public class MainWindow {
       root.getChildren().add(0, cataloguePanel.getPane());
     });
 
-    assignmentsPanel.getSearchButton().setOnAction(event -> {
+    assignmentsPanel.getWarehouseButton().setOnAction(event -> {
       root.getChildren().remove(0);
-      SearchResultPanel searchPanel = new SearchResultPanel(stage);
-      root.getChildren().add(0, searchPanel.getPane());
-    });
-
-    assignmentsPanel.getProblemButton().setOnAction(eventr -> {
-      root.getChildren().remove(0);
-      ReportProblemPanel reportProblemPanel = new ReportProblemPanel(stage);
-      root.getChildren().add(0, reportProblemPanel.getPane());
+      WareHousePanel warehousePanel = new WareHousePanel(stage);
+      root.getChildren().add(0, warehousePanel.getPane());
     });
 
     assignmentsPanel.getAddItemButton().setOnAction(event -> {
