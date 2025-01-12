@@ -19,3 +19,5 @@ INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (defaul
 INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 2, 2, 1);
 INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 8, 1, 2);
 INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 7, 2, 2);
+
+INSERT INTO assigned_tasks (id, employee_id, date_start, hours) VALUES (default, 1, '2021-01-01', 8);

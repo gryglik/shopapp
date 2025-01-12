@@ -7,12 +7,16 @@ import lombok.NoArgsConstructor;
 
 @Data @AllArgsConstructor @NoArgsConstructor
 @Entity
-@Table(name = "employees")
+@Table(name = "assigned_tasks")
 public class AssignedTask {
 
   @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
   @Column(name = "assigned_task_id")
   private Integer id;
+
+  @ManyToOne
+  @JoinColumn(name = "employee_id", nullable = false)
+  private Employee employee;
 
   @Column(name = "task_name", nullable = false)
   private String taskName;
@@ -22,5 +26,6 @@ public class AssignedTask {
 
   @Column(name = "hours", nullable = false)
   private Integer hours;
+
 
 }

@@ -2,6 +2,8 @@ package shopapp.service;
 
 import shopapp.repository.AssignedTaskRepository;
 import shopapp.model.AssignedTask;
+import shopapp.model.Employee;
+
 import java.util.List;
 
 public class AssignedTaskService {
@@ -11,19 +13,7 @@ public class AssignedTaskService {
     assignedTaskRepository = new AssignedTaskRepository();
   }
 
-  // public AssignedTask getAssignedTaskByID(Integer id) {
-  //   return assignedTaskRepository.findById(id);
-  // }
-
-  // public List<AssignedTask> getAllAssignedTasks() {
-  //   return assignedTaskRepository.findAll();
-  // }
-
-  // public List<AssignedTask> getAssignedTasksByEmployeeID(Integer id) {
-  //   return assignedTaskRepository.findByEmployeeID(id);
-  // }
-
-  public List<AssignedTask> getAssignedTasksByEmoloyeeAndDate(Integer employeeId, String date) {
-    return assignedTaskRepository.findByEmployeeIDAndDate(employeeId, date);
+  public List<AssignedTask> getAssignedTasksByEmoloyeeAndDate(Employee employee, String date) {
+    return assignedTaskRepository.findByEmployeeIDAndDate(employee, date);
   }
 }

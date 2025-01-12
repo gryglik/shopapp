@@ -1,5 +1,7 @@
 package shopapp.gui.panes;
 
+import java.time.LocalDate;
+
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -11,6 +13,7 @@ import javafx.collections.ObservableList;
 import shopapp.model.hoursTasks;
 import shopapp.repository.PublicVariables;
 import javafx.scene.control.TableCell;
+
 
 @Getter
 public class DailyTimeTablePanel extends TimeTablePanel {
