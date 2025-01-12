@@ -87,6 +87,13 @@ public class MainWindow {
       slidingPanel.movePane();
     });
 
+    slidingPanel.getCatalogueButton().setOnAction(event -> {
+      root.getChildren().remove(0);
+      CataloguePanel cataloguePanelPanel = new CataloguePanel(stage);
+      root.getChildren().add(0, cataloguePanelPanel.getPane());
+      slidingPanel.movePane();
+    });
+
     slidingPanel.getAssignmentsButton().setOnAction(event -> {
       root.getChildren().remove(0);
       // AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage);
@@ -98,12 +105,6 @@ public class MainWindow {
       root.getChildren().remove(0);
       NewOrderPanel newOrderPanel = new NewOrderPanel(stage);
       root.getChildren().add(0, newOrderPanel.getPane());
-    });
-
-    assignmentsPanel.getCatalogueButton().setOnAction(event -> {
-      root.getChildren().remove(0);
-      CataloguePanel cataloguePanel = new CataloguePanel(stage);
-      root.getChildren().add(0, cataloguePanel.getPane());
     });
 
     assignmentsPanel.getWarehouseButton().setOnAction(event -> {

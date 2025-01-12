@@ -14,6 +14,7 @@ public class SlidingPanel {
   private final AnchorPane pane;
   private final Button assignmentsButton;
   private final Button timeTableButton;
+  private final Button catalogueButton;
   private final Button problemButton;
   private final TranslateTransition slideIn;
   private final TranslateTransition slideOut;
@@ -40,7 +41,6 @@ public class SlidingPanel {
     separator1.getStyleClass().add("separator");
     content.getChildren().add(separator1);
 
-
     timeTableButton = new Button("Grafik");
     timeTableButton.getStyleClass().add("side-panel-button");
     content.getChildren().add(timeTableButton);
@@ -48,6 +48,14 @@ public class SlidingPanel {
     Separator separator2 = new Separator();
     separator2.getStyleClass().add("separator");
     content.getChildren().add(separator2);
+
+    catalogueButton = new Button("Katalog");
+    catalogueButton.getStyleClass().add("side-panel-button");
+    content.getChildren().add(catalogueButton);
+
+    Separator separator3 = new Separator();
+    separator3.getStyleClass().add("separator");
+    content.getChildren().add(separator3);
 
     problemButton = new Button("Zgłoś problem");
     problemButton.getStyleClass().add("side-panel-button");
