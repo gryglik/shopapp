@@ -76,6 +76,10 @@ public class ManagerAdministrationPanel extends WelcomePanel {
         // resultNameField.setText("Jan Kowalski");
         resultNameField.setEditable(false);
 
+        Label resultEmailLabel = new Label("Email:");
+        TextField resultEmailField = new TextField();
+        resultEmailField.setEditable(false);
+
         Button searchButton = new Button("Szukaj");
 
         EmployeeService employeeService = new EmployeeService();
@@ -85,6 +89,7 @@ public class ManagerAdministrationPanel extends WelcomePanel {
                 Employee employee = employeeService.getEmployeeByID(id);
                 resultIdField.setText(employee.getId().toString());
                 resultNameField.setText(employee.getFirstName() + " " + employee.getLastName());
+                resultEmailField.setText(employee.getEmail());
             } catch (NumberFormatException e) {
                 resultIdField.setText("Błąd");
                 resultNameField.setText("Błąd");
@@ -93,17 +98,21 @@ public class ManagerAdministrationPanel extends WelcomePanel {
 
 
         // Dodanie elementów do GridPane
-        gridPane.add(titleBox, 0, 0, 2, 1); // Tytuł zajmuje 2 kolumny
-        gridPane.add(employeeIdLabel, 0, 1); // Label w kolumnie 0, wiersz 1
-        gridPane.add(employeeIdField, 1, 1); // TextField w kolumnie 1, wiersz 1
-        gridPane.add(nameLabel, 0, 2); // Label w kolumnie 0, wiersz 2
-        gridPane.add(nameField, 1, 2); // TextField w kolumnie 1, wiersz 2
-        gridPane.add(nameFieldSeparator, 0, 3, 2, 1); // Separator zajmuje 2 kolumny
-        gridPane.add(resultIdLabel, 0, 4); // Label w kolumnie 0, wiersz 4
-        gridPane.add(resultIdField, 1, 4); // TextField w kolumnie 1, wiersz 4
-        gridPane.add(resultNameLabel, 0, 5); // Label w kolumnie 0, wiersz 5
-        gridPane.add(resultNameField, 1, 5); // TextField w kolumnie 1, wiersz 5
-        gridPane.add(searchButton, 1, 6); // Button w kolumnie 1, wiersz 6
+        gridPane.add(titleBox, 0, 0, 2, 1);
+        gridPane.add(employeeIdLabel, 0, 1);
+        gridPane.add(employeeIdField, 1, 1);
+        gridPane.add(nameLabel, 0, 2);
+        gridPane.add(nameField, 1, 2);
+        gridPane.add(nameFieldSeparator, 0, 3, 2, 1);
+        gridPane.add(resultIdLabel, 0, 4);
+        gridPane.add(resultIdField, 1, 4);
+        gridPane.add(resultNameLabel, 0, 5);
+        gridPane.add(resultNameField, 1, 5);
+        gridPane.add(resultEmailLabel, 0, 6);
+        gridPane.add(resultEmailField, 1, 6);
+
+        gridPane.add(searchButton, 1, 8);
+
         // Rozciąganie TextField
         // GridPane.setHgrow(employeeIdField, Priority.ALWAYS);
         // GridPane.setHgrow(nameField, Priority.ALWAYS);
