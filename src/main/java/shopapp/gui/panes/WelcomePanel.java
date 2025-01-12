@@ -7,10 +7,12 @@ import lombok.Getter;
 @Getter
 public class WelcomePanel {
   protected final AnchorPane pane;
+  protected final Stage stage;
 
   public WelcomePanel(Stage stage) {
     pane = new AnchorPane();
     pane.getStyleClass().add("welcome-panel");
+    this.stage = stage;
 
     // Setup
     AnchorPane.setTopAnchor(pane, 50.0);

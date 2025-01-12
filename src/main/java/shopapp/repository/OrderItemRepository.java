@@ -9,7 +9,7 @@ import jakarta.persistence.*;
 import jakarta.persistence.criteria.*;
 
 public class OrderItemRepository {
-  List<OrderItem> findOrderItemsByOrder(Order order) {
+  public List<OrderItem> findOrderItemsByOrder(Order order) {
     EntityManager em = DatabaseManager.getEmf().createEntityManager();
     CriteriaBuilder cb = em.getCriteriaBuilder();
 
@@ -24,7 +24,7 @@ public class OrderItemRepository {
     return orderItems;
   }
 
-  void create(OrderItem orderItem) {
+  public void create(OrderItem orderItem) {
     EntityManager em = DatabaseManager.getEmf().createEntityManager();
 
     try {

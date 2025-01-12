@@ -12,7 +12,7 @@ public class OrderItemRepositoryTest {
   public void createOrderItemBasic() {
     // Accessing employee
     EmployeeCredentialsRepository ec = new EmployeeCredentialsRepository();
-    Employee employee = ec.findByUsername("user1").getEmployee();
+    Employee employee = ec.findByUsername("1").getEmployee();
 
     // Creating order
     Order order = new Order(null, employee);

@@ -11,7 +11,15 @@ public class ItemService {
     itemRepository = new ItemRepository();
   }
 
+  public Item getItemByID(Integer id) {
+    return itemRepository.findById(id);
+  }
+
   public List<Item> getAllItems() {
     return itemRepository.findAll();
-}
+  }
+
+  public Item getComplexSearch(String name) {
+    return itemRepository.complexSearch(name);
+  }
 }
