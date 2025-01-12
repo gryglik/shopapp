@@ -41,40 +41,33 @@ public class WarehouseItemRepository {
     }
   }
 
-  public void addWarehouseItem(Item item, Warehouse warehouse, int amount) {
+  public void create(WarehouseItem item) {
     EntityManager em = DatabaseManager.getEmf().createEntityManager();
-    WarehouseItem warehouseItem = new WarehouseItem();
-    warehouseItem.setItem(item);
-    warehouseItem.setWarehouse(warehouse);
-    warehouseItem.setQuantity(amount);
-
     try {
       em.getTransaction().begin();
-      em.persist(warehouseItem);
+      em.persist(item);
       em.getTransaction().commit();
     } catch (Exception e) {
       if (em.getTransaction().isActive()) {
         em.getTransaction().rollback();
       }
-      throw new RuntimeException("Failed to add this new item to warehouse: " + item, e);
+      throw new RuntimeException("Failed to create item: " + item, e);
     } finally {
       em.close();
     }
   }
 
-  public void updateWarehouseItemQuantity(WarehouseItem warehouseItem, int amount) {
+  public void update(WarehouseItem item) {
     EntityManager em = DatabaseManager.getEmf().createEntityManager();
-    warehouseItem.setQuantity(warehouseItem.getQuantity() + amount);
-
     try {
       em.getTransaction().begin();
-      em.merge(warehouseItem);
+      em.merge(item);
       em.getTransaction().commit();
     } catch (Exception e) {
       if (em.getTransaction().isActive()) {
         em.getTransaction().rollback();
       }
-      throw new RuntimeException("Failed to update amount of this item: " + warehouseItem.getItem(), e);
+      throw new RuntimeException("Failed to update order: " + item, e);
     } finally {
       em.close();
     }
