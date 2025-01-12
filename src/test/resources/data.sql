@@ -7,8 +7,8 @@ INSERT INTO items (id, name, price, colour, length, width, height, filename) VAL
 INSERT INTO items (id, name, price, colour, length, width, height, filename) VALUES (default, 'JANINGE Chair', 199, 'white', 46, 50, 76, 'janinge_white.jpeg');
 INSERT INTO items (id, name, price, colour, length, width, height, filename) VALUES (default, 'OSTANO Chair', 89, 'green', 46, 45, 76, 'ostano_chair_deep_green.jpeg');
 
-INSERT INTO orders (order_id, employee_id) VALUES (default, 1);
-INSERT INTO orders (order_id, employee_id) VALUES (default, 1);
+INSERT INTO orders (order_id, status, employee_id) VALUES (default, default, 1);
+INSERT INTO orders (order_id, status, employee_id) VALUES (default, default, 1);
 
 INSERT INTO addresses (id, street, city, zip_code) VALUES (1, 'Małżowa 5', 'Wrocław',  '09-876');
 

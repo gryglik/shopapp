@@ -42,4 +42,20 @@ public class OrderRepository {
       em.close();
     }
   }
+
+  public void update(Order order) {
+    EntityManager em = DatabaseManager.getEmf().createEntityManager();
+    try {
+      em.getTransaction().begin();
+      em.merge(order);
+      em.getTransaction().commit();
+    } catch (Exception e) {
+      if (em.getTransaction().isActive()) {
+        em.getTransaction().rollback();
+      }
+      throw new RuntimeException("Failed to update order: " + order, e);
+    } finally {
+      em.close();
+    }
+  }
 }
