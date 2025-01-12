@@ -1,6 +1,7 @@
 package shopapp.gui.panes;
 
 import javafx.geometry.Insets;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
@@ -36,7 +37,6 @@ public class CataloguePanel extends WelcomePanel {
         HBox dual = new HBox(10);
 
         Button addItem = new Button("Dodaj nowy produkt");
-
 
         dual.getChildren().addAll(scrollPane, addItem);
         dual.widthProperty().addListener((obs, oldWidth, newWidth) -> {
