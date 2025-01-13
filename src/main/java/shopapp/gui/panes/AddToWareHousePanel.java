@@ -6,6 +6,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import shopapp.gui.dialogs.ErrorDialog;
 import shopapp.service.WarehouseItemService;
 
 public class AddToWareHousePanel extends WelcomePanel{
@@ -48,11 +49,15 @@ public class AddToWareHousePanel extends WelcomePanel{
         quantityField.clear();
 
       } catch (IllegalArgumentException ex) {
-        messageLabel.setText("Błąd: " + ex.getMessage());
-        messageLabel.setStyle("-fx-text-fill: red;");
+        ErrorDialog.showErrorDialog(
+            "Error",
+            "Błędne dane",
+            "Błąd: "+ ex.getMessage());
       } catch (Exception ex) {
-        messageLabel.setText("Błąd: Wystąpił nieoczekiwany problem.");
-        messageLabel.setStyle("-fx-text-fill: red;");
+        ErrorDialog.showErrorDialog(
+            "Error",
+            "Błędne dane",
+            "\"Błąd: \" Wystąpił nieoczekiwany problem.");
       }
 
     });
