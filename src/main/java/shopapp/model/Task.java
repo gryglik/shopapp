@@ -13,7 +13,7 @@ public class Task{
   @Column(name = "id")
   private int id;
 
-  @Column(name = "task_name", nullable = false)
-  private String taskName;
+  @Column(name = "name", nullable = false)
+  private String name;
 
 }

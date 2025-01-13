@@ -102,7 +102,7 @@ public class DailyTimeTablePanel extends TimeTablePanel {
               for (AssignedTask task : tasks) {
                   if (currentHour >= task.getStartHour() &&
                   currentHour < task.getStartHour() + task.getHours()) {
-                      return new SimpleStringProperty(task.getTask().getTaskName());
+                      return new SimpleStringProperty(task.getTask().getName());
                   }
               }
               return new SimpleStringProperty(""); // Jeśli brak zadania dla tej godziny
