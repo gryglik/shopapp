@@ -2,6 +2,7 @@ package shopapp.gui.panes;
 
 import java.time.LocalDate;
 
+import javafx.collections.FXCollections;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -19,12 +20,17 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import javafx.collections.ObservableList;
+import javafx.util.StringConverter;
+
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Observable;
+
 // import lombok.Getter;
+import shopapp.model.Task;
 import shopapp.model.Employee;
-import shopapp.repository.EmployeeRepository;
 import shopapp.service.EmployeeService;
 import shopapp.service.TaskService;
 
@@ -58,65 +64,88 @@ public class ManagerAssignTasksPanel extends WelcomePanel {
         Separator titleSeparator = new Separator();
         titleBox.getChildren().addAll(titleLabel, titleSeparator);
 
-        // Elementy formularza
-        Label employeeIdLabel = new Label("ID pracownika:");
-        ChoiceBox<String> chooseEmployeeBox = new ChoiceBox<>();
+        // employee
         EmployeeService emplRep = new EmployeeService();
-        List<Employee> employees = emplRep.getAllEmployees();
-        for (Employee employee : employees) {
-            chooseEmployeeBox.getItems().add(employee.getFirstName().toString() + " " + employee.getLastName().toString());
-        }
-        // choiceBox.getItems().addAll("Opcja 1", "Opcja 2", "Opcja 3");
+        ObservableList<Employee> employees = FXCollections.observableArrayList(emplRep.getAllEmployees());
+
+        Label employeeIdLabel = new Label("ID pracownika:");
+        ChoiceBox<Employee> chooseEmployeeBox = new ChoiceBox<>(employees);
 
 
 
-        Label taskNameLabel = new Label("Nazwa zadania:");
-        ChoiceBox<String> taskType = new ChoiceBox<>();
+        // task
         TaskService taskService = new TaskService();
-        List<shopapp.model.Task> tasks = taskService.getAllTasks();
-        for (shopapp.model.Task task : tasks) {
-            taskType.getItems().add(task.getName().toString());
-        }
-        // taskType.getItems().addAll("clean", "first floor", "delivery");
+        ObservableList<Task> tasks = FXCollections.observableArrayList(taskService.getAllTasks());
+        Label taskNameLabel = new Label("Nazwa zadania:");
+        ChoiceBox<Task> taskType = new ChoiceBox<>(tasks);
 
+
+        // data
         Label dateLabel = new Label("Data:");
         DatePicker datePicker = new DatePicker();
-        // Button confirmButton = new Button("Zatwierdź datę");
-        // LocalDate selectedDate = datePicker.getValue();
 
+        // godzina rozpoczęcia
         Label startHourLabel = new Label("Godzina:");
-        ChoiceBox<String> startHourChoiceBox = new ChoiceBox<>();
-        List<Integer> hours = new ArrayList<>();
-        for (int i = 6; i < 22; i++) {
+        ChoiceBox<Integer> startHourChoiceBox = new ChoiceBox<>();
+
+        ObservableList<Integer> hours = FXCollections.observableArrayList();
+        for (int i = 6; i < 21; i++) {
             hours.add(i);
-            startHourChoiceBox.getItems().add(i + ":00");
-        }
-        // startHourChoiceBox.getItems().addAll("6:00", "7:00", "8:00");
-        String selectedHour = startHourChoiceBox.getValue();
-        if (selectedHour == null) {
-            selectedHour = "20:00";
-        }
-        if (selectedHour.charAt(1) == ':') {
-            selectedHour = selectedHour.substring(0, 1);
-        }
-        else {
-            selectedHour = selectedHour.substring(0, 2);
-        }
-        Integer convertedSelectedHour = Integer.valueOf(selectedHour);
+          }
+          startHourChoiceBox.setItems(hours);
 
+        startHourChoiceBox.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(Integer hour) {
+                return hour + ":00"; // Format wyświetlania
+            }
 
+            @Override
+            public Integer fromString(String string) {
+                return Integer.parseInt(string.replace(":00", "")); // Konwersja z powrotem na Integer
+            }
+        });
+
+        // czas trwania
         Label timeOfTaskLabel = new Label("Czas trwania:");
-        ChoiceBox<String> timeOfTaskChoiceBox = new ChoiceBox<>();
-        for (int i = 1; i < 12; i++) {
-          // timeOfTaskChoiceBox.getItems().addAll("1h", "2h", "3h", "4h", "5h");
-          if (i + convertedSelectedHour < 22) {
-            timeOfTaskChoiceBox.getItems().add(i + "h");
+        ChoiceBox<Integer> timeOfTaskChoiceBox = new ChoiceBox<>();
+
+        startHourChoiceBox.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+          if (newVal != null) {
+            Integer selectedHour2 = startHourChoiceBox.getValue();
+            timeOfTaskChoiceBox.getItems().clear();
+            for (int i = 1; i < 11; i++) {
+              if (i + selectedHour2 < 22) {
+                timeOfTaskChoiceBox.getItems().add(i);
+              }
+            }
+          }
+        });
+
+        timeOfTaskChoiceBox.setConverter(new StringConverter<>() {
+          @Override
+          public String toString(Integer hour) {
+              return hour + "h"; // Format wyświetlania
           }
 
-        }
+          @Override
+          public Integer fromString(String string) {
+              return Integer.parseInt(string.replace("h", "")); // Konwersja z powrotem na Integer
+          }
+      });
 
-        Button assignButton = new Button("Dodaj");
-        gridPane.setHalignment(assignButton, HPos.LEFT);
+
+
+        Button assignNewTaskButton = new Button("Dodaj");
+        assignNewTaskButton.setOnAction(event -> {
+          Employee newEmployee = chooseEmployeeBox.getValue();
+          Task newTask = taskType.getValue();
+          LocalDate newDateStart = datePicker.getValue();
+          Integer selectedHour = Integer.valueOf(startHourChoiceBox.getValue());
+          Integer selectedTime = Integer.valueOf(timeOfTaskChoiceBox.getValue());
+        });
+
+        // gridPane.setHalignment(createButton, HPos.LEFT);
 
         // // Dodanie elementów do GridPane
         gridPane.add(titleBox, 0, 0, 2, 1);
@@ -126,13 +155,12 @@ public class ManagerAssignTasksPanel extends WelcomePanel {
         gridPane.add(taskType, 1, 2);
         gridPane.add(dateLabel, 0, 3);
         gridPane.add(datePicker, 1, 3);
-        // gridPane.add(confirmButton, 1, 5);
         gridPane.add(startHourLabel, 0, 4);
         gridPane.add(startHourChoiceBox, 1, 4);
         gridPane.add(timeOfTaskLabel, 0, 5);
         gridPane.add(timeOfTaskChoiceBox, 1, 5);
 
-        gridPane.add(assignButton, 1, 7);
+        gridPane.add(assignNewTaskButton, 1, 7);
 
         pane.getChildren().add(gridPane);
 }
