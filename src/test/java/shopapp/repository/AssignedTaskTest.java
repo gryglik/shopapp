@@ -26,4 +26,21 @@ public class AssignedTaskTest {
     assertTrue(assignedTasks.get(0).getEmployee().getFirstName().equals("Jan"));
     assertTrue(assignedTasks.get(0).getTask().getTaskName().equals("A"));
   }
+  @Test
+  public void assignedTaskByMonth() {
+    // Creating employee
+    EmployeeRepository er = new EmployeeRepository();
+    Employee employee = er.findById(1);
+    String date = "2025-01-12";
+
+    // Creating assigned task
+    AssignedTaskRepository assignedTaskRepository = new AssignedTaskRepository();
+    List<AssignedTask>assignedTasks = assignedTaskRepository.findByEmployeeIDAndMonth(employee, date);
+
+
+    // Accessing assigned tasks
+    assertTrue(assignedTasks.get(0).getDateStart().equals("2025-01-12"));
+    assertTrue(assignedTasks.get(0).getEmployee().getFirstName().equals("Jan"));
+    assertTrue(assignedTasks.get(0).getTask().getTaskName().equals("A"));
+  }
 }

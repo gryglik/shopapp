@@ -13,6 +13,8 @@ import lombok.Getter;
 
 import java.time.LocalDate;
 import java.time.Month;
+import java.util.List;
+import java.util.ArrayList;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -21,6 +23,8 @@ import shopapp.model.AssignedTask;
 import shopapp.model.Employee;
 import shopapp.model.Task;
 import shopapp.repository.PublicVariables;
+import shopapp.service.AssignedTaskService;
+import shopapp.service.EmployeeService;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -41,20 +45,24 @@ public class MonthlyScheduePanel extends TimeTablePanel {
 
         pane.getStyleClass().add("daily-work-schedue-panel");
         titleLabel.setText("Grafik miesięczny");
-        dateLabel.setText(this.today.getMonth().toString());
+        dateLabel.setText(this.today.getMonth().toString() + this.today.getYear());
+
+        EmployeeService employeeService = new EmployeeService();
+        Integer empployeeId = 1;
+        employee = employeeService.getEmployeeByID(empployeeId);
 
         nextDateButton.setOnAction(event -> {
             today = today.plusMonths(1);
             loadCalendarForMonth(today, employee);
             // table.getColumns().forEach(column -> configureColumnStyle((TableColumn<AssignedTask, String>) column));
-            dateLabel.setText(this.today.getMonth().toString());
+            dateLabel.setText(this.today.getMonth().toString() + this.today.getYear());
         });
 
         prevDateButton.setOnAction(event -> {
             today = today.minusMonths(1);
             loadCalendarForMonth(today, employee);
             // table.getColumns().forEach(column -> configureColumnStyle((TableColumn<AssignedTask, String>) column));
-            dateLabel.setText(this.today.getMonth().toString());
+            dateLabel.setText(this.today.getMonth().toString() + this.today.getYear());
         });
 
         // Kalendarz
@@ -111,18 +119,39 @@ public class MonthlyScheduePanel extends TimeTablePanel {
     int daysInMonth = month.length(date.isLeapYear());
     LocalDate firstDayOfMonth = date.withDayOfMonth(1);
 
+    // ustawianie dni pracujących
+    String todayDate = date.toString();
+    AssignedTaskService assignedTaskService = new AssignedTaskService();
+    List<AssignedTask> assignedTask = assignedTaskService.getAssignedTasksByEmployeeAndMonth(employee, todayDate);
+
+    List<Integer> assignedDays = new ArrayList<>();
+    for (AssignedTask task : assignedTask) {
+        LocalDate taskDate = LocalDate.parse(task.getDateStart());
+        Integer day = taskDate.getDayOfMonth();
+        assignedDays.add(day);
+    }
+
+    System.out.println("Przypisane dni: ");
+
     int row = 1; // Pierwszy wiersz na dni miesiąca
-    int col = firstDayOfMonth.getDayOfWeek().getValue() % 7; // Dzień tygodnia (0 = Poniedziałek)
+    int col = firstDayOfMonth.getDayOfWeek().getValue()- 1 % 7 ; // Dzień tygodnia (0 = Poniedziałek)
     for (int day = 1; day <= daysInMonth; day++) {
         Label dayLabel = new Label(String.valueOf(day));
         dayLabel.setMaxWidth(Double.MAX_VALUE);
         dayLabel.setMaxHeight(Double.MAX_VALUE);
         dayLabel.setAlignment(Pos.CENTER); // Wyśrodkowanie tekstu
 
-        if ((row + col) % 2 == 0) {
-          dayLabel.setStyle("-fx-background-color: lightblue;-fx-border-color: black;"); // Niebieski z obramowaniem
-        } else {
-            dayLabel.setStyle("-fx-background-color: white;-fx-border-color: black;"); // Biały z obramowaniem
+        // if ((row + col) % 2 == 0) {
+        //   dayLabel.setStyle("-fx-background-color: lightblue;-fx-border-color: black;"); // Niebieski z obramowaniem
+        // } else {
+        //     dayLabel.setStyle("-fx-background-color: white;-fx-border-color: black;"); // Biały z obramowaniem
+        // }
+
+        for (Integer assignedDay : assignedDays) {
+            if (day == assignedDay) {
+                dayLabel.setText(day + " (praca)");
+                dayLabel.setStyle("-fx-background-color: lightgreen;-fx-border-color: black;"); // Zielony z obramowaniem
+            }
         }
 
 

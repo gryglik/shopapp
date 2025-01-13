@@ -16,4 +16,8 @@ public class AssignedTaskService {
   public List<AssignedTask> getAssignedTasksByEmployeeAndDate(Employee employee, String date) {
     return assignedTaskRepository.findByEmployeeIDAndDate(employee, date);
   }
+
+  public List<AssignedTask> getAssignedTasksByEmployeeAndMonth(Employee employee, String date) {
+    return assignedTaskRepository.findByEmployeeIDAndMonth(employee, date);
+  }
 }
