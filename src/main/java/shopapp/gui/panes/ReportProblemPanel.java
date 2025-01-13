@@ -1,11 +1,7 @@
 package shopapp.gui.panes;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
+
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
@@ -42,7 +38,7 @@ public class ReportProblemPanel extends WelcomePanel{
 
       if (subject.isEmpty() || message.isEmpty()) {
           statusLabel.setText("Uzupełnij wszystkie pola przed wysłaniem.");
-          statusLabel.setTextFill(Color.RED);;
+          statusLabel.setTextFill(Color.RED);
       } else {
         try {
           subject = MainWindow.getEmployee().getFirstName() + " " + MainWindow.getEmployee().getLastName() + ": " + subject;
@@ -54,7 +50,7 @@ public class ReportProblemPanel extends WelcomePanel{
         } catch (Exception ex) {
           ex.printStackTrace();
           statusLabel.setText("Błąd podczas wysyłania zgłoszenia.");
-          statusLabel.setTextFill(Color.RED);;
+          statusLabel.setTextFill(Color.RED);
         }
       }
     });

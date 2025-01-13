@@ -13,6 +13,7 @@ public class EmployeeService {
     employeeRepository = new EmployeeRepository();
   }
 
+  //
   public Employee authenticate(String username, String password) {
     EmployeeCredentialsRepository employeecCredentialsRepository = new EmployeeCredentialsRepository();
     EmployeeCredentials employeeCredentials = employeecCredentialsRepository.findByUsername(username);
@@ -22,6 +23,10 @@ public class EmployeeService {
     } else {
       throw new InvalidPasswordException("Invalid");
     }
+  }
+
+  public Employee getEmployeeByID(int id) {
+    return employeeRepository.findById(id);
   }
 
   public void update(Employee employee) {

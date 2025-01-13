@@ -9,6 +9,7 @@ import shopapp.gui.panes.AssignmentsPanel;
 import shopapp.gui.panes.CataloguePanel;
 import shopapp.gui.panes.DailyTimeTablePanel;
 import shopapp.gui.panes.ManagerAdministrationPanel;
+import shopapp.gui.panes.ManagerAssignTasksPanel;
 import shopapp.gui.panes.MonthlyScheduePanel;
 import shopapp.gui.panes.NewOrderPanel;
 import shopapp.gui.panes.ReportProblemPanel;
@@ -43,8 +44,8 @@ public class MainWindow {
     AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage);
     // Poprawić timetable, aby było tworzone na podstawie id użytkownika
     // a data autmoatycznie pobierana z systemu
-    DailyTimeTablePanel dailyTimeTable = new DailyTimeTablePanel(stage, "10-12-2024");
-    MonthlyScheduePanel monthlySchedue = new MonthlyScheduePanel(stage, "stycz");
+    DailyTimeTablePanel dailyTimeTable = new DailyTimeTablePanel(stage, employee);
+    MonthlyScheduePanel monthlySchedue = new MonthlyScheduePanel(stage, employee);
 
 
     // Top Panel
@@ -87,6 +88,13 @@ public class MainWindow {
       slidingPanel.movePane();
     });
 
+    slidingPanel.getCatalogueButton().setOnAction(event -> {
+      root.getChildren().remove(0);
+      CataloguePanel cataloguePanelPanel = new CataloguePanel(stage, null);
+      root.getChildren().add(0, cataloguePanelPanel.getPane());
+      slidingPanel.movePane();
+    });
+
     slidingPanel.getAssignmentsButton().setOnAction(event -> {
       root.getChildren().remove(0);
       // AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage);
@@ -98,12 +106,6 @@ public class MainWindow {
       root.getChildren().remove(0);
       NewOrderPanel newOrderPanel = new NewOrderPanel(stage);
       root.getChildren().add(0, newOrderPanel.getPane());
-    });
-
-    assignmentsPanel.getCatalogueButton().setOnAction(event -> {
-      root.getChildren().remove(0);
-      CataloguePanel cataloguePanel = new CataloguePanel(stage);
-      root.getChildren().add(0, cataloguePanel.getPane());
     });
 
     assignmentsPanel.getWarehouseButton().setOnAction(event -> {
@@ -124,6 +126,12 @@ public class MainWindow {
       root.getChildren().add(0, managerAdministrationPanel.getPane());
     });
 
+    assignmentsPanel.getCheckStateButton().setOnAction(event -> {
+      root.getChildren().remove(0);
+      ManagerAssignTasksPanel managerAssignTasksPanel = new ManagerAssignTasksPanel(stage);
+      root.getChildren().add(0, managerAssignTasksPanel.getPane());
+    });
+
     dailyTimeTable.getChangeToMonthlyButton().setOnAction(event -> {
       root.getChildren().remove(0);
       // MonthlyScheduePanel monthlySchedue2 = new MonthlyScheduePanel(stage, "stycz");
@@ -134,6 +142,14 @@ public class MainWindow {
       root.getChildren().remove(0);
       // DailyTimeTablePanel dailyTimeTable2 = new DailyTimeTablePanel(stage, "10-12-2024");
       root.getChildren().add(0, dailyTimeTable.getPane());
+    });
+
+    topPanel.getSearchBar().setOnAction(event -> {
+      root.getChildren().remove(0);
+      String query = topPanel.getSearchBar().getText();
+      CataloguePanel cataloguePanel = new CataloguePanel(stage, query);
+      topPanel.getSearchBar().clear();
+      root.getChildren().add(0, cataloguePanel.getPane());
     });
 
     Scene scene = new Scene(root, 800, 600);

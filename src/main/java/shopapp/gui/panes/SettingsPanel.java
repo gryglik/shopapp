@@ -5,12 +5,15 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import shopapp.gui.MainWindow;
+import shopapp.service.EmployeeService;
 
 public class SettingsPanel extends WelcomePanel{
   public SettingsPanel(Stage stage){
     super(stage);
+    EmployeeService employeeService = new EmployeeService();
     VBox vbox = new VBox(10);
     vbox.getStyleClass().add("vbox");
 
@@ -29,16 +32,24 @@ public class SettingsPanel extends WelcomePanel{
     phoneLabel.getStyleClass().add("label");
 
     Button applyButton = new Button("Zastosuj");
+    Label statusLabel = new Label();
 
     applyButton.setOnAction(event -> {
-      String input1 = emailField.getText();
-      String input2 = phoneField.getText();
-
-      System.out.println("Tekst 1: " + input1);
-      System.out.println("Tekst 2: " + input2);
+      String email = emailField.getText();
+      String phone = phoneField.getText();
+      if(email.isEmpty() || phone.isEmpty()){
+        statusLabel.setText("Uzupełnij puste pola!");
+        statusLabel.setTextFill(Color.RED);
+      } else{
+        MainWindow.getEmployee().setEmail(email);
+        MainWindow.getEmployee().setPhoneNumber(phone);
+        employeeService.update(MainWindow.getEmployee());
+        statusLabel.setText("Sukces!");
+        statusLabel.setTextFill(Color.GREEN);
+      }
     });
 
-    vbox.getChildren().addAll(emailLabel, emailField, phoneLabel, phoneField, applyButton);
+    vbox.getChildren().addAll(emailLabel, emailField, phoneLabel, phoneField, applyButton, statusLabel);
 
     AnchorPane.setTopAnchor(vbox, 0.0);
     AnchorPane.setBottomAnchor(vbox, 0.0);

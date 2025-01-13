@@ -2,11 +2,11 @@ package shopapp.gui.panes;
 
 import javafx.animation.TranslateTransition;
 import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.control.Separator;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
-import javafx.scene.control.Button;
-import javafx.scene.control.Separator;
 import lombok.Getter;
 
 @Getter
@@ -14,6 +14,7 @@ public class SlidingPanel {
   private final AnchorPane pane;
   private final Button assignmentsButton;
   private final Button timeTableButton;
+  private final Button catalogueButton;
   private final Button problemButton;
   private final TranslateTransition slideIn;
   private final TranslateTransition slideOut;
@@ -32,14 +33,13 @@ public class SlidingPanel {
     content.setAlignment(Pos.TOP_LEFT);
 
     // content-buttons
-    assignmentsButton = new Button("Zadania");
+    assignmentsButton = new Button("Mój pulpit");
     assignmentsButton.getStyleClass().add("side-panel-button");
     content.getChildren().add(assignmentsButton);
 
     Separator separator1 = new Separator();
     separator1.getStyleClass().add("separator");
     content.getChildren().add(separator1);
-
 
     timeTableButton = new Button("Grafik");
     timeTableButton.getStyleClass().add("side-panel-button");
@@ -48,6 +48,14 @@ public class SlidingPanel {
     Separator separator2 = new Separator();
     separator2.getStyleClass().add("separator");
     content.getChildren().add(separator2);
+
+    catalogueButton = new Button("Katalog");
+    catalogueButton.getStyleClass().add("side-panel-button");
+    content.getChildren().add(catalogueButton);
+
+    Separator separator3 = new Separator();
+    separator3.getStyleClass().add("separator");
+    content.getChildren().add(separator3);
 
     problemButton = new Button("Zgłoś problem");
     problemButton.getStyleClass().add("side-panel-button");

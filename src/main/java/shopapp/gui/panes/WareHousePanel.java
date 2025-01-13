@@ -10,7 +10,6 @@ import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import shopapp.model.WarehouseItem;
 import javafx.scene.control.TableView;
@@ -21,28 +20,27 @@ public class WareHousePanel extends WelcomePanel{
     super(stage);
 
     final TableView<WarehouseItem> table = new TableView<>();
-    final Label label = new Label("Stock");
-    label.setFont(new Font("Arial", 20));
+    final Label label = new Label("Magazyn");
 
-    TableColumn<WarehouseItem, String> nameCol = new TableColumn<>("Name");
+    TableColumn<WarehouseItem, String> nameCol = new TableColumn<>("Nazwa");
     nameCol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getItem().getName()));
 
-    TableColumn<WarehouseItem, Float> priceCol = new TableColumn<>("Price");
+    TableColumn<WarehouseItem, Float> priceCol = new TableColumn<>("Cena");
     priceCol.setCellValueFactory(cellData -> new SimpleFloatProperty(cellData.getValue().getItem().getPrice()).asObject());
 
-    TableColumn<WarehouseItem, String> colourCol = new TableColumn<>("Colour");
+    TableColumn<WarehouseItem, String> colourCol = new TableColumn<>("Kolor");
     colourCol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getItem().getColour()));
 
-    TableColumn<WarehouseItem, Integer> lengthCol = new TableColumn<>("Length");
+    TableColumn<WarehouseItem, Integer> lengthCol = new TableColumn<>("Długość");
     lengthCol.setCellValueFactory(cellData -> new SimpleIntegerProperty(cellData.getValue().getItem().getLength()).asObject());
 
-    TableColumn<WarehouseItem, Integer> widthCol = new TableColumn<>("Width");
+    TableColumn<WarehouseItem, Integer> widthCol = new TableColumn<>("Szerokość");
     widthCol.setCellValueFactory(cellData -> new SimpleIntegerProperty(cellData.getValue().getItem().getWidth()).asObject());
 
-    TableColumn<WarehouseItem, Integer> heightCol = new TableColumn<>("Height");
+    TableColumn<WarehouseItem, Integer> heightCol = new TableColumn<>("Wysokość");
     heightCol.setCellValueFactory(cellData -> new SimpleIntegerProperty(cellData.getValue().getItem().getHeight()).asObject());
 
-    TableColumn<WarehouseItem, Integer> quantityCol = new TableColumn<>("Quantity");
+    TableColumn<WarehouseItem, Integer> quantityCol = new TableColumn<>("Ilość");
     quantityCol.setMinWidth(80);
     quantityCol.setCellValueFactory(new PropertyValueFactory<>("quantity"));
 
