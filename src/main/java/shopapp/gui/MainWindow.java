@@ -12,6 +12,7 @@ import shopapp.gui.panes.ManagerAdministrationPanel;
 import shopapp.gui.panes.ManagerAssignTasksPanel;
 import shopapp.gui.panes.MonthlyScheduePanel;
 import shopapp.gui.panes.NewOrderPanel;
+import shopapp.gui.panes.OrderStatusPanel;
 import shopapp.gui.panes.ReportProblemPanel;
 import shopapp.gui.panes.SettingsPanel;
 import shopapp.gui.panes.SidePanel;
@@ -128,8 +129,10 @@ public class MainWindow {
 
     assignmentsPanel.getCheckStateButton().setOnAction(event -> {
       root.getChildren().remove(0);
-      ManagerAssignTasksPanel managerAssignTasksPanel = new ManagerAssignTasksPanel(stage);
-      root.getChildren().add(0, managerAssignTasksPanel.getPane());
+      // ManagerAssignTasksPanel managerAssignTasksPanel = new ManagerAssignTasksPanel(stage);
+      // root.getChildren().add(0, managerAssignTasksPanel.getPane());
+      OrderStatusPanel orderStatusPanel = new OrderStatusPanel(stage);
+      root.getChildren().add(0, orderStatusPanel.getPane());
     });
 
     dailyTimeTable.getChangeToMonthlyButton().setOnAction(event -> {
