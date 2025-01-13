@@ -71,4 +71,31 @@ public class ItemRepository {
     }
   }
 
+  public Boolean exists(Item item) {
+    try{
+      EntityManager em = DatabaseManager.getEmf().createEntityManager();
+      Long count = em.createQuery(
+                      "SELECT COUNT(i) FROM Item i " +
+                              "WHERE i.name = :name " +
+                              "AND i.price = :price " +
+                              "AND i.colour = :colour " +
+                              "AND i.length = :length " +
+                              "AND i.width = :width " +
+                              "AND i.height = :height " +
+                              "AND i.filename = :filename", Long.class)
+              .setParameter("name", item.getName())
+              .setParameter("price", item.getPrice())
+              .setParameter("colour", item.getColour())
+              .setParameter("length", item.getLength())
+              .setParameter("width", item.getWidth())
+              .setParameter("height", item.getHeight())
+              .setParameter("filename", item.getFilename())
+              .getSingleResult();
+
+      return count > 0;
+    }catch (Exception e) {
+      return false;
+    }
+  }
+
 }

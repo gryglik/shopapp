@@ -1,35 +1,32 @@
 package shopapp.repository;
 
+import jakarta.persistence.EntityManager;
 import shopapp.model.Employee;
 
-import java.util.List;
-
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
-import jakarta.persistence.criteria.Predicate;
-
-
 public class EmployeeRepository {
+
   public Employee findById(int id) {
-    try (EntityManager em = DatabaseManager.getEmf().createEntityManager()) {
-       return em.find(Employee.class, id);
+    EntityManager em = DatabaseManager.getEmf().createEntityManager();
+    try {
+      return em.find(Employee.class, id);
+    } finally {
+      em.close();
     }
   }
-
-  // public Employee findByNames(String firstName, String lastName) {
-  //   try (EntityManager em = DatabaseManager.getEmf().createEntityManager()) {
-  //     CriteriaBuilder cb = em.getCriteriaBuilder();
-  //     CriteriaQuery<Employee> cq = cb.createQuery(Employee.class);
-  //     Root<Employee> root = cq.from(Employee.class);
-
-  //     Predicate firstNamePredicate = cb.equal(root.get("firstName"), firstName);
-  //     Predicate lastNamePredicate = cb.equal(root.get("lastName"), lastName);
-
-  //     cq.where(cb.and(firstNamePredicate, lastNamePredicate));
-
-  //     return em.createQuery(cq).getSingleResult();
-  //   }
-  // }
+  
+  public void update(Employee employee) {
+    EntityManager em = DatabaseManager.getEmf().createEntityManager();
+    try {
+      em.getTransaction().begin();
+      em.merge(employee);
+      em.getTransaction().commit();
+    } catch (Exception e) {
+      if (em.getTransaction().isActive()) {
+        em.getTransaction().rollback();
+      }
+      throw new RuntimeException("Failed to update employee: " + employee, e);
+    } finally {
+      em.close();
+    }
+  }
 }

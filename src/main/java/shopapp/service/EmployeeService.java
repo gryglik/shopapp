@@ -1,10 +1,10 @@
 package shopapp.service;
 
-import shopapp.repository.EmployeeCredentialsRepository;
-import shopapp.repository.EmployeeRepository;
 import shopapp.exception.InvalidPasswordException;
 import shopapp.model.Employee;
 import shopapp.model.EmployeeCredentials;
+import shopapp.repository.EmployeeCredentialsRepository;
+import shopapp.repository.EmployeeRepository;
 
 public class EmployeeService {
   private final EmployeeRepository employeeRepository;
@@ -25,8 +25,7 @@ public class EmployeeService {
     }
   }
 
-  public Employee getEmployeeByID(Integer id) {
-    return employeeRepository.findById(id);
+  public void update(Employee employee) {
+    employeeRepository.update(employee);
   }
-
 }

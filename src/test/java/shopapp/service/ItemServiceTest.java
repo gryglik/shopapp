@@ -2,10 +2,11 @@ package shopapp.service;
 
 import shopapp.model.Item;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ItemServiceTest {
   @Test
@@ -37,6 +38,20 @@ public class ItemServiceTest {
     ItemService itemService = new ItemService();
     Item item = itemService.getComplexSearch("notfound");
 
-    assertEquals(null, item);
+    assertNull(item);
+  }
+
+  @Test
+  public void testItemAlreadyExists() {
+    ItemService itemService = new ItemService();
+    Item item = new Item(null, "TEODORES Chair", 149f, "blue", 54, 46, 80, "teodores_blue.jpeg");
+    assertTrue(itemService.exists(item));
+  }
+
+  @Test
+  public void testItemNotExists() {
+    ItemService itemService = new ItemService();
+    Item item = new Item(null, "TEODORES Chair", 149f, "green", 54, 46, 80, "teodores_blue.jpeg");
+    assertFalse(itemService.exists(item));
   }
 }

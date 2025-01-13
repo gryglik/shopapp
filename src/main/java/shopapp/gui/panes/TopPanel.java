@@ -10,35 +10,31 @@ import shopapp.gui.MainWindow;
 @Getter
 public class TopPanel {
     private final AnchorPane pane;
-    private final TextField textField;
+    private final TextField searchBar;
 
     public TopPanel(Stage stage) {
       pane = new AnchorPane();
 
-      // Setup
       pane.setPrefHeight(50);
       pane.getStyleClass().add("top-panel");
       AnchorPane.setLeftAnchor(pane, 0.0);
       AnchorPane.setRightAnchor(pane, 0.0);
       AnchorPane.setTopAnchor(pane, 0.0);
 
-      // text-field
-      textField = new TextField();
-      textField.setPrefWidth(350);
-      textField.getStyleClass().addAll("top-panel-text-field", "top-panel-item");
-      textField.setPromptText("katalog produktów");
-      //to_do when searching - panel with results showed
+      searchBar = new TextField();
+      searchBar.setPrefWidth(350);
+      searchBar.getStyleClass().addAll("top-panel-text-field", "top-panel-item");
+      searchBar.setPromptText("katalog produktów");
 
-      AnchorPane.setTopAnchor(textField, 9.0);
-      AnchorPane.setRightAnchor(textField, 10.0);
+      AnchorPane.setTopAnchor(searchBar, 9.0);
+      AnchorPane.setRightAnchor(searchBar, 10.0);
 
-      // user-label
-      Label userLabel = new Label(MainWindow.getEmployee().getFirstName() + " " + MainWindow.getEmployee().getLastName());
+      Label userLabel = new Label(MainWindow.getEmployee().getFirstName() + " " + MainWindow.getEmployee().getLastName() + " 😊");
       userLabel.getStyleClass().addAll("top-panel-item", "top-panel-user-label");
 
       AnchorPane.setTopAnchor(userLabel, 9.0);
       AnchorPane.setLeftAnchor(userLabel, 90.0);
 
-      pane.getChildren().addAll(textField, userLabel);
+      pane.getChildren().addAll(searchBar, userLabel);
     }
 }

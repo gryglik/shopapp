@@ -22,13 +22,13 @@ public class Item {
   private String colour;
 
   @Column(name = "length", nullable = false)
-  private int length;
+  private Integer length;
 
   @Column(name = "width", nullable = false)
-  private int width;
+  private Integer width;
 
   @Column(name = "height", nullable = false)
-  private int height;
+  private Integer height;
 
   @Column(name = "filename")
   private String filename;

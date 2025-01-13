@@ -4,7 +4,20 @@ import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import lombok.Getter;
-import shopapp.gui.panes.*;
+import shopapp.gui.panes.AddToWareHousePanel;
+import shopapp.gui.panes.AssignmentsPanel;
+import shopapp.gui.panes.CataloguePanel;
+import shopapp.gui.panes.DailyTimeTablePanel;
+import shopapp.gui.panes.ManagerAdministrationPanel;
+import shopapp.gui.panes.MonthlyScheduePanel;
+import shopapp.gui.panes.NewOrderPanel;
+import shopapp.gui.panes.ReportProblemPanel;
+import shopapp.gui.panes.SettingsPanel;
+import shopapp.gui.panes.SidePanel;
+import shopapp.gui.panes.SlidingPanel;
+import shopapp.gui.panes.StartPanel;
+import shopapp.gui.panes.TopPanel;
+import shopapp.gui.panes.WareHousePanel;
 import shopapp.model.Employee;
 
 
@@ -53,10 +66,16 @@ public class MainWindow {
       root.getChildren().add(0, startPanel.getPane());
     });
 
-    slidingPanel.getWarehouseButton().setOnAction(event -> {
+    sidePanel.getSettingsButton().setOnAction(event-> {
       root.getChildren().remove(0);
-      WareHousePanel wareHousePanel = new WareHousePanel(stage);
-      root.getChildren().add(0, wareHousePanel.getPane());
+      SettingsPanel settingsPanel = new SettingsPanel(stage);
+      root.getChildren().add(0, settingsPanel.getPane());
+    });
+
+    slidingPanel.getProblemButton().setOnAction(event -> {
+      root.getChildren().remove(0);
+      ReportProblemPanel problemPanel = new ReportProblemPanel(stage);
+      root.getChildren().add(0, problemPanel.getPane());
       slidingPanel.movePane();
     });
 
@@ -65,6 +84,13 @@ public class MainWindow {
       // dailyTimeTable = new DailyTimeTablePanel(stage, "10-12-2024");
       // root.getChildren().add(0, dailyTimeTablePanel.getPane());
       root.getChildren().add(0, dailyTimeTable.getPane());
+      slidingPanel.movePane();
+    });
+
+    slidingPanel.getCatalogueButton().setOnAction(event -> {
+      root.getChildren().remove(0);
+      CataloguePanel cataloguePanelPanel = new CataloguePanel(stage, null);
+      root.getChildren().add(0, cataloguePanelPanel.getPane());
       slidingPanel.movePane();
     });
 
@@ -81,22 +107,10 @@ public class MainWindow {
       root.getChildren().add(0, newOrderPanel.getPane());
     });
 
-    assignmentsPanel.getCatalogueButton().setOnAction(event -> {
+    assignmentsPanel.getWarehouseButton().setOnAction(event -> {
       root.getChildren().remove(0);
-      CataloguePanel cataloguePanel = new CataloguePanel(stage);
-      root.getChildren().add(0, cataloguePanel.getPane());
-    });
-
-    assignmentsPanel.getSearchButton().setOnAction(event -> {
-      root.getChildren().remove(0);
-      SearchResultPanel searchPanel = new SearchResultPanel(stage);
-      root.getChildren().add(0, searchPanel.getPane());
-    });
-
-    assignmentsPanel.getProblemButton().setOnAction(eventr -> {
-      root.getChildren().remove(0);
-      ReportProblemPanel reportProblemPanel = new ReportProblemPanel(stage);
-      root.getChildren().add(0, reportProblemPanel.getPane());
+      WareHousePanel warehousePanel = new WareHousePanel(stage);
+      root.getChildren().add(0, warehousePanel.getPane());
     });
 
     assignmentsPanel.getAddItemButton().setOnAction(event -> {
@@ -127,6 +141,13 @@ public class MainWindow {
       root.getChildren().remove(0);
       // DailyTimeTablePanel dailyTimeTable2 = new DailyTimeTablePanel(stage, "10-12-2024");
       root.getChildren().add(0, dailyTimeTable.getPane());
+    });
+
+    topPanel.getSearchBar().setOnAction(event -> {
+      root.getChildren().remove(0);
+      String query = topPanel.getSearchBar().getText();
+      CataloguePanel cataloguePanel = new CataloguePanel(stage, query);
+      root.getChildren().add(0, cataloguePanel.getPane());
     });
 
     Scene scene = new Scene(root, 800, 600);

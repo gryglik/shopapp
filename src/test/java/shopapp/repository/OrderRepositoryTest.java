@@ -1,5 +1,6 @@
 package shopapp.repository;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -51,12 +52,40 @@ public class OrderRepositoryTest {
 
     Employee employee = employeeCredentialsRepository.findByUsername("1").getEmployee();
 
-    Order order = new Order(null, employee);
+    Order order = new Order(null, null, employee);
     orderRepository.create(order);
 
-    // to fix - check by different column
-    assertTrue(orderRepository.findAll()
-                              .stream()
-                              .anyMatch(it -> it.getId() == order.getId()));
+    List<Order> orders = orderRepository.findAll();
+    Order lastOrder = orders.get(orders.size() - 1);
+    assertTrue(null != lastOrder.getId());
+    assertTrue(lastOrder.getEmployee().getId() == 1);
+  }
+
+  @Test
+  public void updateBasic() {
+    OrderRepository orderRepository = new OrderRepository();
+    EmployeeCredentialsRepository employeeCredentialsRepository = new EmployeeCredentialsRepository();
+
+    Employee employee = employeeCredentialsRepository.findByUsername("1").getEmployee();
+    Order order = new Order(null, null, employee);
+    orderRepository.create(order);
+
+    order.setStatus(Order.OrderStatus.PROCESSING);
+    orderRepository.update(order);
+
+    Order updatedOrder = orderRepository.findById(order.getId());
+
+    assertTrue(updatedOrder.getStatus() == Order.OrderStatus.PROCESSING);
+  }
+
+  @Test
+  public void updateNonExistentOrder() {
+    OrderRepository orderRepository = new OrderRepository();
+    EmployeeCredentialsRepository employeeCredentialsRepository = new EmployeeCredentialsRepository();
+
+    Employee employee = employeeCredentialsRepository.findByUsername("1").getEmployee();
+    Order order = new Order(999, null, employee);
+
+    assertThrows(Exception.class, () -> orderRepository.update(order));
   }
 }

@@ -24,7 +24,8 @@ public class NewOrderPanel extends WelcomePanel {
   private final TableView<OrderItem> orderTableView = new TableView<>();
   private final OrderService orderService;
   private final OrderItemService orderItemService;
-  private final Order newOrder;
+  private Order newOrder;
+  private Label newOrderLabel;
 
   public NewOrderPanel(Stage stage) {
     super(stage);
@@ -37,7 +38,7 @@ public class NewOrderPanel extends WelcomePanel {
   }
 
   private Order createNewOrder() {
-    Order order = new Order(null, MainWindow.getEmployee());
+    Order order = new Order(null, null, MainWindow.getEmployee());
     try {
       orderService.create(order);
     } catch (Exception e) {
@@ -53,9 +54,10 @@ public class NewOrderPanel extends WelcomePanel {
     mainBox.prefWidthProperty().bind(pane.widthProperty());
     mainBox.prefHeightProperty().bind(pane.heightProperty());
 
-    Label newOrderLabel = new Label("Nowe Zamówienie");
+    newOrderLabel = new Label("Nowe Zamówienie" + " nr " + newOrder.getId());
     HBox orderBox = createOrderBox();
-    VBox orderButtonsBox = createOrderButtonsBox();
+    HBox orderButtonsBox = createOrderButtonsBox();
+    refresh();
 
     mainBox.getChildren().addAll(newOrderLabel, orderBox, orderButtonsBox);
     return mainBox;
@@ -77,7 +79,6 @@ public class NewOrderPanel extends WelcomePanel {
     priceCol.setCellValueFactory(cellData -> new SimpleFloatProperty(cellData.getValue().getItem().getPrice()).asObject());
 
     orderTableView.getColumns().addAll(Arrays.asList(nameCol, colourCol, quantityCol, priceCol));
-    refreshOrderTable();
 
     VBox.setVgrow(orderTableView, Priority.ALWAYS);
     HBox.setHgrow(orderTableView, Priority.ALWAYS);
@@ -85,20 +86,65 @@ public class NewOrderPanel extends WelcomePanel {
     return orderBox;
   }
 
-  private void refreshOrderTable() {
+  private void refresh() {
     orderTableView.getItems().clear();
     orderTableView.getItems().addAll(orderItemService.getOrderItemsByOrder(newOrder));
+    newOrderLabel.setText("Nowe Zamówienie" + " nr " + newOrder.getId());
   }
 
-  private VBox createOrderButtonsBox() {
-    VBox orderButtonsBox = new VBox();
+  private HBox createOrderButtonsBox() {
+    HBox orderButtonsBox = new HBox();
     orderButtonsBox.setSpacing(10);
+
     Button addButton = new Button("Dodaj produkt");
+    Button cancelButton = new Button("Anuluj zamówienie");
+    Button makeButton = new Button("Złóż zamówienie");
+    Label successLabel = new Label("Zamówienie zostało złożone.");
+
     addButton.setOnAction(event -> {
         new AddOrderItemDialog(newOrder, stage);
-        refreshOrderTable();
+        refresh();
       });
-    orderButtonsBox.getChildren().add(addButton);
+
+    cancelButton.setOnAction(event -> {
+        newOrder.setStatus(Order.OrderStatus.CANCELLED);
+        try {
+          orderService.update(newOrder);
+          newOrder = createNewOrder();
+          refresh();
+        } catch (Exception e) {
+          ErrorDialog.showErrorDialog("Error", "Zmiana statusu zamówienia: ", e.getMessage());
+        }
+      });
+
+    makeButton.setOnAction(event -> {
+        newOrder.setStatus(Order.OrderStatus.PROCESSING);
+        try {
+          orderService.update(newOrder);
+          showSuccessLabel(successLabel);
+          newOrder = createNewOrder();
+          refresh();
+        } catch (Exception e) {
+          ErrorDialog.showErrorDialog("Error", "Zmiana statusu zamówienia: ", e.getMessage());
+        }
+      });
+
+    successLabel.setVisible(false);
+    HBox.setHgrow(successLabel, Priority.ALWAYS);
+    
+    orderButtonsBox.getChildren().addAll(addButton, cancelButton, successLabel, makeButton);
     return orderButtonsBox;
+  }
+
+  private void showSuccessLabel(Label successLabel) {
+    successLabel.setVisible(true);
+    new Thread(() -> {
+      try {
+        Thread.sleep(5000);
+      } catch (InterruptedException e) {
+        e.printStackTrace();
+      }
+      successLabel.setVisible(false);
+    }).start();
   }
 }

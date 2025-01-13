@@ -12,7 +12,6 @@ public class DatabaseManager {
     try {
       emf = Persistence.createEntityManagerFactory("memory database");
     } catch (Exception e) {
-      e.printStackTrace();
       throw new RuntimeException("Failed to initialise EntityManager");
     }
   }
