@@ -31,7 +31,7 @@ public class OrderItemTest {
 
     OrderItem orderItem = new OrderItem(1, 5, item, order);
 
-    assertTrue(orderItem.total() == 995f);
+    assertTrue(orderItem.getTotal() == 995f);
   }
 
   @Test
@@ -42,6 +42,6 @@ public class OrderItemTest {
 
     OrderItem orderItem = new OrderItem(1, 2, item, order);
 
-    assertTrue(orderItem.total() == 598f);
+    assertTrue(orderItem.getTotal() == 598f);
   }
 }

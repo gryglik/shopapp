@@ -32,7 +32,7 @@ public class OrderItem {
   @JoinColumn(name = "order_id", nullable = false)
   private Order order;
 
-  public float total()
+  public Float getTotal()
   {
     return quantity * item.getPrice();
   }

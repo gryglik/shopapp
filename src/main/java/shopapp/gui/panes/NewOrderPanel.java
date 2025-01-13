@@ -166,7 +166,7 @@ public class NewOrderPanel extends WelcomePanel {
 
     newOrderLabel.setText("Nowe Zamówienie" + " nr " + newOrder.getId());
 
-    // totalValueLabel.setText(String.valueOf(orderItemService.getTotalValue(newOrder)));
+    totalValueLabel.setText(String.valueOf(orderItemService.getTotalPrice(newOrder)));
     statusValueLabel.setText(newOrder.getStatus().toString());
   }
 }
