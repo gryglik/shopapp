@@ -1,5 +1,8 @@
 package shopapp.gui.panes;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -22,14 +25,23 @@ public class CataloguePanel extends WelcomePanel {
   private final ItemService service = new ItemService();
   private VBox itemsBox = new VBox(10);
 
-  public CataloguePanel(Stage stage) {
+  public CataloguePanel(Stage stage, String query) {
     super(stage);
-    items = service.getAllItems();
+    ObservableList<Item> allItems = FXCollections.observableArrayList(service.getAllItems());
+
+    FilteredList<Item> items = new FilteredList<>(allItems, p-> {
+      if(query==null) return true;
+      return p.getName().toLowerCase().contains(query.toLowerCase());
+    });
 
     for (Item item : items) {
       HBox itemContainer = createBlock(item);
       HBox.setHgrow(itemContainer, Priority.ALWAYS);
       itemsBox.getChildren().add(itemContainer);
+    }
+    if(itemsBox.getChildren().isEmpty()){
+      Label noItems = new Label("No items found");
+      itemsBox.getChildren().add(noItems);
     }
 
     ScrollPane scrollPane = new ScrollPane();

@@ -89,7 +89,7 @@ public class MainWindow {
 
     slidingPanel.getCatalogueButton().setOnAction(event -> {
       root.getChildren().remove(0);
-      CataloguePanel cataloguePanelPanel = new CataloguePanel(stage);
+      CataloguePanel cataloguePanelPanel = new CataloguePanel(stage, null);
       root.getChildren().add(0, cataloguePanelPanel.getPane());
       slidingPanel.movePane();
     });
@@ -135,6 +135,13 @@ public class MainWindow {
       root.getChildren().remove(0);
       // DailyTimeTablePanel dailyTimeTable2 = new DailyTimeTablePanel(stage, "10-12-2024");
       root.getChildren().add(0, dailyTimeTable.getPane());
+    });
+
+    topPanel.getSearchBar().setOnAction(event -> {
+      root.getChildren().remove(0);
+      String query = topPanel.getSearchBar().getText();
+      CataloguePanel cataloguePanel = new CataloguePanel(stage, query);
+      root.getChildren().add(0, cataloguePanel.getPane());
     });
 
     Scene scene = new Scene(root, 800, 600);
