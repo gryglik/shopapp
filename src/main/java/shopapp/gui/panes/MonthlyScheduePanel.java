@@ -124,15 +124,6 @@ public class MonthlyScheduePanel extends TimeTablePanel {
     AssignedTaskService assignedTaskService = new AssignedTaskService();
     List<AssignedTask> assignedTask = assignedTaskService.getAssignedTasksByEmployeeAndMonth(employee, todayDate);
 
-    // List<Integer> assignedDays = new ArrayList<>();
-    // for (AssignedTask task : assignedTask) {
-    //     LocalDate taskDate = LocalDate.parse(task.getDateStart());
-    //     Integer day = taskDate.getDayOfMonth();
-    //     assignedDays.add(day);
-    // }
-
-    // System.out.println("Przypisane dni: ");
-
     int row = 1; // Pierwszy wiersz na dni miesiąca
     int col = firstDayOfMonth.getDayOfWeek().getValue()- 1 % 7 ; // Dzień tygodnia (0 = Poniedziałek)
     for (int day = 1; day <= daysInMonth; day++) {
@@ -140,19 +131,6 @@ public class MonthlyScheduePanel extends TimeTablePanel {
         dayLabel.setMaxWidth(Double.MAX_VALUE);
         dayLabel.setMaxHeight(Double.MAX_VALUE);
         dayLabel.setAlignment(Pos.CENTER); // Wyśrodkowanie tekstu
-
-        // if ((row + col) % 2 == 0) {
-        //   dayLabel.setStyle("-fx-background-color: lightblue;-fx-border-color: black;"); // Niebieski z obramowaniem
-        // } else {
-        //     dayLabel.setStyle("-fx-background-color: white;-fx-border-color: black;"); // Biały z obramowaniem
-        // }
-
-        // for (Integer assignedDay : assignedDays) {
-        //     if (day == assignedDay) {
-        //         dayLabel.setText(day + "\n" + "8:00 - 16:00");
-        //         dayLabel.setStyle("-fx-background-color: lightgreen;-fx-border-color: black;"); // Zielony z obramowaniem
-        //     }
-        // }
 
         LocalDate thatDay = LocalDate.of(year, month, day);
         Integer startHour = 25;
