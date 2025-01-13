@@ -19,10 +19,7 @@ import shopapp.model.Employee;
 
 @Getter
 public class TimeTablePanel extends WelcomePanel {
-    // private String today = "10-12-2024";
-    protected static String timeTableType = "daily";
-
-    protected LocalDate today = LocalDate.now();
+    protected LocalDate today;
     protected Employee employee;
 
     protected Label titleLabel;
@@ -36,11 +33,12 @@ public class TimeTablePanel extends WelcomePanel {
     protected VBox calendarBox;
 
 
-    public TimeTablePanel(Stage stage, String date) {
+    public TimeTablePanel(Stage stage, Employee emp) {
         super(stage);
 
         pane.getStyleClass().add("daily-work-schedue-panel");
 
+        employee = emp;
         gridPane = new GridPane();
         gridPane.setPadding(new Insets(10));
         gridPane.setHgap(10);
@@ -88,7 +86,8 @@ public class TimeTablePanel extends WelcomePanel {
 
         // Label z datą
         HBox dateBox = new HBox(10);
-        dateLabel = new Label(this.today.toString());
+        // dateLabel = new Label(this.today.toString());
+        dateLabel = new Label();
         dateLabel.getStyleClass().add("daily-work-schedue-panel-date-label");
         // dateLabel.setAlignment(Pos.CENTER);
 
@@ -121,33 +120,4 @@ public class TimeTablePanel extends WelcomePanel {
 
         pane.getChildren().addAll(gridPane);
     }
-
-
 }
-
-
-
-// VBox contentBox = new VBox(10);
-// contentBox.setFillWidth(true);
-// AnchorPane.setTopAnchor(contentBox, 0.0);
-// AnchorPane.setBottomAnchor(contentBox, 0.0);
-// AnchorPane.setLeftAnchor(contentBox, 0.0);
-// AnchorPane.setRightAnchor(contentBox, 0.0);
-
-// // Label z tytułem
-// VBox titleBox = new VBox(10);
-// titleLabel = new Label();
-// titleLabel.getStyleClass().add("daily-work-schedue-panel-title-label");
-// Separator titleSeparator = new Separator();
-// contentBox.getChildren().add(titleSeparator);
-// titleBox.getChildren().addAll(titleLabel, titleSeparator);
-// contentBox.getChildren().add(titleBox);
-// // AnchorPane.setTopAnchor(titleLabel, 10.0);
-// // AnchorPane.setLeftAnchor(titleLabel, 10.0);
-
-// // Separator pod tytułem
-// // Separator titleSeparator = new Separator();
-// // contentBox.getChildren().add(titleSeparator);
-// // AnchorPane.setTopAnchor(titleSeparator, 40.0);
-// // AnchorPane.setLeftAnchor(titleSeparator, 0.0);
-// // AnchorPane.setRightAnchor(titleSeparator, 0.0);
