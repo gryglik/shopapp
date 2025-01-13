@@ -48,7 +48,8 @@ public class CataloguePanel extends WelcomePanel {
       if (query == null || query.isEmpty()) {
         return true;
       }
-      return item.getName().toLowerCase().contains(query.toLowerCase());
+      return item.getName().toLowerCase().contains(query.toLowerCase()) ||
+          String.valueOf(item.getId()).contains(query.toLowerCase());
     });
   }
 
