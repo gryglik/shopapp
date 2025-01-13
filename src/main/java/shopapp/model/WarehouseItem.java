@@ -12,7 +12,7 @@ public class WarehouseItem {
   private Integer id;
 
   @Column(name = "quantity", nullable = false)
-  private int quantity;
+  private Integer quantity;
 
   @ManyToOne
   @JoinColumn(name = "item_id", nullable = false)

@@ -151,6 +151,7 @@ public class MainWindow {
       root.getChildren().remove(0);
       String query = topPanel.getSearchBar().getText();
       CataloguePanel cataloguePanel = new CataloguePanel(stage, query);
+      topPanel.getSearchBar().clear();
       root.getChildren().add(0, cataloguePanel.getPane());
     });
 
