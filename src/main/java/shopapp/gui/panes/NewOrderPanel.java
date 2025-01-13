@@ -196,7 +196,7 @@ public class NewOrderPanel extends WelcomePanel {
         }
       });
 
-    bottomButtonBox.getChildren().addAll(addButton, cancelButton, spacer1, successLabel, makeButton);
+    bottomButtonBox.getChildren().addAll(addButton, spacer1, successLabel, cancelButton, makeButton);
   }
 
   private void showSuccessLabel(Label successLabel) {

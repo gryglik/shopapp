@@ -71,6 +71,7 @@
 
 .side-panel-button {
   -fx-background-color: transparent;
+  -fx-font-size: 20px;
   -fx-border-color: none;
   -fx-text-fill: rgb(0, 0, 0);
   -fx-font-weight: bold;
