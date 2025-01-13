@@ -20,9 +20,7 @@ import shopapp.gui.dialogs.AddItemDialog;
 import shopapp.model.Item;
 import shopapp.service.ItemService;
 import shopapp.service.WarehouseItemService;
-
 import java.io.InputStream;
-import java.util.List;
 
 public class CataloguePanel extends WelcomePanel {
   private final ItemService service = new ItemService();
