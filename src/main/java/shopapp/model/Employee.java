@@ -28,6 +28,10 @@ public class Employee {
   @Column(name = "phone_number", nullable = false)
   private String phoneNumber;
 
+  @JoinColumn(name = "position_id")
+  @ManyToOne
+  private Position position;
+
   // @OneToMany(mappedBy = "employee")
   // private List<AssignedTask> assignedTasks;
 }

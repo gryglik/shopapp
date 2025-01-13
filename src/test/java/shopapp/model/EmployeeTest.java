@@ -1,7 +1,8 @@
 package shopapp.model;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class EmployeeTest
 {
@@ -9,18 +10,21 @@ public class EmployeeTest
   public void createEmployee() {
     Employee employee = new Employee();
 
-    assertTrue(employee != null);
+    assertNotNull(employee);
+    Position position = new Position();
 
     employee.setId(null);
     employee.setFirstName("John");
     employee.setLastName("Doe");
     employee.setEmail("john.doe@example.com");
     employee.setPhoneNumber("1234567890");
+    employee.setPosition(position);
 
-    assertTrue(employee.getId() == null);
-    assertTrue(employee.getFirstName().equals("John"));
-    assertTrue(employee.getLastName().equals("Doe"));
-    assertTrue(employee.getEmail().equals("john.doe@example.com"));
-    assertTrue(employee.getPhoneNumber().equals("1234567890"));
+    assertNull(employee.getId());
+    assertEquals("John", employee.getFirstName());
+    assertEquals("Doe", employee.getLastName());
+    assertEquals("john.doe@example.com", employee.getEmail());
+    assertEquals("1234567890", employee.getPhoneNumber());
+    assertEquals(position, employee.getPosition());
   }
 }
