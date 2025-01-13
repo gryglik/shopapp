@@ -24,4 +24,9 @@ public class OrderItem {
   @ManyToOne
   @JoinColumn(name = "order_id", nullable = false)
   private Order order;
+
+  public Float getTotal()
+  {
+    return quantity * item.getPrice();
+  }
 }
