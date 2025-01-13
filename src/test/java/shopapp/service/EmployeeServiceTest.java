@@ -17,11 +17,11 @@ public class EmployeeServiceTest {
     EmployeeService employeeService = new EmployeeService();
     Employee employee = employeeService.authenticate("1", "1");
 
-    assertTrue(employee.getFirstName().equals("Jan"));
-    assertTrue(employee.getLastName().equals("Kowalski"));
+    assertEquals("Jan", employee.getFirstName());
+    assertEquals("Kowalski", employee.getLastName());
     //TO FIx
     //assertTrue(employee.getEmail().equals("123@123.pl"));
-    assertTrue(employee.getPhoneNumber().equals("123456789"));
+    assertEquals("123456789", employee.getPhoneNumber());
   }
 
   @Test

@@ -25,7 +25,6 @@ import java.io.InputStream;
 import java.util.List;
 
 public class CataloguePanel extends WelcomePanel {
-  private List<Item> items;
   private final ItemService service = new ItemService();
   private VBox itemsBox = new VBox(10);
   private final WarehouseItemService wItemService = new WarehouseItemService();
