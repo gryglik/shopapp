@@ -26,14 +26,14 @@ public class WarehouseItemRepository {
     return items;
   }
 
-  public WarehouseItem findById(int itemId, int warehouseId) {
+  public WarehouseItem findByItemAndWarehouse(Item item, Warehouse warehouse) {
     try (EntityManager em = DatabaseManager.getEmf().createEntityManager()) {
       CriteriaBuilder cb = em.getCriteriaBuilder();
       CriteriaQuery<WarehouseItem> query = cb.createQuery(WarehouseItem.class);
       Root<WarehouseItem> root = query.from(WarehouseItem.class);
 
-      Predicate itemPredicate = cb.equal(root.get("item").get("id"), itemId);
-      Predicate warehousePredicate = cb.equal(root.get("warehouse").get("id"), warehouseId);
+      Predicate itemPredicate = cb.equal(root.get("item"), item);
+      Predicate warehousePredicate = cb.equal(root.get("warehouse"), warehouse);
 
       query.select(root).where(cb.and(itemPredicate, warehousePredicate));
 

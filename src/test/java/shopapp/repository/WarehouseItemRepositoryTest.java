@@ -5,7 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import shopapp.model.Item;
+import shopapp.model.Warehouse;
 import shopapp.model.WarehouseItem;
+import shopapp.service.WarehouseService;
 
 public class WarehouseItemRepositoryTest {
   @Test
@@ -32,8 +35,12 @@ public class WarehouseItemRepositoryTest {
 
   @Test
   public void findById(){
+    ItemRepository itemRepository = new ItemRepository();
+    Item item = itemRepository.findById(1);
+    WarehouseService warehouseService = new WarehouseService();
+    Warehouse warehouse = warehouseService.getWarehouseById(2);
     WarehouseItemRepository warehouseRepository = new WarehouseItemRepository();
-    WarehouseItem warehouseItem = warehouseRepository.findById(1, 2);
+    WarehouseItem warehouseItem = warehouseRepository.findByItemAndWarehouse(item, warehouse);
 
     assertEquals(3, warehouseItem.getId());
     assertEquals(8, warehouseItem.getQuantity());
