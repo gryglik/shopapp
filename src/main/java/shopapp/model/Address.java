@@ -10,8 +10,7 @@ import lombok.NoArgsConstructor;
 @Table(name = "addresses")
 public class Address {
 
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
   @Column(name = "id")
   private Integer id;
 

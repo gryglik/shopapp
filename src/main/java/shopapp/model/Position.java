@@ -11,8 +11,8 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(name = "positions")
 public class Position {
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+  @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
   @Column(name = "position_id")
   private Integer id;
 

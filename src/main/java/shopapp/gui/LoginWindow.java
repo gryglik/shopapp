@@ -42,8 +42,7 @@ public class LoginWindow {
 
     // Scene and stage setup
     Scene loginMenu = new Scene(gridPane, 400, 200);
-    loginMenu.getStylesheets().addAll(getClass().getResource("/stylesheets/MainStyle.css").toExternalForm(),
-      getClass().getResource("/stylesheets/LoginWindowStyle.css").toExternalForm());
+    loginMenu.getStylesheets().add(getClass().getResource("/stylesheets/LoginWindowStyle.css").toExternalForm());
     stage.setScene(loginMenu);
     stage.setResizable(false);
     stage.show();
@@ -58,9 +57,9 @@ public class LoginWindow {
       return gridPane;
   }
 
-  private void handleLogin(TextField employeenameField,
+  private void handleLogin(TextField employeeNameField,
     TextField passwordField, Label errorLabel, Stage stage) {
-      String login = employeenameField.getText();
+      String login = employeeNameField.getText();
       String password = passwordField.getText();
       EmployeeService employeeService = new EmployeeService();
 
