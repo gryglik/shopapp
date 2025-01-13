@@ -1,0 +1,35 @@
+package shopapp.model;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data @AllArgsConstructor @NoArgsConstructor
+@Entity
+@Table(name = "assigned_tasks")
+public class AssignedTask {
+
+  @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "id")
+  private Integer id;
+
+  @ManyToOne
+  @JoinColumn(name = "employee_id", nullable = false)
+  private Employee employee;
+
+  @ManyToOne
+  @JoinColumn(name = "task_id", nullable = false)
+  private Task task;
+
+  @Column(name = "date_start", nullable = false)
+  private String dateStart;
+
+  @Column(name = "start_hour", nullable = false)
+  private Integer startHour;
+
+  @Column(name = "hours", nullable = false)
+  private Integer hours;
+
+
+}
