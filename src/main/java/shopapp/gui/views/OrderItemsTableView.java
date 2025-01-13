@@ -25,6 +25,9 @@ public class OrderItemsTableView extends TableView<OrderItem>{
     TableColumn<OrderItem, Float> priceCol = new TableColumn<>("Cena");
     priceCol.setCellValueFactory(cellData -> new SimpleFloatProperty(cellData.getValue().getItem().getPrice()).asObject());
 
-    this.getColumns().addAll(Arrays.asList(nameCol, colourCol, quantityCol, priceCol));
+    TableColumn<OrderItem, Float> totalCol = new TableColumn<>("Suma");
+    totalCol.setCellValueFactory(cellData -> new SimpleFloatProperty(cellData.getValue().total()).asObject());
+
+    this.getColumns().addAll(Arrays.asList(nameCol, colourCol, quantityCol, priceCol, totalCol));
   }
 }
