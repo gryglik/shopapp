@@ -28,6 +28,7 @@ public class NewOrderPanel extends WelcomePanel {
   // Boxes
   private final VBox mainBox = new VBox();
   private final HBox orderBox = new HBox();
+  private final VBox sideBox = new VBox();
   private final GridPane summaryBox = new GridPane();
   private final HBox bottomButtonBox = new HBox();
 
@@ -36,6 +37,15 @@ public class NewOrderPanel extends WelcomePanel {
 
   // Labels
   private final Label newOrderLabel = new Label();
+  private final Label deliveryLabel = new Label();
+  private final Label deliveryTypeLabel = new Label();
+  private final Label deliveryTypeValueLabel = new Label();
+  private final Label streetLabel = new Label();
+  private final Label streetValueLabel = new Label();
+  private final Label cityLabel = new Label();
+  private final Label cityValueLabel = new Label();
+  private final Label zipCodeLabel = new Label();
+  private final Label zipCodeValueLabel = new Label();
   private final Label summaryLabel = new Label();
   private final Label totalLabel = new Label();
   private final Label totalValueLabel = new Label();
@@ -44,12 +54,14 @@ public class NewOrderPanel extends WelcomePanel {
   private final Label successLabel = new Label();
 
   // Buttons
+  private final Button deliveryButton = new Button();
   private final Button addButton = new Button();
   private final Button cancelButton = new Button();
   private final Button makeButton = new Button();
 
   // Spacers
-  private final Region spacer = new Region();
+  private final Region spacer1 = new Region();
+  private final Region spacer2 = new Region();
 
   public NewOrderPanel(Stage stage) {
     super(stage);
@@ -87,21 +99,60 @@ public class NewOrderPanel extends WelcomePanel {
 
   private void setupOrderBox() {
     orderBox.setSpacing(10);
-    HBox.setHgrow(orderItemsTableView, Priority.ALWAYS);
+    HBox.setHgrow(orderItemsTableView, Priority.SOMETIMES);
+    setupSideBox();
+    orderBox.getChildren().addAll(orderItemsTableView, sideBox);
+  }
+
+  private void setupSideBox() {
+    sideBox.setSpacing(10);
+
+    deliveryButton.setText("Dostawa");
+    VBox.setVgrow(spacer2, Priority.ALWAYS);
     setupSummaryBox();
-    orderBox.getChildren().addAll(orderItemsTableView, summaryBox);
+
+    sideBox.setPrefWidth(summaryBox.getPrefWidth());
+    deliveryButton.setMaxWidth(Double.MAX_VALUE);
+    HBox.setHgrow(deliveryButton, Priority.ALWAYS);
+
+    sideBox.getChildren().addAll(spacer2, deliveryButton, summaryBox);
   }
 
   private void setupSummaryBox() {
+    summaryBox.setVgap(5);
+
+    deliveryLabel.setText("Dostawa:");
+    deliveryLabel.getStyleClass().add("label-bold");
+
+    deliveryTypeLabel.setText("Typ:");
+
+    streetLabel.setText("Ulica:");
+
+    cityLabel.setText("Miasto:");
+
+    zipCodeLabel.setText("Kod pocztowy:");
+
     summaryLabel.setText("Podsumowanie zamówienia:");
+    summaryLabel.getStyleClass().add("label-bold");
+
     totalLabel.setText("Suma:");
+
     statusLabel.setText("Status:");
 
-    summaryBox.add(summaryLabel, 0, 0);
-    summaryBox.add(totalLabel, 0, 1);
-    summaryBox.add(totalValueLabel, 1, 1);
-    summaryBox.add(statusLabel, 0, 2);
-    summaryBox.add(statusValueLabel, 1, 2);
+    summaryBox.add(deliveryLabel, 0, 0);
+    summaryBox.add(deliveryTypeLabel, 0, 1);
+    summaryBox.add(deliveryTypeValueLabel, 1, 1);
+    summaryBox.add(streetLabel, 0, 2);
+    summaryBox.add(streetValueLabel, 1, 2);
+    summaryBox.add(cityLabel, 0, 3);
+    summaryBox.add(cityValueLabel, 1, 3);
+    summaryBox.add(zipCodeLabel, 0, 4);
+    summaryBox.add(zipCodeValueLabel, 1, 4);
+    summaryBox.add(summaryLabel, 0, 6);
+    summaryBox.add(totalLabel, 0, 7);
+    summaryBox.add(totalValueLabel, 1, 7);
+    summaryBox.add(statusLabel, 0, 8);
+    summaryBox.add(statusValueLabel, 1, 8);
   }
 
   private void setupBottomButtonsBox() {
@@ -115,7 +166,7 @@ public class NewOrderPanel extends WelcomePanel {
     successLabel.setText("Zamówienie zostało złożone.");
     successLabel.setVisible(false);
 
-    HBox.setHgrow(spacer, Priority.ALWAYS);
+    HBox.setHgrow(spacer1, Priority.ALWAYS);
 
     addButton.setOnAction(event -> {
         new AddOrderItemDialog(newOrder, stage);
@@ -145,7 +196,7 @@ public class NewOrderPanel extends WelcomePanel {
         }
       });
 
-    bottomButtonBox.getChildren().addAll(addButton, cancelButton, spacer, successLabel, makeButton);
+    bottomButtonBox.getChildren().addAll(addButton, cancelButton, spacer1, successLabel, makeButton);
   }
 
   private void showSuccessLabel(Label successLabel) {
@@ -166,7 +217,7 @@ public class NewOrderPanel extends WelcomePanel {
 
     newOrderLabel.setText("Nowe Zamówienie" + " nr " + newOrder.getId());
 
-    totalValueLabel.setText(String.valueOf(orderItemService.getTotalPrice(newOrder)));
+    totalValueLabel.setText(String.format("%.2f", orderItemService.getTotalPrice(newOrder)));
     statusValueLabel.setText(newOrder.getStatus().toString());
   }
 }
