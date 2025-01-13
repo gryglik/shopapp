@@ -44,8 +44,8 @@ public class MainWindow {
     AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage);
     // Poprawić timetable, aby było tworzone na podstawie id użytkownika
     // a data autmoatycznie pobierana z systemu
-    DailyTimeTablePanel dailyTimeTable = new DailyTimeTablePanel(stage, "10-12-2024");
-    MonthlyScheduePanel monthlySchedue = new MonthlyScheduePanel(stage, "stycz");
+    DailyTimeTablePanel dailyTimeTable = new DailyTimeTablePanel(stage, employee);
+    MonthlyScheduePanel monthlySchedue = new MonthlyScheduePanel(stage, employee);
 
 
     // Top Panel

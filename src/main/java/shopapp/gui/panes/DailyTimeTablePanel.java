@@ -6,7 +6,6 @@ import java.util.List;
 
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import lombok.Getter;
@@ -15,8 +14,6 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import shopapp.model.AssignedTask;
 import shopapp.model.Employee;
-import shopapp.model.Task;
-// import shopapp.repository.PublicVariables;
 import shopapp.service.AssignedTaskService;
 import shopapp.service.EmployeeService;
 import javafx.scene.control.Label;
@@ -26,38 +23,31 @@ import javafx.scene.control.TableCell;
 @Getter
 public class DailyTimeTablePanel extends TimeTablePanel {
     private final TableView<AssignedTask> table = new TableView<>();
-    // private String today = "10-12-2024";
     // private LocalDate today = LocalDate.now();
-    // private Employee employee;
 
-  public DailyTimeTablePanel(Stage stage, String date) {
-    super(stage, date);
+  public DailyTimeTablePanel(Stage stage, Employee emp) {
+    super(stage, emp);
 
 
         pane.getStyleClass().add("daily-work-schedue-panel");
 
         titleLabel.setText("Grafik dzienny");
+        today = LocalDate.now();
+        dateLabel.setText(today.toString());
         table.setPlaceholder(new Label("Brak grafiku na ten dzień"));
-        // changeTimeTableButton.setText("Grafik miesięczny");
-
-        // hardocoded employee id
-        EmployeeService employeeService = new EmployeeService();
-        Integer empployeeId = 1;
-        employee = employeeService.getEmployeeByID(empployeeId);
-
 
         nextDateButton.setOnAction(event -> {
             today = today.plusDays(1);
             loadProperDayToTable(today, employee);
             table.getColumns().forEach(column -> configureColumnStyle((TableColumn<AssignedTask, String>) column));
-            dateLabel.setText(this.today.toString());
+            dateLabel.setText(today.toString());
         });
 
         prevDateButton.setOnAction(event -> {
             today = today.minusDays(1);
             loadProperDayToTable(today, employee);
             table.getColumns().forEach(column -> configureColumnStyle((TableColumn<AssignedTask, String>) column));
-            dateLabel.setText(this.today.toString());
+            dateLabel.setText(today.toString());
         });
 
     configureTable();
@@ -84,15 +74,13 @@ public class DailyTimeTablePanel extends TimeTablePanel {
   }
     private void loadProperDayToTable(LocalDate date, Employee employee){
       try{
-        String todayDate = date.toString();
+        // String todayDate = date.toString();
         AssignedTaskService assignedTaskService = new AssignedTaskService();
-        List<AssignedTask> assignedTask = assignedTaskService.getAssignedTasksByEmployeeAndDate(employee, todayDate);
+        List<AssignedTask> assignedTask = assignedTaskService.getAssignedTasksByEmployeeAndDate(employee, date);
         ObservableList<AssignedTask> filteredList = FXCollections.observableArrayList(assignedTask);
         table.setItems(filteredList);
 
-
       } catch (Exception e) {
-        // System.out.println("Błąd przy ładowaniu grafiku");
         System.out.println("Błąd przy ładowaniu grafiku: " + e.getMessage());
         e.printStackTrace();
       }

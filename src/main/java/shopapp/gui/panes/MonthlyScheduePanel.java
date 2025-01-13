@@ -32,37 +32,33 @@ import javafx.scene.control.TableCell;
 
 @Getter
 public class MonthlyScheduePanel extends TimeTablePanel {
-    private final TableView<Task> table = new TableView<>();
-    // private String today = "styczeń";
-    // private LocalDate currentDate = LocalDate.now();
+    // private final TableView<Task> table = new TableView<>();
     private GridPane calendarGrid = new GridPane();
-    private DatePicker monthPicker = new DatePicker();
-    private Label monthLabel = new Label();
+    // private DatePicker monthPicker = new DatePicker();
+    // private Label monthLabel = new Label();
 
 
-    public MonthlyScheduePanel(Stage stage, String date) {
-        super(stage, date);
+    public MonthlyScheduePanel(Stage stage, Employee emp) {
+        super(stage, emp);
 
         pane.getStyleClass().add("daily-work-schedue-panel");
-        titleLabel.setText("Grafik miesięczny");
-        dateLabel.setText(this.today.getMonth().toString() + this.today.getYear());
 
-        EmployeeService employeeService = new EmployeeService();
-        Integer empployeeId = 1;
-        employee = employeeService.getEmployeeByID(empployeeId);
+        today = LocalDate.now();
+        titleLabel.setText("Grafik miesięczny");
+        dateLabel.setText(today.getMonth().toString() + " " + today.getYear());
 
         nextDateButton.setOnAction(event -> {
             today = today.plusMonths(1);
             loadCalendarForMonth(today, employee);
             // table.getColumns().forEach(column -> configureColumnStyle((TableColumn<AssignedTask, String>) column));
-            dateLabel.setText(this.today.getMonth().toString() + this.today.getYear());
+            dateLabel.setText(today.getMonth().toString() + today.getYear());
         });
 
         prevDateButton.setOnAction(event -> {
             today = today.minusMonths(1);
             loadCalendarForMonth(today, employee);
             // table.getColumns().forEach(column -> configureColumnStyle((TableColumn<AssignedTask, String>) column));
-            dateLabel.setText(this.today.getMonth().toString() + this.today.getYear());
+            dateLabel.setText(today.getMonth().toString() + today.getYear());
         });
 
         // Kalendarz
@@ -120,9 +116,9 @@ public class MonthlyScheduePanel extends TimeTablePanel {
     LocalDate firstDayOfMonth = date.withDayOfMonth(1);
 
     // ustawianie dni pracujących
-    String todayDate = date.toString();
+    // String todayDate = date.toString();
     AssignedTaskService assignedTaskService = new AssignedTaskService();
-    List<AssignedTask> assignedTask = assignedTaskService.getAssignedTasksByEmployeeAndMonth(employee, todayDate);
+    List<AssignedTask> assignedTask = assignedTaskService.getAssignedTasksByEmployeeAndMonth(employee, date);
 
     int row = 1; // Pierwszy wiersz na dni miesiąca
     int col = firstDayOfMonth.getDayOfWeek().getValue()- 1 % 7 ; // Dzień tygodnia (0 = Poniedziałek)
@@ -136,7 +132,7 @@ public class MonthlyScheduePanel extends TimeTablePanel {
         Integer startHour = 25;
         Integer endHour = 0;
         for (AssignedTask task : assignedTask) {
-            LocalDate taskDate = LocalDate.parse(task.getDateStart());
+            LocalDate taskDate = task.getDateStart();
 
             if (thatDay.equals(taskDate)) {
                 startHour = Math.min(task.getStartHour(), startHour);

@@ -1,5 +1,7 @@
 package shopapp.model;
 
+import java.time.LocalDate;
+
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -23,7 +25,7 @@ public class AssignedTask {
   private Task task;
 
   @Column(name = "date_start", nullable = false)
-  private String dateStart;
+  private LocalDate dateStart;
 
   @Column(name = "start_hour", nullable = false)
   private Integer startHour;

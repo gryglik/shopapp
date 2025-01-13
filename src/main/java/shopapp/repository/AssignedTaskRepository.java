@@ -14,14 +14,14 @@ import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Predicate;
 
 public class AssignedTaskRepository {
-  public List<AssignedTask> findByEmployeeIDAndDate(Employee employee, String date) {
+  public List<AssignedTask> findByEmployeeIDAndDate(Employee employee, LocalDate date) {
     EntityManager em = DatabaseManager.getEmf().createEntityManager();
     CriteriaBuilder cb = em.getCriteriaBuilder();
 
     CriteriaQuery<AssignedTask> query = cb.createQuery(AssignedTask.class);
     Root<AssignedTask> root = query.from(AssignedTask.class);
 
-    Predicate datePredicate = cb.equal(cb.toString(root.get("dateStart")), date);
+    Predicate datePredicate = cb.equal(root.get("dateStart"), date);
     Predicate employeePredicate = cb.equal(root.get("employee"), employee);
 
     query.select(root).where(cb.and(datePredicate, employeePredicate));
@@ -38,28 +38,24 @@ public class AssignedTaskRepository {
     return assignedTask;
   }
 
-  public List<AssignedTask> findByEmployeeIDAndMonth(Employee employee, String date) {
+  public List<AssignedTask> findByEmployeeIDAndMonth(Employee employee, LocalDate date) {
     EntityManager em = DatabaseManager.getEmf().createEntityManager();
     CriteriaBuilder cb = em.getCriteriaBuilder();
 
     CriteriaQuery<AssignedTask> query = cb.createQuery(AssignedTask.class);
     Root<AssignedTask> root = query.from(AssignedTask.class);
 
-    // Parsowanie daty wejściowej do LocalDate
-    // LocalDate dateMonth = LocalDate.parse(date, DateTimeFormatter.ofPattern("yyyy/MM/dd"));
-    // int month = dateMonth.getMonthValue();
-    // int year = dateMonth.getYear();
 
-    // // Formatowanie daty wejściowej do "yyyy/MM"
-    // String desiredMonthYear = String.format("%04d/%02d", year, month);
-    String desiredMonthYear = date.substring(0, 7);  // "yyyy/MM"
+    // String desiredMonthYear = date.substring(0, 7);  // "yyyy/MM"
 
-    // Używanie substring do wyciągnięcia "yyyy/MM" z daty w bazie
-    Expression<String> dateSubstring = cb.substring(root.get("dateStart"), 1, 7);  // "yyyy/MM" - od 1 do 7 znaków
-    Predicate monthYearPredicate = cb.equal(dateSubstring, desiredMonthYear);
+    Expression<Integer> monthExpression = cb.function("MONTH", Integer.class, root.get("dateStart"));
+    Expression<Integer> yearExpression = cb.function("YEAR", Integer.class, root.get("dateStart"));
+
+    Predicate monthPredicate = cb.equal(monthExpression, date.getMonthValue());
+    Predicate yearPredicate = cb.equal(yearExpression, date.getYear());
     Predicate employeePredicate = cb.equal(root.get("employee"), employee);
 
-    query.select(root).where(cb.and(monthYearPredicate, employeePredicate));
+    query.select(root).where(cb.and(monthPredicate, yearPredicate, employeePredicate));
 
     List<AssignedTask> assignedTask;
     try {
