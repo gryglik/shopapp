@@ -97,12 +97,15 @@ public class ManagerAssignTasksPanel extends WelcomePanel {
         startHourChoiceBox.setConverter(new StringConverter<>() {
             @Override
             public String toString(Integer hour) {
-                return hour + ":00"; // Format wyświetlania
+              if (hour == null){
+                return "";
+              }
+                return hour + ":00";
             }
 
             @Override
             public Integer fromString(String string) {
-                return Integer.parseInt(string.replace(":00", "")); // Konwersja z powrotem na Integer
+                return Integer.parseInt(string.replace(":00", ""));
             }
         });
 
@@ -125,12 +128,15 @@ public class ManagerAssignTasksPanel extends WelcomePanel {
         timeOfTaskChoiceBox.setConverter(new StringConverter<>() {
           @Override
           public String toString(Integer hour) {
-              return hour + "h"; // Format wyświetlania
+            if (hour == null){
+              return "";
+            }
+              return hour + "h";
           }
 
           @Override
           public Integer fromString(String string) {
-              return Integer.parseInt(string.replace("h", "")); // Konwersja z powrotem na Integer
+              return Integer.parseInt(string.replace("h", ""));
           }
       });
 
