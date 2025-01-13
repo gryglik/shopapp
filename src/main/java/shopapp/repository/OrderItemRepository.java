@@ -1,12 +1,13 @@
 package shopapp.repository;
 
-import shopapp.model.Order;
-import shopapp.model.OrderItem;
-
 import java.util.List;
 
-import jakarta.persistence.*;
-import jakarta.persistence.criteria.*;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Root;
+import shopapp.model.Order;
+import shopapp.model.OrderItem;
 
 public class OrderItemRepository {
   public List<OrderItem> findOrderItemsByOrder(Order order) {
