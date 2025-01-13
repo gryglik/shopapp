@@ -124,14 +124,14 @@ public class MonthlyScheduePanel extends TimeTablePanel {
     AssignedTaskService assignedTaskService = new AssignedTaskService();
     List<AssignedTask> assignedTask = assignedTaskService.getAssignedTasksByEmployeeAndMonth(employee, todayDate);
 
-    List<Integer> assignedDays = new ArrayList<>();
-    for (AssignedTask task : assignedTask) {
-        LocalDate taskDate = LocalDate.parse(task.getDateStart());
-        Integer day = taskDate.getDayOfMonth();
-        assignedDays.add(day);
-    }
+    // List<Integer> assignedDays = new ArrayList<>();
+    // for (AssignedTask task : assignedTask) {
+    //     LocalDate taskDate = LocalDate.parse(task.getDateStart());
+    //     Integer day = taskDate.getDayOfMonth();
+    //     assignedDays.add(day);
+    // }
 
-    System.out.println("Przypisane dni: ");
+    // System.out.println("Przypisane dni: ");
 
     int row = 1; // Pierwszy wiersz na dni miesiąca
     int col = firstDayOfMonth.getDayOfWeek().getValue()- 1 % 7 ; // Dzień tygodnia (0 = Poniedziałek)
@@ -147,14 +147,29 @@ public class MonthlyScheduePanel extends TimeTablePanel {
         //     dayLabel.setStyle("-fx-background-color: white;-fx-border-color: black;"); // Biały z obramowaniem
         // }
 
-        for (Integer assignedDay : assignedDays) {
-            if (day == assignedDay) {
-                dayLabel.setText(day + " (praca)");
-                dayLabel.setStyle("-fx-background-color: lightgreen;-fx-border-color: black;"); // Zielony z obramowaniem
+        // for (Integer assignedDay : assignedDays) {
+        //     if (day == assignedDay) {
+        //         dayLabel.setText(day + "\n" + "8:00 - 16:00");
+        //         dayLabel.setStyle("-fx-background-color: lightgreen;-fx-border-color: black;"); // Zielony z obramowaniem
+        //     }
+        // }
+
+        LocalDate thatDay = LocalDate.of(year, month, day);
+        Integer startHour = 25;
+        Integer endHour = 0;
+        for (AssignedTask task : assignedTask) {
+            LocalDate taskDate = LocalDate.parse(task.getDateStart());
+
+            if (thatDay.equals(taskDate)) {
+                startHour = Math.min(task.getStartHour(), startHour);
+                endHour += task.getHours();
+
             }
         }
-
-
+        if (startHour != 25) {
+          dayLabel.setText(day + "\n" + "praca\n" + startHour + ":00 - " + (startHour + endHour) + ":00");
+          dayLabel.setStyle("-fx-background-color: lightgreen;-fx-border-color: black;"); // Zielony z obramowaniem
+          }
 
         calendarGrid.add(dayLabel, col, row);
 
