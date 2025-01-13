@@ -80,49 +80,8 @@ public class DailyTimeTablePanel extends TimeTablePanel {
     table.setPrefHeight(70);
     table.setFixedCellSize(40);
 
-    loadProperDayToTable(today);
+    loadProperDayToTable(today, employee);
   }
-
-  private void loadProperDayToTable(String date){
-    ObservableList<hoursTasks> filteredList = FXCollections.observableArrayList();
-    for (hoursTasks task : PublicVariables.hoursTasksList) {
-      if (task.getDate().equals(date)) {
-        filteredList.add(task);
-      }
-    }
-    table.setItems(filteredList);
-  }
-
-
-  private void createColumns(){
-
-    for (int i = 6; i <= 22; i++) {
-      String hour = String.valueOf(i);
-      TableColumn<hoursTasks, String> hourCol = new TableColumn<>(hour);
-      hourCol.setCellValueFactory(new PropertyValueFactory<>("hour" + hour));
-      configureColumnStyle(hourCol);
-      table.getColumns().add(hourCol);
-    }
-
-    table.widthProperty().addListener((observable, oldValue, newValue) -> {
-      double tableWidth = newValue.doubleValue() - 18.0;
-      int columnCount = table.getColumns().size();
-      double columnWidth = tableWidth / columnCount;
-      table.getColumns().forEach(column -> {
-            column.setPrefWidth(columnWidth);
-            column.setResizable(false);
-          }
-      );
-    });
-
-    // Wyłaczenie edytowania kolumn
-    table.getColumns().forEach(col -> col.setReorderable(false));
-    table.getColumns().forEach(col -> col.setSortable(false));
-  }
-
-        loadProperDayToTable(today, employee);
-    }
-
     private void loadProperDayToTable(LocalDate date, Employee employee){
       try{
         String todayDate = date.toString();

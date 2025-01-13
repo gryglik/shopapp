@@ -25,6 +25,10 @@ public class EmployeeService {
     }
   }
 
+  public Employee getEmployeeByID(int id) {
+    return employeeRepository.findById(id);
+  }
+
   public void update(Employee employee) {
     employeeRepository.update(employee);
   }

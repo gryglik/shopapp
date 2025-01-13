@@ -9,6 +9,7 @@ import shopapp.gui.panes.AssignmentsPanel;
 import shopapp.gui.panes.CataloguePanel;
 import shopapp.gui.panes.DailyTimeTablePanel;
 import shopapp.gui.panes.ManagerAdministrationPanel;
+import shopapp.gui.panes.ManagerAssignTasksPanel;
 import shopapp.gui.panes.MonthlyScheduePanel;
 import shopapp.gui.panes.NewOrderPanel;
 import shopapp.gui.panes.ReportProblemPanel;
