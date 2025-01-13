@@ -19,8 +19,9 @@ public class EmployeeServiceTest {
 
     assertEquals("Jan", employee.getFirstName());
     assertEquals("Kowalski", employee.getLastName());
-    //TO FIx
-    //assertTrue(employee.getEmail().equals("123@123.pl"));
+    //TO FIX
+    System.out.println(employee.getEmail());
+    //assertEquals("123@123.pl", employee.getEmail());
     assertEquals("123456789", employee.getPhoneNumber());
   }
 
