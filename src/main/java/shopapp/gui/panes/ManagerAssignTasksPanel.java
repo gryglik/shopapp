@@ -19,7 +19,14 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+
+import java.util.ArrayList;
+import java.util.List;
 // import lombok.Getter;
+import shopapp.model.Employee;
+import shopapp.repository.EmployeeRepository;
+import shopapp.service.EmployeeService;
+import shopapp.service.TaskService;
 
 public class ManagerAssignTasksPanel extends WelcomePanel {
     public ManagerAssignTasksPanel(Stage stage) {
@@ -53,12 +60,24 @@ public class ManagerAssignTasksPanel extends WelcomePanel {
 
         // Elementy formularza
         Label employeeIdLabel = new Label("ID pracownika:");
-        ChoiceBox<String> choiceBox = new ChoiceBox<>();
-        choiceBox.getItems().addAll("Opcja 1", "Opcja 2", "Opcja 3");
+        ChoiceBox<String> chooseEmployeeBox = new ChoiceBox<>();
+        EmployeeService emplRep = new EmployeeService();
+        List<Employee> employees = emplRep.getAllEmployees();
+        for (Employee employee : employees) {
+            chooseEmployeeBox.getItems().add(employee.getFirstName().toString() + " " + employee.getLastName().toString());
+        }
+        // choiceBox.getItems().addAll("Opcja 1", "Opcja 2", "Opcja 3");
+
+
 
         Label taskNameLabel = new Label("Nazwa zadania:");
         ChoiceBox<String> taskType = new ChoiceBox<>();
-        taskType.getItems().addAll("clean", "first floor", "delivery");
+        TaskService taskService = new TaskService();
+        List<shopapp.model.Task> tasks = taskService.getAllTasks();
+        for (shopapp.model.Task task : tasks) {
+            taskType.getItems().add(task.getName().toString());
+        }
+        // taskType.getItems().addAll("clean", "first floor", "delivery");
 
         Label dateLabel = new Label("Data:");
         DatePicker datePicker = new DatePicker();
@@ -67,12 +86,34 @@ public class ManagerAssignTasksPanel extends WelcomePanel {
 
         Label startHourLabel = new Label("Godzina:");
         ChoiceBox<String> startHourChoiceBox = new ChoiceBox<>();
-        startHourChoiceBox.getItems().addAll("6:00", "7:00", "8:00");
+        List<Integer> hours = new ArrayList<>();
+        for (int i = 6; i < 22; i++) {
+            hours.add(i);
+            startHourChoiceBox.getItems().add(i + ":00");
+        }
+        // startHourChoiceBox.getItems().addAll("6:00", "7:00", "8:00");
+        String selectedHour = startHourChoiceBox.getValue();
+        if (selectedHour == null) {
+            selectedHour = "20:00";
+        }
+        if (selectedHour.charAt(1) == ':') {
+            selectedHour = selectedHour.substring(0, 1);
+        }
+        else {
+            selectedHour = selectedHour.substring(0, 2);
+        }
+        Integer convertedSelectedHour = Integer.valueOf(selectedHour);
+
 
         Label timeOfTaskLabel = new Label("Czas trwania:");
         ChoiceBox<String> timeOfTaskChoiceBox = new ChoiceBox<>();
-        timeOfTaskChoiceBox.getItems().addAll("1h", "2h", "3h", "4h", "5h");
+        for (int i = 1; i < 12; i++) {
+          // timeOfTaskChoiceBox.getItems().addAll("1h", "2h", "3h", "4h", "5h");
+          if (i + convertedSelectedHour < 22) {
+            timeOfTaskChoiceBox.getItems().add(i + "h");
+          }
 
+        }
 
         Button assignButton = new Button("Dodaj");
         gridPane.setHalignment(assignButton, HPos.LEFT);
@@ -80,7 +121,7 @@ public class ManagerAssignTasksPanel extends WelcomePanel {
         // // Dodanie elementów do GridPane
         gridPane.add(titleBox, 0, 0, 2, 1);
         gridPane.add(employeeIdLabel, 0, 1);
-        gridPane.add(choiceBox, 1, 1);
+        gridPane.add(chooseEmployeeBox, 1, 1);
         gridPane.add(taskNameLabel, 0, 2);
         gridPane.add(taskType, 1, 2);
         gridPane.add(dateLabel, 0, 3);

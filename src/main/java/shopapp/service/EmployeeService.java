@@ -1,5 +1,6 @@
 package shopapp.service;
 
+import java.util.List;
 import shopapp.exception.InvalidPasswordException;
 import shopapp.model.Employee;
 import shopapp.model.EmployeeCredentials;
@@ -27,6 +28,10 @@ public class EmployeeService {
 
   public Employee getEmployeeByID(int id) {
     return employeeRepository.findById(id);
+  }
+
+  public List<Employee> getAllEmployees() {
+    return employeeRepository.findAll();
   }
 
   public void update(Employee employee) {

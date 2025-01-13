@@ -1,7 +1,11 @@
 package shopapp.repository;
 
+import java.util.List;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
 import shopapp.model.Employee;
+
 
 public class EmployeeRepository {
 
@@ -13,7 +17,17 @@ public class EmployeeRepository {
       em.close();
     }
   }
-  
+
+  public List<Employee> findAll(){
+    EntityManager em = DatabaseManager.getEmf().createEntityManager();
+    CriteriaBuilder cb = em.getCriteriaBuilder();
+    CriteriaQuery<Employee> query = cb.createQuery(Employee.class);
+    query.select(query.from(Employee.class));
+    List<Employee> employees = em.createQuery(query).getResultList();
+    em.close();
+    return employees;
+  }
+
   public void update(Employee employee) {
     EntityManager em = DatabaseManager.getEmf().createEntityManager();
     try {
