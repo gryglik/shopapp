@@ -2,6 +2,7 @@ package shopapp.gui.panes;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleFloatProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.*;
@@ -10,6 +11,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import shopapp.gui.dialogs.OrderManagementDialog;
 import shopapp.model.Order;
 import shopapp.service.OrderItemService;
 import shopapp.service.OrderService;
@@ -43,7 +45,14 @@ public class OrderStatusPanel extends WelcomePanel {
       TableColumn<Order, String> statusCol = new TableColumn<>("Status");
       statusCol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getStatus().name()));
 
-      orderTableView.getColumns().addAll(Arrays.asList(idCol, statusCol));
+      TableColumn<Order, Float> totalPriceCol = new TableColumn<>("Suma");
+      totalPriceCol.setCellValueFactory(cellData -> {
+          Order order = cellData.getValue();
+          float totalPrice = orderItemService.getTotalPrice(order);
+          return new SimpleFloatProperty(totalPrice).asObject();
+      });
+
+      orderTableView.getColumns().addAll(Arrays.asList(idCol, statusCol, totalPriceCol));
 
       orderTableView.setRowFactory(tv -> {
       TableRow<Order> row = new TableRow<>();
@@ -94,9 +103,7 @@ public class OrderStatusPanel extends WelcomePanel {
     }
 
     private void showOrderDetailsPopup(Order order) {
-      Alert alert = new Alert(Alert.AlertType.INFORMATION);
-      alert.setTitle("Szczegóły zamówienia");
-      alert.setHeaderText("Zamówienie nr " + order.getId() + "\n" + "Status: " + order.getStatus().name());
-      alert.showAndWait();
+      OrderManagementDialog orderManagementDialog = new OrderManagementDialog(order);
+      orderManagementDialog.show();
     }
 }

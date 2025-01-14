@@ -7,6 +7,7 @@ module shopapp {
   requires org.hibernate.orm.core;
   requires java.mail;
   requires java.base;
+  requires javafx.base;
 
   exports shopapp.gui;
   exports shopapp.gui.panes;
