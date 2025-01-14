@@ -25,7 +25,9 @@ public class EmployeeRepositoryTest {
   public void findAllBasic() {
     EmployeeRepository employeeRepository = new EmployeeRepository();
     List<Employee> employees = employeeRepository.findAll();
-    assertEquals(2, employees.size());
+    assertEquals(3, employees.size());
     assertEquals(employees.get(0).getFirstName(), "Jan");
+    assertEquals(employees.get(1).getFirstName(), "Edyta");
+    assertEquals(employees.get(2).getFirstName(), "Anna");
   }
 }

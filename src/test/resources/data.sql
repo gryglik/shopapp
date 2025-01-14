@@ -3,8 +3,9 @@ INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(2, 'Spr
 INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(3, 'Magazynier', 7000, 9000);
 INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(3, 'Obsuga sklepu', 5000, 7000);
 
-INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (1, 'Jan', 'Kowalski', 'jan.kowalski@example.com', '123456789', 2);
-INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Edyta', 'Nowakowska', 'edyta.nowakowska@example.com', '987654321', 1);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Jan', 'Kowalski', 'jan.kowalski@example.com', '123456789', 1);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Edyta', 'Nowakowska', 'edyta.nowakowska@example.com', '987654321', 2);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Anna', 'Malinowska', 'anna.malinowska@example.com', '987654321', 2);
 
 INSERT INTO employee_credentials (employee_credentials_id, username, password, employee_id) VALUES (default, '1', '1', 1);
 
