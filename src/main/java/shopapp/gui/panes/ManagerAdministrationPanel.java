@@ -1,5 +1,7 @@
 package shopapp.gui.panes;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -11,6 +13,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
 import javafx.scene.control.TextField;
@@ -39,85 +42,58 @@ public class ManagerAdministrationPanel extends WelcomePanel {
         ColumnConstraints col1 = new ColumnConstraints();
         col1.setPercentWidth(30); // Pierwsza kolumna zajmuje 30% szerokości
         ColumnConstraints col2 = new ColumnConstraints();
-        col2.setPercentWidth(70); // Druga kolumna zajmuje 70% szerokości
+        col2.setPercentWidth(40); // Druga kolumna zajmuje 70% szerokości
         col2.setHgrow(Priority.ALWAYS); // Rozciąganie drugiej kolumny
-        gridPane.getColumnConstraints().addAll(col1, col2);
+        ColumnConstraints col3 = new ColumnConstraints();
+        col3.setPercentWidth(30);
+        gridPane.getColumnConstraints().addAll(col1, col2, col3);
 
         // VBox z tytułem
         VBox titleBox = new VBox(10);
-        Label titleLabel = new Label("Panel administracyjny");
+        Label titleLabel = new Label("Administracja");
         Separator titleSeparator = new Separator();
         titleBox.getChildren().addAll(titleLabel, titleSeparator);
 
-        // Elementy formularza
-        Label employeeIdLabel = new Label("ID pracownika:");
-        TextField employeeIdField = new TextField();
-        employeeIdField.setPromptText("Podaj ID pracownika");
-
         Label nameLabel = new Label("Imię i nazwisko:");
-        TextField nameField = new TextField();
-        nameField.setPromptText("Podaj imię i nazwisko");
-
-        // Separator między polami tekstowymi
-        Separator nameFieldSeparator = new Separator();
-        nameFieldSeparator.setMaxWidth(Double.MAX_VALUE);
-
-
+        // TextField nameField = new TextField();
+        EmployeeService emplRep = new EmployeeService();
+        ObservableList<Employee> employees = FXCollections.observableArrayList(emplRep.getAllEmployees());
+        ChoiceBox<Employee> chooseEmployeeBox = new ChoiceBox<>(employees);
 
 
         // RESULTS
         Label resultIdLabel = new Label("ID pracownika:");
         TextField resultIdField = new TextField();
-        // resultIdField.setText("098765678");
         resultIdField.setEditable(false);
-
-        Label resultNameLabel = new Label("Imię i nazwisko:");
-        TextField resultNameField = new TextField();
-        // resultNameField.setText("Jan Kowalski");
-        resultNameField.setEditable(false);
 
         Label resultEmailLabel = new Label("Email:");
         TextField resultEmailField = new TextField();
         resultEmailField.setEditable(false);
-
         Button searchButton = new Button("Szukaj");
 
-        EmployeeService employeeService = new EmployeeService();
         searchButton.setOnAction(event -> {
             try {
-                Integer id = Integer.parseInt(employeeIdField.getText());
-                Employee employee = employeeService.getEmployeeByID(id);
+                Employee selectedEmployee = chooseEmployeeBox.getValue();
+                Employee employee = selectedEmployee;
                 resultIdField.setText(employee.getId().toString());
-                resultNameField.setText(employee.getFirstName() + " " + employee.getLastName());
                 resultEmailField.setText(employee.getEmail());
             } catch (NumberFormatException e) {
                 resultIdField.setText("Błąd");
-                resultNameField.setText("Błąd");
             }
         });
 
 
         // Dodanie elementów do GridPane
-        gridPane.add(titleBox, 0, 0, 2, 1);
-        gridPane.add(employeeIdLabel, 0, 1);
-        gridPane.add(employeeIdField, 1, 1);
+        gridPane.add(titleBox, 0, 0, 3, 1);
         gridPane.add(nameLabel, 0, 2);
-        gridPane.add(nameField, 1, 2);
-        gridPane.add(nameFieldSeparator, 0, 3, 2, 1);
+        gridPane.add(chooseEmployeeBox, 1, 2);
+        gridPane.add(searchButton, 2, 2);
         gridPane.add(resultIdLabel, 0, 4);
-        gridPane.add(resultIdField, 1, 4);
-        gridPane.add(resultNameLabel, 0, 5);
-        gridPane.add(resultNameField, 1, 5);
+        gridPane.add(resultIdField, 1, 4, 2, 1);
         gridPane.add(resultEmailLabel, 0, 6);
-        gridPane.add(resultEmailField, 1, 6);
+        gridPane.add(resultEmailField, 1, 6, 2, 1);
 
-        gridPane.add(searchButton, 1, 8);
 
-        // Rozciąganie TextField
-        // GridPane.setHgrow(employeeIdField, Priority.ALWAYS);
-        // GridPane.setHgrow(nameField, Priority.ALWAYS);
-
-        // Dodanie GridPane do głównego AnchorPane
         pane.getChildren().add(gridPane);
 }
 }
