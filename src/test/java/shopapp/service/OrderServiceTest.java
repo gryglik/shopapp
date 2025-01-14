@@ -1,11 +1,13 @@
 package shopapp.service;
 
-import shopapp.model.Employee;
-import shopapp.model.Order;
-
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
+
+import shopapp.model.Address;
+import shopapp.model.Delivery;
+import shopapp.model.Employee;
+import shopapp.model.Order;
 
 public class OrderServiceTest {
   @Test
@@ -26,9 +28,15 @@ public class OrderServiceTest {
   public void createOrder() {
     OrderService orderService = new OrderService();
     EmployeeService employeeService = new EmployeeService();
+    DeliveryService deliveryService = new DeliveryService();
+    AddressService addressService = new AddressService();
 
     Employee employee = employeeService.authenticate("1", "1" );
-    Order newOrder = new Order(null, null, employee);
+
+    Address address = addressService.getAddressById(1);
+    Delivery delivery = deliveryService.create(new Delivery(null, Delivery.DeliveryType.COURIER, address));
+
+    Order newOrder = new Order(null, null, employee, delivery);
 
     orderService.create(newOrder);
 

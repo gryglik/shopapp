@@ -1,6 +1,11 @@
 package shopapp.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -12,7 +17,7 @@ public class Address {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "id")
+  @Column(name = "address_id")
   private Integer id;
 
   @Column(name = "street", nullable = false)
@@ -22,5 +27,5 @@ public class Address {
   private String city;
 
   @Column(name = "zip_code", nullable = false)
-  private String zip_code;
+  private String zipCode;
 }

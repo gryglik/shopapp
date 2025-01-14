@@ -12,6 +12,7 @@ import javafx.stage.Stage;
 import shopapp.gui.MainWindow;
 import shopapp.gui.dialogs.AddOrderItemDialog;
 import shopapp.gui.dialogs.ErrorDialog;
+import shopapp.gui.dialogs.NewDeliveryDialog;
 import shopapp.gui.views.OrderItemsTableView;
 import shopapp.model.Order;
 import shopapp.service.OrderItemService;
@@ -76,7 +77,7 @@ public class NewOrderPanel extends WelcomePanel {
   }
 
   private void createNewOrder() {
-    Order order = new Order(null, null, MainWindow.getEmployee());
+    Order order = new Order(null, null, MainWindow.getEmployee(), null);
     try {
       orderService.create(order);
     } catch (Exception e) {
@@ -108,6 +109,10 @@ public class NewOrderPanel extends WelcomePanel {
     sideBox.setSpacing(10);
 
     deliveryButton.setText("Dostawa");
+    deliveryButton.setOnAction(event -> {
+      new NewDeliveryDialog(newOrder, stage);
+      refresh();
+    });
     VBox.setVgrow(spacer2, Priority.ALWAYS);
     setupSummaryBox();
 
@@ -216,6 +221,13 @@ public class NewOrderPanel extends WelcomePanel {
     orderItemsTableView.getItems().addAll(orderItemService.getOrderItemsByOrder(newOrder));
 
     newOrderLabel.setText("Nowe Zamówienie" + " nr " + newOrder.getId());
+
+    if (newOrder.getDelivery() != null) {
+      deliveryTypeValueLabel.setText(newOrder.getDelivery().getType().toString());
+      streetValueLabel.setText(newOrder.getDelivery().getAddress().getStreet());
+      cityValueLabel.setText(newOrder.getDelivery().getAddress().getCity());
+      zipCodeValueLabel.setText(newOrder.getDelivery().getAddress().getZipCode());
+    }
 
     totalValueLabel.setText(String.format("%.2f", orderItemService.getTotalPrice(newOrder)));
     statusValueLabel.setText(newOrder.getStatus().toString());
