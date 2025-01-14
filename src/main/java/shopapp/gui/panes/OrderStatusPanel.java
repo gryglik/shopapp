@@ -105,5 +105,6 @@ public class OrderStatusPanel extends WelcomePanel {
     private void showOrderDetailsPopup(Order order) {
       OrderManagementDialog orderManagementDialog = new OrderManagementDialog(order);
       orderManagementDialog.show();
+      refresh();
     }
 }
