@@ -1,5 +1,8 @@
 package shopapp.gui.panes;
 
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -20,7 +23,6 @@ import shopapp.gui.dialogs.AddItemDialog;
 import shopapp.model.Item;
 import shopapp.service.ItemService;
 import shopapp.service.WarehouseItemService;
-import java.io.InputStream;
 
 public class CataloguePanel extends WelcomePanel {
   private final ItemService service = new ItemService();
@@ -142,10 +144,17 @@ public class CataloguePanel extends WelcomePanel {
   }
 
   private ImageView createImageView(Item item) {
-    String imagePath = "/images/" + item.getFilename();
-    InputStream inputStream = getClass().getResourceAsStream(imagePath);
-    if (inputStream == null) {
+    // String imagePath = "/images/" + item.getFilename();
+    // InputStream inputStream = getClass().getResourceAsStream(imagePath);
+    // if (inputStream == null) {
+    //   inputStream = getClass().getResourceAsStream("/images/no_photo.jpg");
+    // }
+    // ImageView imageView = new ImageView(new Image(inputStream));
+    InputStream inputStream;
+    if (item.getImage() == null) {
       inputStream = getClass().getResourceAsStream("/images/no_photo.jpg");
+    } else {
+      inputStream = new ByteArrayInputStream(item.getImage());
     }
     ImageView imageView = new ImageView(new Image(inputStream));
     imageView.setFitHeight(150);

@@ -1,14 +1,13 @@
 package shopapp.repository;
 
-import shopapp.model.Item;
-
 import java.util.List;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import shopapp.model.Item;
 
 public class ItemRepository {
 
@@ -82,14 +81,14 @@ public class ItemRepository {
                               "AND i.length = :length " +
                               "AND i.width = :width " +
                               "AND i.height = :height " +
-                              "AND i.filename = :filename", Long.class)
+                              "AND i.image = :image", Long.class)
               .setParameter("name", item.getName())
               .setParameter("price", item.getPrice())
               .setParameter("colour", item.getColour())
               .setParameter("length", item.getLength())
               .setParameter("width", item.getWidth())
               .setParameter("height", item.getHeight())
-              .setParameter("filename", item.getFilename())
+              .setParameter("image", item.getImage())
               .getSingleResult();
 
       return count > 0;

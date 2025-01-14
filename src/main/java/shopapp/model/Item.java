@@ -1,6 +1,15 @@
 package shopapp.model;
 
-import jakarta.persistence.*;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -32,6 +41,12 @@ public class Item {
   @Column(name = "height", nullable = false)
   private Integer height;
 
-  @Column(name = "filename")
-  private String filename;
+  @Column(name = "image", nullable = true, length = 102400)
+  private byte[] image;
+
+  // TODO: Implement test for this method
+  public void setImageFromPath(String imagePath) throws IOException {
+    Path path = Path.of(imagePath);
+    this.image = Files.readAllBytes(path);
+  }
 }
