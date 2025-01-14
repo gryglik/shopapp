@@ -3,19 +3,14 @@ package shopapp.gui.panes;
 import java.time.LocalDate;
 import java.util.List;
 
-
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.layout.AnchorPane;
-import javafx.stage.Stage;
-import lombok.Getter;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import shopapp.model.AssignedTask;
 import shopapp.model.Employee;
 import shopapp.service.AssignedTaskService;
-import shopapp.service.EmployeeService;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 
@@ -24,12 +19,15 @@ public class DailySchedue {
   private LocalDate today;
   private Employee employee;
 
-  public DailySchedue(LocalDate date, Employee emp){
-    today = date;
+  public DailySchedue(Employee emp){
+    today = LocalDate.now();
     employee = emp;
     table.setPlaceholder(new Label("Brak grafiku na ten dzień"));
-
     configureTable();
+  }
+
+  public String getToday(){
+    return today.toString();
   }
 
 
