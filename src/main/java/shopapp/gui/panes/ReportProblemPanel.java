@@ -1,6 +1,9 @@
 package shopapp.gui.panes;
 
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -11,7 +14,7 @@ import shopapp.service.EmailSender;
 
 @Setter
 public class ReportProblemPanel extends WelcomePanel{
-  private String adminMail ="mateusz.wozniak0411@gmail.com";
+  private String adminMail ="michal.gryglicki2.stud@pw.edu.pl";
   public ReportProblemPanel(Stage stage){
     super(stage);
     Label subjectLabel = new Label("Temat:");

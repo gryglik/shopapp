@@ -4,7 +4,21 @@ import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import lombok.Getter;
-import shopapp.gui.panes.*;
+import shopapp.gui.panes.AddToWareHousePanel;
+import shopapp.gui.panes.AssignmentsPanel;
+import shopapp.gui.panes.CataloguePanel;
+import shopapp.gui.panes.DailyTimeTablePanel;
+import shopapp.gui.panes.ManagerAdministrationPanel;
+import shopapp.gui.panes.ManagerAssignTasksPanel;
+import shopapp.gui.panes.MonthlyScheduePanel;
+import shopapp.gui.panes.NewOrderPanel;
+import shopapp.gui.panes.OrderStatusPanel;
+import shopapp.gui.panes.ReportProblemPanel;
+import shopapp.gui.panes.SettingsPanel;
+import shopapp.gui.panes.SidePanel;
+import shopapp.gui.panes.SlidingPanel;
+import shopapp.gui.panes.TopPanel;
+import shopapp.gui.panes.WareHousePanel;
 import shopapp.model.Employee;
 
 public class MainWindow {
@@ -116,6 +130,11 @@ public class MainWindow {
       // ManagerAssignTasksPanel managerAssignTasksPanel = new ManagerAssignTasksPanel(stage);
       OrderStatusPanel orderStatusPanel = new OrderStatusPanel(stage);
       switchPanel(orderStatusPanel.getPane());
+    });
+
+    assignmentsPanel.getAddTaskButton().setOnAction(event -> {
+      ManagerAssignTasksPanel managerAssignTasksPanel = new ManagerAssignTasksPanel(stage);
+      switchPanel(managerAssignTasksPanel.getPane());
     });
   }
 

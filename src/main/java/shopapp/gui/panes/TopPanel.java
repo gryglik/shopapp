@@ -29,7 +29,7 @@ public class TopPanel {
       AnchorPane.setTopAnchor(searchBar, 9.0);
       AnchorPane.setRightAnchor(searchBar, 10.0);
 
-      Label userLabel = new Label(MainWindow.getEmployee().getFirstName() + " " + MainWindow.getEmployee().getLastName() + " 😊");
+      Label userLabel = new Label(MainWindow.getEmployee().getPosition().getName().toUpperCase() + ": " + MainWindow.getEmployee().getFirstName() + " " + MainWindow.getEmployee().getLastName() + " 😊");
       userLabel.getStyleClass().addAll("top-panel-item", "top-panel-user-label");
 
       AnchorPane.setTopAnchor(userLabel, 9.0);

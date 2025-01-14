@@ -1,25 +1,25 @@
 package shopapp.gui.panes;
 
-import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.Separator;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.VBox;
-import javafx.scene.control.Button;
-import javafx.scene.control.Separator;
 import javafx.stage.Stage;
-import javafx.scene.control.Label;
 import lombok.Getter;
 import shopapp.model.Employee;
 
 @Getter
 public class AssignmentsPanel extends WelcomePanel {
+  // TODO: make attributes final
   private GridPane gridPane;
+  private Button addTaskButton;
   private Button newOrderButton;
   private Button checkStateButton;
   private Button warehouseButton;
@@ -103,7 +103,13 @@ public class AssignmentsPanel extends WelcomePanel {
     separator5.getStyleClass().add("separator");
     addItemBox.getChildren().addAll(addItemButton, separator5);
 
-
+    // addTaskButton
+    VBox addTaskBox = new VBox();
+    addTaskButton = new Button("Dodaj zadanie");
+    addTaskButton.getStyleClass().add("assignments-panel-button");
+    Separator separator6 = new Separator();
+    separator6.getStyleClass().add("separator");
+    addTaskBox.getChildren().addAll(addTaskButton, separator6);
 
     VBox calendarBox = new VBox();
     // calendar = new MonthlyCalendar(employee);
@@ -120,8 +126,9 @@ public class AssignmentsPanel extends WelcomePanel {
     gridPane.add(newOrderBox, 0, 0);
     gridPane.add(checkStateBox, 0, 1);
     gridPane.add(warehouseBox, 0, 2);
-    gridPane.add(manageBox, 0, 3);
-    gridPane.add(addItemBox, 0, 4);
+    gridPane.add(addItemBox, 0, 3);
+    gridPane.add(manageBox, 0, 4);
+    gridPane.add(addTaskBox, 0, 5);
     // gridPane.add(calendarLabel, 2, 0);
 
     gridPane.add(calendarBox, 2, 2);
@@ -216,4 +223,3 @@ public class AssignmentsPanel extends WelcomePanel {
 //     pane.getChildren().add(horizontal);
 //   }
 // }
-
