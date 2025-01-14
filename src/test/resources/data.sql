@@ -3,8 +3,9 @@ INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(2, 'Spr
 INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(3, 'Magazynier', 7000, 9000);
 INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(3, 'Obsuga sklepu', 5000, 7000);
 
-INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (1, 'Jan', 'Kowalski', 'jan.kowalski@example.com', '123456789', 2);
-INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Edyta', 'Nowakowska', 'edyta.nowakowska@example.com', '987654321', 1);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Jan', 'Kowalski', 'jan.kowalski@example.com', '123456789', 1);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Edyta', 'Nowakowska', 'edyta.nowakowska@example.com', '987654321', 2);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Anna', 'Malinowska', 'anna.malinowska@example.com', '987654321', 2);
 
 INSERT INTO employee_credentials (employee_credentials_id, username, password, employee_id) VALUES (default, '1', '1', 1);
 
@@ -29,10 +30,10 @@ INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (defaul
 INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 8, 1, 2);
 INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 7, 2, 2);
 
-INSERT INTO tasks (id, task_name) VALUES (default, 'A');
-INSERT INTO tasks (id, task_name) VALUES (default, 'B');
-INSERT INTO tasks (id, task_name) VALUES (default, 'C');
-INSERT INTO tasks (id, task_name) VALUES (default, 'D');
+INSERT INTO tasks (id, name) VALUES (default, 'A');
+INSERT INTO tasks (id, name) VALUES (default, 'B');
+INSERT INTO tasks (id, name) VALUES (default, 'C');
+INSERT INTO tasks (id, name) VALUES (default, 'D');
 
 INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 1, '2025-01-12', 8, 3);
 INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 2, '2025-01-12', 11, 2);

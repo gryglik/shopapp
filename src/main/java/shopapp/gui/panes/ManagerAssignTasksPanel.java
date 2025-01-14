@@ -2,6 +2,7 @@ package shopapp.gui.panes;
 
 import java.time.LocalDate;
 
+import javafx.collections.FXCollections;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -19,80 +20,203 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import javafx.collections.ObservableList;
+import javafx.util.StringConverter;
+
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Observable;
+
 // import lombok.Getter;
+import shopapp.model.Task;
+import shopapp.model.AssignedTask;
+import shopapp.model.Employee;
+import shopapp.service.AssignedTaskService;
+import shopapp.service.EmployeeService;
+import shopapp.service.TaskService;
 
 public class ManagerAssignTasksPanel extends WelcomePanel {
+  private GridPane gridPane;
+  private VBox titleBox;
+  private ChoiceBox<Employee> chooseEmployeeBox;
+  private Label employeeIdLabel;
+  private ChoiceBox<Task> taskType;
+  private Label taskNameLabel;
+  private Label dateLabel;
+  private DatePicker datePicker;
+  private ChoiceBox<Integer> startHourChoiceBox;
+  private Label startHourLabel;
+  private ObservableList<Integer> hours;
+  private Label timeOfTaskLabel;
+  private ChoiceBox<Integer> timeOfTaskChoiceBox;
+  private Button assignNewTaskButton;
+
     public ManagerAssignTasksPanel(Stage stage) {
         super(stage);
         pane.getStyleClass().add("manager-administration-panel");
 
-        GridPane gridPane = new GridPane();
-        gridPane.setPadding(new Insets(10));
-        gridPane.setHgap(30);
-        gridPane.setVgap(10);
+        createGridPane();
+        createTitleBox();
+        createEmployeeBox();
+        employeeIdLabel = new Label("Imię i nazwisko pracownika:");
+        createTaskBox();
+        taskNameLabel = new Label("Nazwa zadania:");
+        dateLabel = new Label("Data:");
+        datePicker = new DatePicker();
+        startHourLabel = new Label("Godzina rozpoczęcia:");
+        createStartHours();
+        createTimeOfTaskBox();
+        timeOfTaskLabel = new Label("Czas trwania:");
+        assignNewTaskButton = new Button("Dodaj");
+        addActionToAssignNewTaskButton();
 
-        // Rozciąganie GridPane w AnchorPane
-        AnchorPane.setTopAnchor(gridPane, 0.0);
-        AnchorPane.setBottomAnchor(gridPane, 0.0);
-        AnchorPane.setLeftAnchor(gridPane, 0.0);
-        AnchorPane.setRightAnchor(gridPane, 0.0);
-
-        // Ustawienie rozciągania kolumn
-        ColumnConstraints col1 = new ColumnConstraints();
-        col1.setPercentWidth(30); // Pierwsza kolumna zajmuje 30% szerokości
-        ColumnConstraints col2 = new ColumnConstraints();
-        col2.setPercentWidth(70);
-        col2.setHgrow(Priority.ALWAYS); // Rozciąganie drugiej kolumny
-        gridPane.getColumnConstraints().addAll(col1, col2);
-
-        // VBox z tytułem
-        VBox titleBox = new VBox(10);
-        Label titleLabel = new Label("Assign Tasks");
-        Separator titleSeparator = new Separator();
-        titleBox.getChildren().addAll(titleLabel, titleSeparator);
-
-        // Elementy formularza
-        Label employeeIdLabel = new Label("ID pracownika:");
-        ChoiceBox<String> choiceBox = new ChoiceBox<>();
-        choiceBox.getItems().addAll("Opcja 1", "Opcja 2", "Opcja 3");
-
-        Label taskNameLabel = new Label("Nazwa zadania:");
-        ChoiceBox<String> taskType = new ChoiceBox<>();
-        taskType.getItems().addAll("clean", "first floor", "delivery");
-
-        Label dateLabel = new Label("Data:");
-        DatePicker datePicker = new DatePicker();
-        // Button confirmButton = new Button("Zatwierdź datę");
-        // LocalDate selectedDate = datePicker.getValue();
-
-        Label startHourLabel = new Label("Godzina:");
-        ChoiceBox<String> startHourChoiceBox = new ChoiceBox<>();
-        startHourChoiceBox.getItems().addAll("6:00", "7:00", "8:00");
-
-        Label timeOfTaskLabel = new Label("Czas trwania:");
-        ChoiceBox<String> timeOfTaskChoiceBox = new ChoiceBox<>();
-        timeOfTaskChoiceBox.getItems().addAll("1h", "2h", "3h", "4h", "5h");
-
-
-        Button assignButton = new Button("Dodaj");
-        gridPane.setHalignment(assignButton, HPos.LEFT);
-
-        // // Dodanie elementów do GridPane
-        gridPane.add(titleBox, 0, 0, 2, 1);
-        gridPane.add(employeeIdLabel, 0, 1);
-        gridPane.add(choiceBox, 1, 1);
-        gridPane.add(taskNameLabel, 0, 2);
-        gridPane.add(taskType, 1, 2);
-        gridPane.add(dateLabel, 0, 3);
-        gridPane.add(datePicker, 1, 3);
-        // gridPane.add(confirmButton, 1, 5);
-        gridPane.add(startHourLabel, 0, 4);
-        gridPane.add(startHourChoiceBox, 1, 4);
-        gridPane.add(timeOfTaskLabel, 0, 5);
-        gridPane.add(timeOfTaskChoiceBox, 1, 5);
-
-        gridPane.add(assignButton, 1, 7);
-
+        addAllElementsToGridPane();
         pane.getChildren().add(gridPane);
 }
+
+    private void createGridPane(){
+      gridPane = new GridPane();
+      gridPane.setPadding(new Insets(10));
+      gridPane.setHgap(30);
+      gridPane.setVgap(10);
+
+      // Rozciąganie GridPane w AnchorPane
+      AnchorPane.setTopAnchor(gridPane, 0.0);
+      AnchorPane.setBottomAnchor(gridPane, 0.0);
+      AnchorPane.setLeftAnchor(gridPane, 0.0);
+      AnchorPane.setRightAnchor(gridPane, 0.0);
+
+      // Ustawienie rozciągania kolumn
+      ColumnConstraints col1 = new ColumnConstraints();
+      col1.setPercentWidth(30); // Pierwsza kolumna zajmuje 30% szerokości
+      ColumnConstraints col2 = new ColumnConstraints();
+      col2.setPercentWidth(70);
+      col2.setHgrow(Priority.ALWAYS); // Rozciąganie drugiej kolumny
+      gridPane.getColumnConstraints().addAll(col1, col2);
+    }
+
+  public void createTitleBox(){
+    titleBox = new VBox(10);
+    Label titleLabel = new Label("Assign Tasks");
+    Separator titleSeparator = new Separator();
+    titleBox.getChildren().addAll(titleLabel, titleSeparator);
+  }
+
+  public void createEmployeeBox(){
+    EmployeeService emplRep = new EmployeeService();
+    ObservableList<Employee> employees = FXCollections.observableArrayList(emplRep.getAllEmployees());
+    chooseEmployeeBox = new ChoiceBox<>(employees);
+  }
+
+  private void createTaskBox(){
+    TaskService taskService = new TaskService();
+    ObservableList<Task> tasks = FXCollections.observableArrayList(taskService.getAllTasks());
+    taskType = new ChoiceBox<>(tasks);
+  }
+
+  private void createStartHours(){
+    startHourChoiceBox = new ChoiceBox<>();
+    hours = FXCollections.observableArrayList();
+        for (int i = 6; i < 21; i++) {
+            hours.add(i);
+          }
+          startHourChoiceBox.setItems(hours);
+
+        startHourChoiceBox.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(Integer hour) {
+              if (hour == null){
+                return "";
+              }
+                return hour + ":00";
+            }
+
+            @Override
+            public Integer fromString(String string) {
+                return Integer.parseInt(string.replace(":00", ""));
+            }
+        });
+  }
+
+  private void createTimeOfTaskBox(){
+    timeOfTaskChoiceBox = new ChoiceBox<>();
+
+        startHourChoiceBox.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+          if (newVal != null) {
+            Integer selectedHour2 = startHourChoiceBox.getValue();
+            timeOfTaskChoiceBox.getItems().clear();
+            for (int i = 1; i < 11; i++) {
+              if (i + selectedHour2 < 22) {
+                timeOfTaskChoiceBox.getItems().add(i);
+              }
+            }
+          }
+        });
+
+        timeOfTaskChoiceBox.setConverter(new StringConverter<>() {
+          @Override
+          public String toString(Integer hour) {
+            if (hour == null){
+              return "";
+            }
+              return hour + "h";
+          }
+
+          @Override
+          public Integer fromString(String string) {
+              return Integer.parseInt(string.replace("h", ""));
+          }
+      });
+  }
+
+  private void addActionToAssignNewTaskButton(){
+    assignNewTaskButton.setOnAction(event -> {
+      Employee selectedEmployee = chooseEmployeeBox.getValue();
+      Task selectedTask = taskType.getValue();
+      LocalDate selectedDateStart = datePicker.getValue();
+      Integer selectedStartHour = startHourChoiceBox.getValue();
+      Integer selectedHours = timeOfTaskChoiceBox.getValue();
+      AssignedTask newAssignedTask = new AssignedTask(null, selectedEmployee, selectedTask, selectedDateStart, selectedStartHour, selectedHours);
+
+      AssignedTaskService assignedTaskService = new AssignedTaskService();
+      assignedTaskService.create(newAssignedTask);
+    });
+  }
+
+  private void addAllElementsToGridPane(){
+
+      gridPane.add(titleBox, 0, 0, 2, 1);
+      GridPane.setHgrow(titleBox, Priority.ALWAYS);  // Rozciąganie w poziomie
+
+      gridPane.add(employeeIdLabel, 0, 1);
+      gridPane.add(chooseEmployeeBox, 1, 1);
+      chooseEmployeeBox.setPrefWidth(400);
+      // GridPane.setHalignment(chooseEmployeeBox, HPos.LEFT);
+      // GridPane.setHgrow(chooseEmployeeBox, Priority.ALWAYS);  // Rozciąganie w poziomie
+
+      gridPane.add(taskNameLabel, 0, 2);
+      gridPane.add(taskType, 1, 2);
+      taskType.setPrefWidth(400);
+      // GridPane.setHgrow(taskType, Priority.ALWAYS);  // Rozciąganie w poziomie
+
+      gridPane.add(dateLabel, 0, 3);
+      gridPane.add(datePicker, 1, 3);
+      datePicker.setPrefWidth(400);
+      // GridPane.setHgrow(datePicker, Priority.ALWAYS);  // Rozciąganie w poziomie
+
+      gridPane.add(startHourLabel, 0, 4);
+      gridPane.add(startHourChoiceBox, 1, 4);
+      startHourChoiceBox.setPrefWidth(400);
+      // GridPane.setHgrow(startHourChoiceBox, Priority.ALWAYS);  // Rozciąganie w poziomie
+
+      gridPane.add(timeOfTaskLabel, 0, 5);
+      gridPane.add(timeOfTaskChoiceBox, 1, 5);
+      timeOfTaskChoiceBox.setPrefWidth(400);
+      // GridPane.setHgrow(timeOfTaskChoiceBox, Priority.ALWAYS);  // Rozciąganie w poziomie
+
+      gridPane.add(assignNewTaskButton, 1, 7);
+      gridPane.setPrefWidth(400);
+      // GridPane.setHgrow(assignNewTaskButton, Priority.ALWAYS);  // Rozciąganie w poziomie
+  }
 }

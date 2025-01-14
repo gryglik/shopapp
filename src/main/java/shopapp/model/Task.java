@@ -14,7 +14,11 @@ public class Task{
   @Column(name = "id")
   private Integer id;
 
-  @Column(name = "task_name", nullable = false)
-  private String taskName;
+  @Column(name = "name", nullable = false)
+  private String name;
 
+  @Override
+  public String toString() {
+    return name;
+  }
 }

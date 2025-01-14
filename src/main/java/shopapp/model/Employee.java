@@ -34,4 +34,8 @@ public class Employee {
 
   // @OneToMany(mappedBy = "employee")
   // private List<AssignedTask> assignedTasks;
+  @Override
+  public String toString() {
+    return firstName + " " + lastName;
+  }
 }
