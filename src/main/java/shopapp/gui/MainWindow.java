@@ -24,7 +24,8 @@ public class MainWindow {
     Scene scene = new Scene(root, 800, 600);
     scene.getStylesheets().addAll(
         getClass().getResource("/stylesheets/MainStyle.css").toExternalForm(),
-        getClass().getResource("/stylesheets/MainWindowStyle.css").toExternalForm()
+        getClass().getResource("/stylesheets/MainWindowStyle.css").toExternalForm(),
+        getClass().getResource("/stylesheets/UniqueLayoutStyle.css").toExternalForm()
     );
 
     stage.setScene(scene);
