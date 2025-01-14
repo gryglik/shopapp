@@ -12,7 +12,7 @@ import lombok.Getter;
 @Getter
 public class SlidingPanel {
   private final AnchorPane pane;
-  private final Button assignmentsButton;
+  // private final Button assignmentsButton;
   private final Button timeTableButton;
   private final Button catalogueButton;
   private final Button problemButton;
@@ -33,13 +33,13 @@ public class SlidingPanel {
     content.setAlignment(Pos.TOP_LEFT);
 
     // content-buttons
-    assignmentsButton = new Button("Mój pulpit");
-    assignmentsButton.getStyleClass().add("side-panel-button");
-    content.getChildren().add(assignmentsButton);
+    // assignmentsButton = new Button("Mój pulpit");
+    // assignmentsButton.getStyleClass().add("side-panel-button");
+    // content.getChildren().add(assignmentsButton);
 
-    Separator separator1 = new Separator();
-    separator1.getStyleClass().add("separator");
-    content.getChildren().add(separator1);
+    // Separator separator1 = new Separator();
+    // separator1.getStyleClass().add("separator");
+    // content.getChildren().add(separator1);
 
     timeTableButton = new Button("Grafik");
     timeTableButton.getStyleClass().add("side-panel-button");

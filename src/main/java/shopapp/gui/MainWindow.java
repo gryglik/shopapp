@@ -43,23 +43,22 @@ public class MainWindow {
     root.getChildren().addAll(topPanel.getPane(), slidingPanel.getPane(), sidePanel.getPane());
 
     // Dynamic Panels
-    StartPanel startPanel = new StartPanel(stage);
-    root.getChildren().add(0, startPanel.getPane());
 
     AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage, employee);
     DailyTimeTablePanel dailyTimeTable = new DailyTimeTablePanel(stage, employee);
     MonthlyScheduePanel monthlySchedule = new MonthlyScheduePanel(stage, employee);
+    root.getChildren().add(0, assignmentsPanel.getPane());
 
-    setupSidePanelActions(sidePanel, slidingPanel, startPanel);
+    setupSidePanelActions(sidePanel, slidingPanel, assignmentsPanel);
     setupSlidingPanelActions(slidingPanel, dailyTimeTable, assignmentsPanel, monthlySchedule);
     setupAssignmentsPanelActions(assignmentsPanel);
     setupTopPanelActions(topPanel, dailyTimeTable, monthlySchedule);
   }
 
-  private void setupSidePanelActions(SidePanel sidePanel, SlidingPanel slidingPanel, StartPanel startPanel) {
+  private void setupSidePanelActions(SidePanel sidePanel, SlidingPanel slidingPanel, AssignmentsPanel assignmentsPanel) {
     sidePanel.getMenuButton().setOnAction(event -> slidingPanel.movePane());
 
-    sidePanel.getHomeButton().setOnAction(event -> switchPanel(startPanel.getPane()));
+    sidePanel.getHomeButton().setOnAction(event -> switchPanel(assignmentsPanel.getPane()));
 
     sidePanel.getSettingsButton().setOnAction(event -> {
       SettingsPanel settingsPanel = new SettingsPanel(stage);
@@ -86,10 +85,10 @@ public class MainWindow {
       slidingPanel.movePane();
     });
 
-    slidingPanel.getAssignmentsButton().setOnAction(event -> {
-      switchPanel(assignmentsPanel.getPane());
-      slidingPanel.movePane();
-    });
+    // slidingPanel.getAssignmentsButton().setOnAction(event -> {
+    //   switchPanel(assignmentsPanel.getPane());
+    //   slidingPanel.movePane();
+    // });
   }
 
   private void setupAssignmentsPanelActions(AssignmentsPanel assignmentsPanel) {
