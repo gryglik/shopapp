@@ -72,4 +72,22 @@ public class WarehouseItemRepository {
       em.close();
     }
   }
+
+  public void delete(WarehouseItem item) {
+    EntityManager em = DatabaseManager.getEmf().createEntityManager();
+    try {
+        em.getTransaction().begin();
+        WarehouseItem managedItem = em.merge(item);
+        em.remove(managedItem);
+        em.getTransaction().commit();
+    } catch (Exception e) {
+        if (em.getTransaction().isActive()) {
+            em.getTransaction().rollback();
+        }
+        throw new RuntimeException("Failed to delete item: " + item, e);
+    } finally {
+        em.close();
+    }
+}
+
 }

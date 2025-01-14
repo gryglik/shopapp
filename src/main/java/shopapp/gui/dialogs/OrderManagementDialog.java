@@ -1,5 +1,7 @@
 package shopapp.gui.dialogs;
 
+import java.util.List;
+
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -11,9 +13,13 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import shopapp.gui.views.OrderItemsTableView;
 import shopapp.model.OrderItem;
+import shopapp.model.Warehouse;
+import shopapp.model.WarehouseItem;
 import shopapp.model.Order.OrderStatus;
 import shopapp.service.OrderItemService;
 import shopapp.service.OrderService;
+import shopapp.service.WarehouseItemService;
+import shopapp.service.WarehouseService;
 import shopapp.model.Order;
 
 public class OrderManagementDialog {
@@ -23,6 +29,8 @@ public class OrderManagementDialog {
     private Label infoLabel;
     private final OrderItemService orderItemService;
     private final OrderService orderService;
+    private final WarehouseItemService warehouseItemService;
+    private final WarehouseService warehouseService;
 
     public OrderManagementDialog(Order order) {
       dialogStage = new Stage();
@@ -33,6 +41,8 @@ public class OrderManagementDialog {
       orderItemsTableView = new OrderItemsTableView();
       orderItemService = new OrderItemService();
       orderService = new OrderService();
+      warehouseItemService = new WarehouseItemService();
+      warehouseService = new WarehouseService();
 
       for (OrderItem orderItem: orderItemService.getOrderItemsByOrder(order)){
         orderItemsTableView.getItems().add(orderItem);
@@ -76,8 +86,21 @@ public class OrderManagementDialog {
     }
 
     private void handleProcessOrder(Order order) {
-      if (order.getStatus().equals(OrderStatus.PROCESSING)){
+      List<OrderItem> orderItemList = orderItemService.getOrderItemsByOrder(order);
+      if (order.getStatus().equals(OrderStatus.PROCESSING) && verifyItemQuantity(orderItemList)){
         order.setStatus(OrderStatus.COMPLETED);
+        Warehouse warehouse = warehouseService.getWarehouseById(1);
+        for (OrderItem orderItem: orderItemList){
+          WarehouseItem warehouseItem = warehouseItemService.findByItemAndWarehouse(orderItem.getItem(), warehouse);
+          int quantity = warehouseItem.getQuantity() - orderItem.getQuantity();
+          if (quantity > 0){
+            warehouseItem.setQuantity(quantity);
+            warehouseItemService.update(warehouseItem);
+          }
+          else{
+            warehouseItemService.delete(warehouseItem);
+          }
+        }
         orderService.update(order);
         infoLabel.setText("Obsłużono zamówienie");
         infoLabel.setTextFill(Color.GREEN);
@@ -97,6 +120,15 @@ public class OrderManagementDialog {
         infoLabel.setText("Nie można obsłużyć zamówienia");
         infoLabel.setTextFill(Color.BLACK);
       }
+    }
+
+    private boolean verifyItemQuantity(List<OrderItem> orderItemList){
+      for(OrderItem orderItem: orderItemList){
+        if(warehouseItemService.getAmountOfItemInWarehouse(orderItem.getItem(), 1) < orderItem.getQuantity()){
+          return false;
+        }
+      }
+      return true;
     }
 
     public void show() {

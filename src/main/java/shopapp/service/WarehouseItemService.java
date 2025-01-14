@@ -53,4 +53,16 @@ public class WarehouseItemService {
     if (warehouseItem == null) return 0;
     return warehouseItem.getQuantity();
   }
+
+  public void update(WarehouseItem item) {
+    wItemRepository.update(item);
+  }
+
+  public WarehouseItem findByItemAndWarehouse(Item item, Warehouse warehouse){
+    return wItemRepository.findByItemAndWarehouse(item, warehouse);
+  }
+
+  public void delete(WarehouseItem item){
+    wItemRepository.delete(item);
+  }
 }
