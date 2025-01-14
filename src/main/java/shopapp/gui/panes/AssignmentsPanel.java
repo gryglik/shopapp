@@ -25,7 +25,8 @@ public class AssignmentsPanel extends WelcomePanel {
   private Button warehouseButton;
   private Button manageButton;
   private Button addItemButton;
-  private MonthlyCalendar calendar;
+  // private MonthlyCalendar calendar;
+  private BasicCalendar calendar;
 
 
   public AssignmentsPanel(Stage stage, Employee employee) {
@@ -44,9 +45,9 @@ public class AssignmentsPanel extends WelcomePanel {
     col1.setPercentWidth(40);
     col1.setHgrow(Priority.ALWAYS);
     ColumnConstraints col2 = new ColumnConstraints();
-    col2.setPercentWidth(20);
+    col2.setPercentWidth(15);
     ColumnConstraints col3 = new ColumnConstraints();
-    col3.setPercentWidth(40);
+    col3.setPercentWidth(45);
     gridPane.getColumnConstraints().addAll(col1, col2, col3);
 
     for (int i = 0; i < 5; i++) {
@@ -105,7 +106,8 @@ public class AssignmentsPanel extends WelcomePanel {
 
 
     VBox calendarBox = new VBox();
-    calendar = new MonthlyCalendar(employee);
+    // calendar = new MonthlyCalendar(employee);
+    calendar = new BasicCalendar();
     VBox innerCalendarBox = new VBox();
     Label calendarLabel = new Label(calendar.getMonthAndYearText());
     innerCalendarBox.getChildren().add(calendar.calendarGrid);
