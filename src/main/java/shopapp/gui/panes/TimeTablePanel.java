@@ -19,7 +19,7 @@ import shopapp.model.Employee;
 
 @Getter
 public class TimeTablePanel extends WelcomePanel {
-    protected LocalDate today;
+    // protected LocalDate today;
     protected Employee employee;
 
     protected Label titleLabel;
