@@ -1,5 +1,6 @@
 package shopapp.repository;
 
+import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
@@ -18,5 +19,13 @@ public class EmployeeRepositoryTest {
 
     Employee fetchedEmployee = employeeRepository.findById(1);
     assertEquals("kowalski.jan@example.com", fetchedEmployee.getEmail());
+  }
+
+  @Test
+  public void findAllBasic() {
+    EmployeeRepository employeeRepository = new EmployeeRepository();
+    List<Employee> employees = employeeRepository.findAll();
+    assertEquals(2, employees.size());
+    assertEquals(employees.get(0).getFirstName(), "Jan");
   }
 }

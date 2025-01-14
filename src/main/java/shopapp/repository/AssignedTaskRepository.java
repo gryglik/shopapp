@@ -69,6 +69,22 @@ public class AssignedTaskRepository {
     return assignedTask;
 }
 
+ public void create(AssignedTask assignedTask) {
+    EntityManager em = DatabaseManager.getEmf().createEntityManager();
+
+    try {
+      em.getTransaction().begin();
+      em.persist(assignedTask);
+      em.getTransaction().commit();
+    } catch (Exception e) {
+      if (em.getTransaction().isActive()) {
+        em.getTransaction().rollback();
+      }
+      throw new RuntimeException("Failed to create assigned task: " + assignedTask, e);
+    } finally {
+      em.close();
+    }
+  }
 
 
 }

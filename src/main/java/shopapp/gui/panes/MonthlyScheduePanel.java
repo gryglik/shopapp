@@ -116,11 +116,10 @@ public class MonthlyScheduePanel extends TimeTablePanel {
     LocalDate firstDayOfMonth = date.withDayOfMonth(1);
 
     // ustawianie dni pracujących
-    // String todayDate = date.toString();
     AssignedTaskService assignedTaskService = new AssignedTaskService();
     List<AssignedTask> assignedTask = assignedTaskService.getAssignedTasksByEmployeeAndMonth(employee, date);
 
-    int row = 1; // Pierwszy wiersz na dni miesiąca
+    int row = 1;
     int col = firstDayOfMonth.getDayOfWeek().getValue()- 1 % 7 ; // Dzień tygodnia (0 = Poniedziałek)
     for (int day = 1; day <= daysInMonth; day++) {
         Label dayLabel = new Label(String.valueOf(day));
@@ -148,7 +147,7 @@ public class MonthlyScheduePanel extends TimeTablePanel {
         calendarGrid.add(dayLabel, col, row);
 
         col++;
-        if (col == 7) { // Nowy wiersz po 7 dniach
+        if (col == 7) {
             col = 0;
             row++;
         }
