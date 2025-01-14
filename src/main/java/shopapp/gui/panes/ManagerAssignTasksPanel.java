@@ -30,7 +30,9 @@ import java.util.Observable;
 
 // import lombok.Getter;
 import shopapp.model.Task;
+import shopapp.model.AssignedTask;
 import shopapp.model.Employee;
+import shopapp.service.AssignedTaskService;
 import shopapp.service.EmployeeService;
 import shopapp.service.TaskService;
 
@@ -144,11 +146,15 @@ public class ManagerAssignTasksPanel extends WelcomePanel {
 
         Button assignNewTaskButton = new Button("Dodaj");
         assignNewTaskButton.setOnAction(event -> {
-          Employee newEmployee = chooseEmployeeBox.getValue();
-          Task newTask = taskType.getValue();
-          LocalDate newDateStart = datePicker.getValue();
-          Integer selectedHour = Integer.valueOf(startHourChoiceBox.getValue());
-          Integer selectedTime = Integer.valueOf(timeOfTaskChoiceBox.getValue());
+          Employee selectedEmployee = chooseEmployeeBox.getValue();
+          Task selectedTask = taskType.getValue();
+          LocalDate selectedDateStart = datePicker.getValue();
+          Integer selectedStartHour = startHourChoiceBox.getValue();
+          Integer selectedHours = timeOfTaskChoiceBox.getValue();
+          AssignedTask newAssignedTask = new AssignedTask(null, selectedEmployee, selectedTask, selectedDateStart, selectedStartHour, selectedHours);
+
+          AssignedTaskService assignedTaskService = new AssignedTaskService();
+          assignedTaskService.create(newAssignedTask);
         });
 
         // gridPane.setHalignment(createButton, HPos.LEFT);
