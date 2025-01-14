@@ -20,7 +20,8 @@ public class WareHousePanel extends WelcomePanel{
     super(stage);
 
     final TableView<WarehouseItem> table = new TableView<>();
-    final Label label = new Label("Magazyn");
+    final Label title = new Label("Magazyn");
+    title.getStyleClass().add("title");
 
     TableColumn<WarehouseItem, String> nameCol = new TableColumn<>("Nazwa");
     nameCol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getItem().getName()));
@@ -52,11 +53,8 @@ public class WareHousePanel extends WelcomePanel{
     table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
     table.getColumns().addAll(Arrays.asList(nameCol, priceCol, colourCol, lengthCol, widthCol, heightCol, quantityCol));
 
-    VBox vbox = new VBox(10);
-
-    vbox.setSpacing(5);
-    vbox.setPadding(new Insets(10, 0, 0, 10));
-    vbox.getChildren().addAll(label, table);
+    VBox vbox = new VBox(title, table);
+    vbox.getStyleClass().add("vbox");
 
     pane.getChildren().add(vbox);
   }

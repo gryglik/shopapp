@@ -26,7 +26,7 @@ import shopapp.service.WarehouseItemService;
 
 public class CataloguePanel extends WelcomePanel {
   private final ItemService service = new ItemService();
-  private VBox itemsBox = new VBox(10);
+  private VBox itemsBox = new VBox();
   private final WarehouseItemService wItemService = new WarehouseItemService();
 
   public CataloguePanel(Stage stage, String query) {
@@ -37,7 +37,17 @@ public class CataloguePanel extends WelcomePanel {
 
     populateItemsBox(filteredItems);
 
-    ScrollPane scrollPane = new ScrollPane(itemsBox);
+    ScrollPane scrollPane = new ScrollPane();
+    scrollPane.setContent(itemsBox);
+    scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
+    scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+    scrollPane.setMaxWidth(Double.MAX_VALUE);
+    scrollPane.setFitToWidth(true);
+    scrollPane.getStyleClass().add("my-scrollpane-class");
+
+    itemsBox.setMaxWidth(Double.MAX_VALUE);
+    VBox.setVgrow(itemsBox, javafx.scene.layout.Priority.ALWAYS);
+
     Button addItemButton = createAddItemButton(stage);
     HBox dualPane = createDualPane(scrollPane, addItemButton);
 
@@ -57,6 +67,7 @@ public class CataloguePanel extends WelcomePanel {
 
   private void populateItemsBox(FilteredList<Item> items) {
     itemsBox.getChildren().clear();
+    itemsBox.setStyle("-fx-spacing: 15");
     for (Item item : items) {
       HBox itemBlock = createItemBlock(item);
       HBox.setHgrow(itemBlock, Priority.ALWAYS);
@@ -77,8 +88,9 @@ public class CataloguePanel extends WelcomePanel {
   }
 
   private HBox createDualPane(ScrollPane scrollPane, Button addItemButton) {
-    HBox dualPane = new HBox(10);
-    dualPane.getChildren().addAll(scrollPane, addItemButton);
+    HBox dualPane = new HBox();
+    dualPane.getStyleClass().add("hbox");
+    dualPane.getChildren().addAll(scrollPane, new VBox(addItemButton));
     dualPane.widthProperty().addListener((obs, oldWidth, newWidth) -> {
       double totalWidth = newWidth.doubleValue();
       scrollPane.setPrefWidth(totalWidth * 0.7);
@@ -88,21 +100,22 @@ public class CataloguePanel extends WelcomePanel {
   }
 
   private VBox createMainLayout(HBox dualPane) {
-    VBox mainLayout = new VBox(15);
-    mainLayout.setPadding(new Insets(15));
-    mainLayout.prefWidthProperty().bind(pane.widthProperty());
-    mainLayout.prefHeightProperty().bind(pane.heightProperty());
+    VBox vbox = new VBox();
+    vbox.getStyleClass().add("vbox");
+    vbox.prefWidthProperty().bind(pane.widthProperty());
+    vbox.prefHeightProperty().bind(pane.heightProperty());
 
     Label titleLabel = new Label("Katalog");
-    titleLabel.getStyleClass().add("label-bold");
+    titleLabel.getStyleClass().add("title");
 
-    mainLayout.getChildren().addAll(titleLabel, dualPane);
-    return mainLayout;
+    vbox.getChildren().addAll(titleLabel, dualPane);
+    return vbox;
   }
 
   private HBox createItemBlock(Item item) {
     ImageView imageView = createImageView(item);
     VBox details = createItemDetails(item);
+    details.getStyleClass().add("vbox");
 
     HBox itemContainer = new HBox(imageView, details);
     itemContainer.getStyleClass().add("item-container");
@@ -110,28 +123,28 @@ public class CataloguePanel extends WelcomePanel {
     VBox infoBox = createInfoBox(item);
     infoBox.setVisible(false);
 
+    HBox.setHgrow(itemContainer, Priority.ALWAYS);
     StackPane containerWithOverlay = new StackPane(itemContainer, infoBox);
+    StackPane.setMargin(itemContainer, new Insets(0));
     StackPane.setAlignment(infoBox, Pos.CENTER);
 
     containerWithOverlay.setOnMouseEntered(event -> infoBox.setVisible(true));
     containerWithOverlay.setOnMouseExited(event -> infoBox.setVisible(false));
 
-    return new HBox(containerWithOverlay);
+    HBox block = new HBox(containerWithOverlay);
+    block.getStyleClass().add("hbox");
+    HBox.setHgrow(containerWithOverlay, Priority.ALWAYS);
+
+    return block;
   }
 
   private VBox createInfoBox(Item item) {
-    VBox infoBox = new VBox(5);
+    VBox infoBox = new VBox();
+    infoBox.getStyleClass().add("info-box");
     infoBox.getChildren().addAll(
         createStyledText("Ilość sztuk"),
         createStyledText("Sklep: " + wItemService.getAmountOfItemInWarehouse(item, 2)),
         createStyledText("Magazyn: " + wItemService.getAmountOfItemInWarehouse(item, 1))
-    );
-    infoBox.setStyle(
-        "-fx-background-color: rgba(0, 0, 0, 0.6); " +
-            "-fx-padding: 10; " +
-            "-fx-border-radius: 5; " +
-            "-fx-background-radius: 5; " +
-            "-fx-border-color: white; -fx-border-width: 1;"
     );
     infoBox.setMouseTransparent(true);
     return infoBox;
@@ -163,7 +176,8 @@ public class CataloguePanel extends WelcomePanel {
   }
 
   private VBox createItemDetails(Item item) {
-    VBox details = new VBox(5);
+    VBox details = new VBox();
+    details.getStyleClass().add("vbox");
     details.getChildren().addAll(
         new Text("Nazwa: " + item.getName()),
         new Text("Cena: " + item.getPrice() + " PLN"),

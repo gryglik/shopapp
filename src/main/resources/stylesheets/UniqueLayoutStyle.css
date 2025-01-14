@@ -1,0 +1,30 @@
+#my-table .table-column {
+    -fx-alignment: CENTER-RIGHT;
+}
+
+.item-container {
+    -fx-alignment: center;
+    -fx-padding: 10;
+    -fx-spacing: 10;
+    -fx-background-color: rgb(218, 240, 246);
+    -fx-pref-width: 100%;
+    -fx-max-width: Infinity;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.info-box {
+    -fx-background-color: rgba(0, 0, 0, 0.6);
+    -fx-padding: 10;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-border-color: white;
+    -fx-border-width: 1;
+}
+
+.my-scrollpane-class {
+    -fx-background-color: white;
+    -fx-border-radius: 10px;
+    -fx-border-width: 2px;
+    -fx-border-color: white;
+}
