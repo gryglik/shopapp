@@ -1,7 +1,9 @@
 package shopapp.model;
 
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data @AllArgsConstructor @NoArgsConstructor
 @Entity @Table(name = "warehouse_items")
@@ -12,7 +14,7 @@ public class WarehouseItem {
   private Integer id;
 
   @Column(name = "quantity", nullable = false)
-  private int quantity;
+  private Integer quantity;
 
   @ManyToOne
   @JoinColumn(name = "item_id", nullable = false)

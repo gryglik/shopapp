@@ -32,6 +32,4 @@ public class AssignedTask {
 
   @Column(name = "hours", nullable = false)
   private Integer hours;
-
-
 }

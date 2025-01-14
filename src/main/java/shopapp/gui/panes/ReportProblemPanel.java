@@ -38,7 +38,7 @@ public class ReportProblemPanel extends WelcomePanel{
 
       if (subject.isEmpty() || message.isEmpty()) {
           statusLabel.setText("Uzupełnij wszystkie pola przed wysłaniem.");
-          statusLabel.setTextFill(Color.RED);;
+          statusLabel.setTextFill(Color.RED);
       } else {
         try {
           subject = MainWindow.getEmployee().getFirstName() + " " + MainWindow.getEmployee().getLastName() + ": " + subject;
@@ -50,7 +50,7 @@ public class ReportProblemPanel extends WelcomePanel{
         } catch (Exception ex) {
           ex.printStackTrace();
           statusLabel.setText("Błąd podczas wysyłania zgłoszenia.");
-          statusLabel.setTextFill(Color.RED);;
+          statusLabel.setTextFill(Color.RED);
         }
       }
     });

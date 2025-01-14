@@ -5,8 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
-import shopapp.model.*;
 import org.junit.jupiter.api.Test;
+
+import shopapp.model.Delivery;
+import shopapp.model.Employee;
+import shopapp.model.Order;
 
 public class OrderRepositoryTest {
 
@@ -49,10 +52,15 @@ public class OrderRepositoryTest {
   public void createBasic() {
     OrderRepository orderRepository = new OrderRepository();
     EmployeeCredentialsRepository employeeCredentialsRepository = new EmployeeCredentialsRepository();
+    DeliveryRepository deliveryRepository = new DeliveryRepository();
+    AddressRepository addressRepository = new AddressRepository();
 
     Employee employee = employeeCredentialsRepository.findByUsername("1").getEmployee();
 
-    Order order = new Order(null, null, employee);
+    Delivery delivery = new Delivery(null, Delivery.DeliveryType.COURIER, addressRepository.findById(1));
+    deliveryRepository.create(delivery);
+
+    Order order = new Order(null, null, employee, delivery);
     orderRepository.create(order);
 
     List<Order> orders = orderRepository.findAll();
@@ -67,7 +75,7 @@ public class OrderRepositoryTest {
     EmployeeCredentialsRepository employeeCredentialsRepository = new EmployeeCredentialsRepository();
 
     Employee employee = employeeCredentialsRepository.findByUsername("1").getEmployee();
-    Order order = new Order(null, null, employee);
+    Order order = new Order(null, null, employee, null);
     orderRepository.create(order);
 
     order.setStatus(Order.OrderStatus.PROCESSING);
@@ -84,7 +92,7 @@ public class OrderRepositoryTest {
     EmployeeCredentialsRepository employeeCredentialsRepository = new EmployeeCredentialsRepository();
 
     Employee employee = employeeCredentialsRepository.findByUsername("1").getEmployee();
-    Order order = new Order(999, null, employee);
+    Order order = new Order(999, null, employee, null);
 
     assertThrows(Exception.class, () -> orderRepository.update(order));
   }

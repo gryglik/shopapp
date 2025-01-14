@@ -1,14 +1,14 @@
 package shopapp.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 
 import shopapp.model.Employee;
 import shopapp.model.Order;
 import shopapp.model.OrderItem;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import java.util.List;
 
 
 public class OrderItemServiceTest {
@@ -21,7 +21,7 @@ public class OrderItemServiceTest {
 
     Employee employee = employeeService.authenticate("1", "1");
 
-    Order order = new Order(null, null, employee);
+    Order order = new Order(null, null, employee, null);
     orderService.create(order);
 
     OrderItem item1 = new OrderItem(null, 2, itemService.getItemByID(1), order);
@@ -32,5 +32,27 @@ public class OrderItemServiceTest {
 
     List<OrderItem> orderItems = orderItemService.getOrderItemsByOrder(order);
     assertEquals(orderItems.size(), 2);
+  }
+
+  @Test
+  public void getTotalPriceBasic() {
+    EmployeeService employeeService = new EmployeeService();
+    OrderService orderService = new OrderService();
+    OrderItemService orderItemService = new OrderItemService();
+    ItemService itemService = new ItemService();
+
+    Employee employee = employeeService.authenticate("1", "1");
+
+    Order order = new Order(null, null, employee, null);
+    orderService.create(order);
+
+    OrderItem item1 = new OrderItem(null, 2, itemService.getItemByID(1), order);
+    OrderItem item2 = new OrderItem(null, 3, itemService.getItemByID(2), order);
+
+    orderItemService.create(item1);
+    orderItemService.create(item2);
+
+    Float totalPrice = orderItemService.getTotalPrice(order);
+    assertEquals(totalPrice, 2 * itemService.getItemByID(1).getPrice() + 3 * itemService.getItemByID(2).getPrice());
   }
 }

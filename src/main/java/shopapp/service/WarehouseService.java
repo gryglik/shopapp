@@ -1,5 +1,7 @@
 package shopapp.service;
 
+import java.util.List;
+
 import shopapp.model.Warehouse;
 import shopapp.repository.WarehouseRepository;
 
@@ -13,5 +15,9 @@ public class WarehouseService {
 
     public Warehouse getWarehouseById(int id) {
         return warehouseRepository.getWarehouseById(id);
+    }
+
+    public List<Warehouse> getAllWarehouses() {
+        return warehouseRepository.findAll();
     }
 }

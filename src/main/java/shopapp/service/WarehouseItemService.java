@@ -25,14 +25,14 @@ public class WarehouseItemService {
     }
     ItemRepository itemRepository = new ItemRepository();
     Item item = itemRepository.findById(itemId);
+    WarehouseService warehouseService = new WarehouseService();
+    Warehouse warehouse = warehouseService.getWarehouseById(warehouseId);
 
     if (item == null) throw new IllegalArgumentException("Produkt o id " + itemId + " nie istnieje.");
 
-    WarehouseItem warehouseItem = wItemRepository.findById(itemId, warehouseId);
+    WarehouseItem warehouseItem = wItemRepository.findByItemAndWarehouse(item, warehouse);
 
     if (warehouseItem == null) {
-      WarehouseService warehouseService = new WarehouseService();
-      Warehouse warehouse = warehouseService.getWarehouseById(warehouseId);
       WarehouseItem wItem = new WarehouseItem();
       wItem.setItem(item);
       wItem.setWarehouse(warehouse);
@@ -43,5 +43,14 @@ public class WarehouseItemService {
       warehouseItem.setQuantity(amount);
       wItemRepository.update(warehouseItem);
     }
+  }
+
+  public Integer getAmountOfItemInWarehouse(Item item, int warehouseId) {
+    WarehouseService warehouseService = new WarehouseService();
+    Warehouse warehouse = warehouseService.getWarehouseById(warehouseId);
+
+    WarehouseItem warehouseItem = wItemRepository.findByItemAndWarehouse(item, warehouse);
+    if (warehouseItem == null) return 0;
+    return warehouseItem.getQuantity();
   }
 }

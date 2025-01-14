@@ -4,7 +4,10 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
+import shopapp.model.Item;
+import shopapp.model.Warehouse;
 import shopapp.model.WarehouseItem;
+import shopapp.repository.ItemRepository;
 import shopapp.repository.WarehouseItemRepository;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -43,16 +46,19 @@ public class WarehouseItemServiceTest {
 
   @Test
   public void addByIdProductNotInWarehouse(){
-    WarehouseItemRepository warehouseRepository = new WarehouseItemRepository();
-    assertNull(warehouseRepository.findById(3, 1));
+    ItemRepository itemRepository = new ItemRepository();
+    Item item = itemRepository.findById(3);
+    WarehouseService warehouseService = new WarehouseService();
+    Warehouse warehouse = warehouseService.getWarehouseById(2);
+    WarehouseItemRepository warehouseItemRepository = new WarehouseItemRepository();
+    assertNull(warehouseItemRepository.findByItemAndWarehouse(item, warehouse));
 
-    WarehouseItemService warehouseService = new WarehouseItemService();
+    WarehouseItemService warehouseItemService = new WarehouseItemService();
+    warehouseItemService.addById(3, 2, 2);
 
-    warehouseService.addById(3, 2, 1);
-
-    WarehouseItem item = warehouseRepository.findById(3, 1);
-    assertEquals(2, item.getQuantity());
-    assertEquals(5, item.getId());
+    WarehouseItem wItem = warehouseItemRepository.findByItemAndWarehouse(item, warehouse);
+    assertEquals(2, wItem.getQuantity());
+    assertEquals(5, wItem.getId());
   }
 
   @Test

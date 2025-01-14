@@ -1,5 +1,10 @@
-INSERT INTO employees (employee_id, first_name, last_name, email, phone_number) VALUES (default, 'Jan', 'Kowalski', 'jan.kowalski@example.com', '123456789');
-INSERT INTO employees (employee_id, first_name, last_name, email, phone_number) VALUES (default, 'Edyta', 'Nowakowska', 'edyta.nowakowska@example.com', '987654321');
+INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(1, 'Menadzer', 10000, 25000);
+INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(2, 'Sprzedawca', 4000, 6000);
+INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(3, 'Magazynier', 7000, 9000);
+INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(3, 'Obsuga sklepu', 5000, 7000);
+
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (1, 'Jan', 'Kowalski', 'jan.kowalski@example.com', '123456789', 2);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Edyta', 'Nowakowska', 'edyta.nowakowska@example.com', '987654321', 1);
 
 INSERT INTO employee_credentials (employee_credentials_id, username, password, employee_id) VALUES (default, '1', '1', 1);
 
@@ -7,13 +12,17 @@ INSERT INTO items (id, name, price, colour, length, width, height, filename) VAL
 INSERT INTO items (id, name, price, colour, length, width, height, filename) VALUES (default, 'JANINGE Chair', 199, 'white', 46, 50, 76, 'janinge_white.jpeg');
 INSERT INTO items (id, name, price, colour, length, width, height, filename) VALUES (default, 'OSTANO Chair', 89, 'green', 46, 45, 76, 'ostano_chair_deep_green.jpeg');
 
-INSERT INTO orders (order_id, status, employee_id) VALUES (default, default, 1);
-INSERT INTO orders (order_id, status, employee_id) VALUES (default, default, 1);
+INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Małżowa 5', 'Wrocław',  '09-876');
+INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Kwiatowa 7', 'Wrocław',  '09-876');
 
-INSERT INTO addresses (id, street, city, zip_code) VALUES (1, 'Małżowa 5', 'Wrocław',  '09-876');
+INSERT INTO deliveries (delivery_id, type, address_id) VALUES (default, 0, 1);
+INSERT INTO deliveries (delivery_id, type, address_id) VALUES (default, 1, 2);
 
-INSERT INTO warehouses (id, name, address_id) VALUES (1, 'Główny', '1');
-INSERT INTO warehouses (id, name, address_id) VALUES (2, 'Sklep', '1')
+INSERT INTO orders (order_id, status, employee_id, delivery_id) VALUES (default, default, 1, 1);
+INSERT INTO orders (order_id, status, employee_id, delivery_id) VALUES (default, default, 1, 2);
+
+INSERT INTO warehouses (id, name, type, address_id) VALUES (default, 'Główny', 1, 1);
+INSERT INTO warehouses (id, name, type, address_id) VALUES (default, 'Sklep', 0, 2)
 
 INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 1, 1, 1);
 INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 2, 2, 1);

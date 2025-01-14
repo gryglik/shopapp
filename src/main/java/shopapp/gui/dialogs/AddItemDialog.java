@@ -102,7 +102,7 @@ public class AddItemDialog{
           lengthField.getText().isEmpty() || widthField.getText().isEmpty() || heightField.getText().isEmpty()) {
         ErrorDialog.showErrorDialog(
             "Error",
-            "Błedne dane",
+            "Błędne dane",
             "Błąd: Wszystkie pola muszą być wypełnione!");
       } else {
         try {
