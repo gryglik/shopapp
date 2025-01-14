@@ -1,5 +1,8 @@
 package shopapp.gui.dialogs;
 
+import java.io.File;
+import java.io.IOException;
+
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -11,8 +14,6 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import shopapp.model.Item;
 import shopapp.service.ItemService;
-
-import java.io.File;
 
 public class AddItemDialog{
   private final ItemService itemService = new ItemService();
@@ -114,8 +115,13 @@ public class AddItemDialog{
               Integer.parseInt(lengthField.getText()),
               Integer.parseInt(widthField.getText()),
               Integer.parseInt(heightField.getText()),
-              filePathField.getText()
+              null
           );
+          if (filePathField.getText().isEmpty()) {
+            item.setImage(null);
+          } else {
+            item.setImageFromPath(filePathField.getText());
+          }
 
           if(itemService.exists(item)){
             ErrorDialog.showErrorDialog(
@@ -143,7 +149,18 @@ public class AddItemDialog{
               "Błąd danych",
               "Błąd w danych wejściowych",
               "Błąd: " + e.getMessage());
+        } catch (IOException e) {
+          ErrorDialog.showErrorDialog(
+              "Błąd danych",
+              "Niepoprawne zdjęcie",
+              "Błąd: " + e.getMessage());
+        } catch (Exception e) {
+          ErrorDialog.showErrorDialog(
+              "Błąd danych",
+              "Błąd w danych wejściowych",
+              "Błąd: " + e.getMessage());
         }
+
       }
     });
 

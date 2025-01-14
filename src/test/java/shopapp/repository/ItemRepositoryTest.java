@@ -1,13 +1,14 @@
 package shopapp.repository;
 
-import shopapp.model.Item;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
+
+import shopapp.model.Item;
 
 public class ItemRepositoryTest {
 

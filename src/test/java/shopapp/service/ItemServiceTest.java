@@ -1,12 +1,15 @@
 package shopapp.service;
 
-import shopapp.model.Item;
-
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+import shopapp.model.Item;
 
 public class ItemServiceTest {
   @Test
@@ -44,14 +47,14 @@ public class ItemServiceTest {
   @Test
   public void testItemAlreadyExists() {
     ItemService itemService = new ItemService();
-    Item item = new Item(null, "TEODORES Chair", 149f, "blue", 54, 46, 80, "teodores_blue.jpeg");
+    Item item = new Item(null, "TEODORES Chair", 149f, "blue", 54, 46, 80, null);
     assertTrue(itemService.exists(item));
   }
 
   @Test
   public void testItemNotExists() {
     ItemService itemService = new ItemService();
-    Item item = new Item(null, "TEODORES Chair", 149f, "green", 54, 46, 80, "teodores_blue.jpeg");
+    Item item = new Item(null, "TEODORES Chair", 149f, "green", 54, 46, 80, null);
     assertFalse(itemService.exists(item));
   }
 }
