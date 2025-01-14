@@ -114,8 +114,9 @@ public class MainWindow {
     });
 
     assignmentsPanel.getCheckStateButton().setOnAction(event -> {
-      ManagerAssignTasksPanel managerAssignTasksPanel = new ManagerAssignTasksPanel(stage);
-      switchPanel(managerAssignTasksPanel.getPane());
+      // ManagerAssignTasksPanel managerAssignTasksPanel = new ManagerAssignTasksPanel(stage);
+      OrderStatusPanel orderStatusPanel = new OrderStatusPanel(stage);
+      switchPanel(orderStatusPanel.getPane());
     });
   }
 

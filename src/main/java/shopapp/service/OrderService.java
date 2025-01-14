@@ -1,7 +1,7 @@
 package shopapp.service;
 
 import shopapp.model.Order;
-
+import java.util.List;
 import shopapp.repository.OrderRepository;
 
 public class OrderService {
@@ -17,5 +17,9 @@ public class OrderService {
 
   public void update(Order order) {
     orderRepository.update(order);
+  }
+
+  public List<Order> getAllOrders() {
+    return orderRepository.findAll();
   }
 }
