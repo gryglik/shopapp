@@ -45,7 +45,7 @@ public class MainWindow {
     StartPanel startPanel = new StartPanel(stage);
     root.getChildren().add(0, startPanel.getPane());
 
-    AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage);
+    AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage, employee);
     DailyTimeTablePanel dailyTimeTable = new DailyTimeTablePanel(stage, employee);
     MonthlyScheduePanel monthlySchedule = new MonthlyScheduePanel(stage, employee);
 
