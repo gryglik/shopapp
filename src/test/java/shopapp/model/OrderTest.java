@@ -1,17 +1,19 @@
 package shopapp.model;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+
 import org.junit.jupiter.api.Test;
 
 import shopapp.model.Order.OrderStatus;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 public class OrderTest {
   @Test
   public void createOrder() {
     Position position = new Position(1, "Sprzedawca", 6000, 7000);
     Employee employee = new Employee(1, "Jan", "Kowalski", "jan.kowalski@example.com", "123456789", position);
-    Order order = new Order(1, OrderStatus.NEW,  employee);
+    Order order = new Order(1, OrderStatus.NEW,  employee, null);
 
     assertNotNull(order);
     assertEquals(1, (int) order.getId());
