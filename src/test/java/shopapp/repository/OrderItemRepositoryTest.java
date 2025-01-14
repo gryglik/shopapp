@@ -1,22 +1,27 @@
 package shopapp.repository;
 
-import shopapp.model.*;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
+import shopapp.model.Employee;
+import shopapp.model.Order;
+import shopapp.model.OrderItem;
+
 public class OrderItemRepositoryTest {
   @Test
   public void createOrderItemBasic() {
-    // Accessing employee
+    // Repositories
     EmployeeCredentialsRepository ec = new EmployeeCredentialsRepository();
-    Employee employee = ec.findByUsername("1").getEmployee();
+
+    OrderRepository orderRepository = new OrderRepository();
 
     // Creating order
-    Order order = new Order(null, null, employee);
-    OrderRepository orderRepository = new OrderRepository();
+    Employee employee = ec.findByUsername("1").getEmployee();
+
+    Order order = new Order(null, null, employee, null);
     orderRepository.create(order);
 
     // Creating order items

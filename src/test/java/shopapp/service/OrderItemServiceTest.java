@@ -21,7 +21,7 @@ public class OrderItemServiceTest {
 
     Employee employee = employeeService.authenticate("1", "1");
 
-    Order order = new Order(null, null, employee);
+    Order order = new Order(null, null, employee, null);
     orderService.create(order);
 
     OrderItem item1 = new OrderItem(null, 2, itemService.getItemByID(1), order);
@@ -43,7 +43,7 @@ public class OrderItemServiceTest {
 
     Employee employee = employeeService.authenticate("1", "1");
 
-    Order order = new Order(null, null, employee);
+    Order order = new Order(null, null, employee, null);
     orderService.create(order);
 
     OrderItem item1 = new OrderItem(null, 2, itemService.getItemByID(1), order);
