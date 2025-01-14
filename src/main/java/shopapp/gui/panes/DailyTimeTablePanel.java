@@ -25,30 +25,32 @@ public class DailyTimeTablePanel extends TimeTablePanel {
     // private TableView<AssignedTask> table = new TableView<>();
     // private TableView<AssignedTask> table;
     private DailySchedue dailySchedue;
-    // private LocalDate today = LocalDate.now();
+    private LocalDate today;
 
   public DailyTimeTablePanel(Stage stage, Employee emp) {
     super(stage, emp);
-      dailySchedue = new DailySchedue(today, emp);
+
       // table = dailySchedue.table;
         pane.getStyleClass().add("daily-work-schedue-panel");
 
         titleLabel.setText("Grafik dzienny");
         today = LocalDate.now();
+        dailySchedue = new DailySchedue(today, emp);
         dateLabel.setText(today.toString());
-        dailySchedue.table.setPlaceholder(new Label("Brak grafiku na ten dzień"));
 
         nextDateButton.setOnAction(event -> {
             today = today.plusDays(1);
-            dailySchedue.loadProperDayToTable(today, employee);
-            dailySchedue.table.getColumns().forEach(column -> dailySchedue.configureColumnStyle((TableColumn<AssignedTask, String>) column));
+            dailySchedue.setNextDate();
+            // dailySchedue.loadProperDayToTable(today, employee);
+            // dailySchedue.table.getColumns().forEach(column -> dailySchedue.configureColumnStyle((TableColumn<AssignedTask, String>) column));
             dateLabel.setText(today.toString());
         });
 
         prevDateButton.setOnAction(event -> {
             today = today.minusDays(1);
-            dailySchedue.loadProperDayToTable(today, employee);
-            dailySchedue.table.getColumns().forEach(column -> dailySchedue.configureColumnStyle((TableColumn<AssignedTask, String>) column));
+            dailySchedue.setPreviousDate();
+            // dailySchedue.loadProperDayToTable(today, employee);
+            // dailySchedue.table.getColumns().forEach(column -> dailySchedue.configureColumnStyle((TableColumn<AssignedTask, String>) column));
             dateLabel.setText(today.toString());
         });
 

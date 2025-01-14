@@ -27,7 +27,22 @@ public class DailySchedue {
   public DailySchedue(LocalDate date, Employee emp){
     today = date;
     employee = emp;
+    table.setPlaceholder(new Label("Brak grafiku na ten dzień"));
+
     configureTable();
+  }
+
+
+  public void setNextDate(){
+    today = today.plusDays(1);
+    loadProperDayToTable(today, employee);
+    table.getColumns().forEach(column -> configureColumnStyle((TableColumn<AssignedTask, String>) column));
+  }
+
+  public void setPreviousDate(){
+    today = today.minusDays(1);
+    loadProperDayToTable(today, employee);
+    table.getColumns().forEach(column -> configureColumnStyle((TableColumn<AssignedTask, String>) column));
   }
 
   public void configureTable() {
