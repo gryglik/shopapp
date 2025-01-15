@@ -68,7 +68,7 @@ public class SidePanel {
     settingsButton.getStyleClass().add("side-panel-button");
 
     AnchorPane.setBottomAnchor(settingsButton, 60.0);
-    AnchorPane.setLeftAnchor(settingsButton, 17.0);
+    AnchorPane.setLeftAnchor(settingsButton, 10.0);
 
     // log-out button
     Button logoutButton = new Button();
@@ -78,7 +78,7 @@ public class SidePanel {
     logoutButton.setGraphic(signOutIcon);
 
     AnchorPane.setBottomAnchor(logoutButton, 10.0);
-    AnchorPane.setLeftAnchor(logoutButton, 20.0);
+    AnchorPane.setLeftAnchor(logoutButton, 13.5);
 
     logoutButton.setOnAction(event -> {
       stage.close();
