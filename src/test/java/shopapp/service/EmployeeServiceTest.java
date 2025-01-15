@@ -28,7 +28,7 @@ public class EmployeeServiceTest {
   @Test
   public void authenticateWrongLoginOrPassword() {
     EmployeeService employeeService = new EmployeeService();
-    assertThrows(EmployeeNotFoundException.class, () -> employeeService.authenticate("nouser", "pass1"));
+    assertThrows(EmployeeNotFoundException.class, () -> employeeService.authenticate("nouser", "1"));
     assertThrows(InvalidPasswordException.class, () -> employeeService.authenticate("1", "nopass"));
   }
 

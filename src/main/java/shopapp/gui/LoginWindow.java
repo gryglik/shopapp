@@ -8,21 +8,23 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
+import shopapp.exception.EmployeeNotFoundException;
+import shopapp.exception.InvalidPasswordException;
 import shopapp.model.Employee;
 import shopapp.service.EmployeeService;
 
 public class LoginWindow {
+
+  private final Label loginLabel = new Label("Login:");
+  private final TextField loginField = new TextField();
+  private final Label passwordLabel = new Label("Password:");
+  private final PasswordField passwordField = new PasswordField();
+  private final Button loginButton = new Button("Sign in");
+  private final Label errorLabel = new Label();
+
   public void start() {
     Stage stage = new Stage();
     GridPane gridPane = createGridPane();
-
-    // UI components
-    Label loginLabel = new Label("Login:");
-    TextField loginField = new TextField();
-    Label passwordLabel = new Label("Password:");
-    PasswordField passwordField = new PasswordField();
-    Button loginButton = new Button("Sign in");
-    Label errorLabel = new Label();
 
     // Layout setup
     gridPane.add(loginLabel, 0, 0);
@@ -36,9 +38,9 @@ public class LoginWindow {
     errorLabel.getStyleClass().add("error-label");
 
     // Event handling
-    loginButton.setOnAction(event -> handleLogin(loginField, passwordField, errorLabel, stage));
-    passwordField.setOnAction(event -> handleLogin(loginField, passwordField, errorLabel, stage));
-    loginField.setOnAction(event -> handleLogin(loginField, passwordField, errorLabel, stage));
+    loginButton.setOnAction(event -> handleLogin());
+    passwordField.setOnAction(event -> handleLogin());
+    loginField.setOnAction(event -> handleLogin());
 
     // Scene and stage setup
     Scene loginMenu = new Scene(gridPane, 400, 200);
@@ -49,28 +51,47 @@ public class LoginWindow {
   }
 
   private GridPane createGridPane() {
-      GridPane gridPane = new GridPane();
-      gridPane.setAlignment(Pos.CENTER);
-      gridPane.setHgap(10);
-      gridPane.setVgap(10);
-      gridPane.getStyleClass().add("grid-pane");
-      return gridPane;
+    GridPane gridPane = new GridPane();
+    gridPane.setAlignment(Pos.CENTER);
+    gridPane.setHgap(10);
+    gridPane.setVgap(10);
+    gridPane.getStyleClass().add("grid-pane");
+    return gridPane;
   }
 
-  private void handleLogin(TextField employeeNameField,
-    TextField passwordField, Label errorLabel, Stage stage) {
-      String login = employeeNameField.getText();
-      String password = passwordField.getText();
-      EmployeeService employeeService = new EmployeeService();
+  private void handleLogin() {
+    String login = loginField.getText();
+    String password = passwordField.getText();
+    EmployeeService employeeService = new EmployeeService();
+
+    try {
+      System.out.println("Rozpoczynam logowanie...");
+      Employee employee = employeeService.authenticate(login, password);
+      System.out.println("Zalogowano pomyślnie.");
+
+      Stage stage = (Stage) loginButton.getScene().getWindow();
+      stage.close();
 
       try {
-        Employee employee = employeeService.authenticate(login, password);
-        stage.close();
         MainWindow mainWindow = new MainWindow();
         mainWindow.start(employee);
-      } catch (Exception e) {
-        errorLabel.setText(e.getMessage());
-        passwordField.clear();
+      } catch (Exception mainWindowException) {
+        System.out.println("Błąd podczas otwierania głównego okna: " + mainWindowException.getMessage());
       }
+
+    } catch (EmployeeNotFoundException e) {
+      System.out.println("Błąd: Nie znaleziono użytkownika");
+      errorLabel.setText(e.getMessage());
+      passwordField.clear();
+    } catch (InvalidPasswordException e) {
+      System.out.println("Błąd: Złe hasło");
+      errorLabel.setText(e.getMessage());
+      passwordField.clear();
+    } catch (Exception e) {
+      System.out.println("Błąd: Ogólny błąd logowania");
+      errorLabel.setText("Authentication failed: " + e.getMessage());
+      passwordField.clear();
     }
+  }
+
 }

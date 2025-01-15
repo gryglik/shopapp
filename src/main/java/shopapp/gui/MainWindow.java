@@ -57,7 +57,6 @@ public class MainWindow {
     root.getChildren().addAll(topPanel.getPane(), slidingPanel.getPane(), sidePanel.getPane());
 
     // Dynamic Panels
-
     AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage, employee);
     DailyTimeTablePanel dailyTimeTable = new DailyTimeTablePanel(stage, employee);
     MonthlyScheduePanel monthlySchedule = new MonthlyScheduePanel(stage, employee);
