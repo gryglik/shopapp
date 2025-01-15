@@ -26,6 +26,9 @@ public class LoginWindow {
     Stage stage = new Stage();
     GridPane gridPane = createGridPane();
 
+    // Stage setup
+    stage.setTitle("shopapp - Login");
+    
     // Layout setup
     gridPane.add(loginLabel, 0, 0);
     gridPane.add(loginField, 1, 0);

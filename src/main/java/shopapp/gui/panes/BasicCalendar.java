@@ -1,20 +1,15 @@
 
 package shopapp.gui.panes;
 
+import java.time.LocalDate;
+import java.time.Month;
+
+import javafx.geometry.Pos;
+import javafx.scene.control.Label;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.RowConstraints;
-
-import java.time.LocalDate;
-import java.time.Month;
-import java.util.List;
-
-import javafx.geometry.Pos;
-import shopapp.model.AssignedTask;
-import shopapp.model.Employee;
-import shopapp.service.AssignedTaskService;
-import javafx.scene.control.Label;
 
 
 public class BasicCalendar {
@@ -47,10 +42,10 @@ public class BasicCalendar {
       calendarGrid.getColumnConstraints().add(column);
     }
 
-    String[] weekdays = {"Pon", "Wt", "Śr", "Czw", "Pt", "Sb", "Nd"};
+    String[] weekdays = {"Pon", "Wt", "Śr", "Cz", "Pt", "Sb", "Nd"};
     for (int i = 0; i < 7; i++) {
         Label weekdayLabel = new Label(weekdays[i]);
-        weekdayLabel.setStyle("-fx-background-color: lightgray; -fx-border-color: black;"); // Szare z obramowaniem
+        weekdayLabel.getStyleClass().add("basic-calendar-label-weekday");
         weekdayLabel.setMaxWidth(Double.MAX_VALUE);
         weekdayLabel.setMaxHeight(Double.MAX_VALUE);
         weekdayLabel.setAlignment(Pos.CENTER); // Wyśrodkowanie tekstu
@@ -93,7 +88,8 @@ public class BasicCalendar {
         dayLabel.setAlignment(Pos.CENTER); // Wyśrodkowanie tekstu
 
         if (day == dayInt){
-          dayLabel.setStyle("-fx-background-color: red;-fx-border-color: black;"); // Zielony z obramowaniem
+          dayLabel.getStyleClass().add("basic-calendar-label-today");
+          // dayLabel.getStsetStyle("-fx-background-color: red;-fx-border-color: black;"); // Zielony z obramowaniem
         }
 
         calendarGrid.add(dayLabel, col, row);

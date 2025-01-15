@@ -30,6 +30,8 @@ public class MainWindow {
   public void start(Employee user) {
     employee = user;
     stage = new Stage();
+    // TODO: move concatenation to a separate method of Employee class
+    stage.setTitle("shopapp - " + employee.getFirstName() + " " + employee.getLastName());
     root = new AnchorPane();
     initializeUI();
 

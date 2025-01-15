@@ -123,3 +123,15 @@
 .home-button:hover {
   -fx-font-size: 30px;
 }
+
+.basic-calendar-label-today {
+  -fx-background-color: rgb(205, 237, 246);
+  -fx-border-color: black;
+  -fx-border-width: 1px;
+}
+
+.basic-calendar-label-weekday {
+  -fx-background-color: rgb(185, 217, 226);
+  -fx-border-color: black;
+  -fx-border-width: 1px;
+}
