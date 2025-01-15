@@ -1,16 +1,31 @@
+/* We can choose any font */
+.root{
+  //-fx-font-family: "Century Gothic";
+  -fx-font-family: "Segoe UI";
+  //-fx-font-family: "Verdana";
+}
+
 .button {
-  -fx-background-color: transparent;
-  -fx-text-fill: black;
+  -fx-background-color: #EAF4F8;
+  -fx-text-fill: #2B2B2B;
   -fx-font-size: 15px;
-  -fx-padding: 3px 10px;
+  -fx-padding: 5px 12px;
   -fx-cursor: hand;
-  -fx-border-radius: 4px;
-  -fx-border-width: 2px;
-  -fx-border-color: rgb(165, 197, 206);
+  -fx-border-radius: 5px;
+  -fx-border-width: 1px;
+  -fx-border-color: #A5C5CE;
+  -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.1), 5, 0, 0, 1);
 }
 
 .button:hover {
+  -fx-background-color: #D6E8EF;
   -fx-text-fill: #424242;
+  -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 5, 0, 0, 1);
+}
+
+.button:pressed {
+  -fx-background-color: #C8DDE5;
+  -fx-effect: none;
 }
 
 .label {

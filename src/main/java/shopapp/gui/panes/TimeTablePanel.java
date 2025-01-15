@@ -30,13 +30,8 @@ public class TimeTablePanel extends WelcomePanel {
 
         // buttons
         editTimeTableButton = new Button("Edytuj");
-        editTimeTableButton.getStyleClass().addAll("top-panel-item", "time-table-button");
-
         changeToDailyButton = new Button("Dzienny");
-        changeToDailyButton.getStyleClass().addAll("top-panel-item", "time-table-button");
-
         changeToMonthlyButton = new Button("Miesięczny");
-        changeToMonthlyButton.getStyleClass().addAll("top-panel-item", "time-table-button");
 
         HBox buttonBox = new HBox(10);
         Region spacer = new Region();
@@ -45,13 +40,13 @@ public class TimeTablePanel extends WelcomePanel {
 
         // dateBox
         dateLabel = new Label();
-        dateLabel.getStyleClass().add("daily-work-schedule-panel-date-label");
+        dateLabel.getStyleClass().add("time-table-label");
 
         nextDateButton = new Button(">");
-        nextDateButton.getStyleClass().add("daily-work-schedule-panel-next-date-button");
+        nextDateButton.getStyleClass().add("time-table-button");
 
         prevDateButton = new Button("<");
-        prevDateButton.getStyleClass().add("daily-work-schedule-panel-next-date-button");
+        prevDateButton.getStyleClass().add("time-table-button");
 
         HBox dateBox = new HBox();
         dateBox.setAlignment(Pos.CENTER);
@@ -67,7 +62,7 @@ public class TimeTablePanel extends WelcomePanel {
         Separator separator1 = new Separator();
         Separator separator2 = new Separator();
         vbox.getChildren().addAll(titleLabel, separator, buttonBox, separator1, dateBox, separator2);
-        vbox.getStyleClass().add("time-table-box");
+        vbox.getStyleClass().add("vbox");
 
         pane.getChildren().addAll(vbox);
     }
