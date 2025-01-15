@@ -24,7 +24,6 @@ import shopapp.model.Employee;
 public class MainWindow {
   @Getter
   static Employee employee;
-
   private AnchorPane root;
   private Stage stage;
 
@@ -32,7 +31,6 @@ public class MainWindow {
     employee = user;
     stage = new Stage();
     root = new AnchorPane();
-
     initializeUI();
 
     Scene scene = new Scene(root, 800, 600);
@@ -69,13 +67,22 @@ public class MainWindow {
   }
 
   private void setupSidePanelActions(SidePanel sidePanel, SlidingPanel slidingPanel, AssignmentsPanel assignmentsPanel) {
-    sidePanel.getMenuButton().setOnAction(event -> slidingPanel.movePane());
+    sidePanel.getMenuButton().setOnAction(event -> {slidingPanel.movePane();});
 
-    sidePanel.getHomeButton().setOnAction(event -> switchPanel(assignmentsPanel.getPane()));
-
+    sidePanel.getHomeButton().setOnAction(event -> {
+      switchPanel(assignmentsPanel.getPane());
+      if(slidingPanel.isSlidingPanelOpened()){
+        slidingPanel.movePane();
+        slidingPanel.setSlidingPanelOpened(false);
+      }
+    });
     sidePanel.getSettingsButton().setOnAction(event -> {
       SettingsPanel settingsPanel = new SettingsPanel(stage);
       switchPanel(settingsPanel.getPane());
+      if(slidingPanel.isSlidingPanelOpened()){
+        slidingPanel.movePane();
+        slidingPanel.setSlidingPanelOpened(false);
+      }
     });
   }
 

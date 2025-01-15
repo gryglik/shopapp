@@ -8,6 +8,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import lombok.Getter;
+import lombok.Setter;
 
 @Getter
 public class SlidingPanel {
@@ -18,6 +19,8 @@ public class SlidingPanel {
   private final Button problemButton;
   private final TranslateTransition slideIn;
   private final TranslateTransition slideOut;
+  @Setter
+  private boolean slidingPanelOpened;
 
   public SlidingPanel() {
     pane = new AnchorPane();
@@ -27,6 +30,8 @@ public class SlidingPanel {
     AnchorPane.setLeftAnchor(pane, 80.0);
     pane.getStyleClass().add("side-panel");
     pane.setTranslateX(-200);
+
+    slidingPanelOpened = false;
 
     // content
     VBox content = new VBox(7);
@@ -78,8 +83,10 @@ public class SlidingPanel {
   public void movePane() {
       if (pane.getTranslateX() < -20) {
         slideIn.play();
+        slidingPanelOpened = true;
       } else {
         slideOut.play();
+        slidingPanelOpened = false;
       }
     }
 }
