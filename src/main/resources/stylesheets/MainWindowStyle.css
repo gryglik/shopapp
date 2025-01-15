@@ -27,6 +27,7 @@
 }
 
 .assignments-panel-button {
+  -fx-background-color: transparent;
   -fx-border-color: none;
   -fx-text-fill: rgb(0, 0, 0);
   -fx-font-weight: bold;
@@ -34,30 +35,33 @@
   -fx-padding: 10px;
 }
 
-.daily-work-schedue-panel-title-label {
-  -fx-font-size: 20px;
-}
-
-.daily-work-schedue-panel-date-label {
-  -fx-font-size: 15px;
-  -fx-text-fill: rgb(0, 0, 0);
-  -fx-font-weight: bold;
-}
-
-.daily-work-schedue-panel-button {
-  -fx-font-size: 15px;
-  -fx-background-color: rgb(205, 237, 246);
+.assignments-panel-button:hover {
+  -fx-background-color: transparent;
   -fx-border-color: none;
+}
+
+/* Time table */
+.time-table-label {
   -fx-text-fill: rgb(0, 0, 0);
   -fx-font-weight: bold;
 }
 
-.daily-work-schedue-panel-next-date-button {
-  -fx-font-size: 15px;
+.time-table-button {
   -fx-background-color: none;
   -fx-border-color: none;
   -fx-text-fill: rgb(0, 0, 0);
   -fx-font-weight: bold;
+}
+
+.time-table-button:hover {
+  -fx-background-color: none;
+  -fx-border-color: none;
+  -fx-font-weight: bold;
+}
+
+.time-table-box{
+  -fx-padding: 10;
+  -fx-spacing: 10;
 }
 
 .side-panel {
@@ -80,7 +84,10 @@
 }
 
 .side-panel-button:hover {
-  -fx-text-fill: rgb(103, 103, 103)
+  -fx-text-fill: rgb(103, 103, 103);
+  -fx-background-color: transparent;
+  -fx-font-size: 20px;
+  -fx-border-color: none;
 }
 
 .separator {
@@ -110,5 +117,9 @@
 }
 
 .home-button {
+  -fx-font-size: 30px;
+}
+
+.home-button:hover {
   -fx-font-size: 30px;
 }

@@ -8,7 +8,7 @@ import shopapp.model.Employee;
 
 @Getter
 public class DailyTimeTablePanel extends TimeTablePanel {
-    private DailySchedue dailySchedue;
+  private final DailySchedule dailySchedule;
 
   public DailyTimeTablePanel(Stage stage, Employee employee) {
     super(stage, employee);
@@ -16,23 +16,23 @@ public class DailyTimeTablePanel extends TimeTablePanel {
     pane.getStyleClass().add("daily-work-schedue-panel");
 
     titleLabel.setText("Grafik dzienny");
-    dailySchedue = new DailySchedue(employee);
-    dateLabel.setText(dailySchedue.getToday());
+    dailySchedule = new DailySchedule(employee);
+    dateLabel.setText(dailySchedule.getToday());
 
     nextDateButton.setOnAction(event -> {
-        dailySchedue.setNextDate();
-        dateLabel.setText(dailySchedue.getToday());
+        dailySchedule.setNextDate();
+        dateLabel.setText(dailySchedule.getToday());
     });
 
     prevDateButton.setOnAction(event -> {
-        dailySchedue.setPreviousDate();
-        dateLabel.setText(dailySchedue.getToday());
+        dailySchedule.setPreviousDate();
+        dateLabel.setText(dailySchedule.getToday());
     });
 
-    AnchorPane.setTopAnchor(dailySchedue.table, 150.0);
-    AnchorPane.setLeftAnchor(dailySchedue.table, 10.0);
-    AnchorPane.setRightAnchor(dailySchedue.table, 10.0);
+    AnchorPane.setTopAnchor(dailySchedule.table, 150.0);
+    AnchorPane.setLeftAnchor(dailySchedule.table, 10.0);
+    AnchorPane.setRightAnchor(dailySchedule.table, 10.0);
 
-    pane.getChildren().addAll(dailySchedue.table);
+    pane.getChildren().addAll(dailySchedule.table);
   }
 }

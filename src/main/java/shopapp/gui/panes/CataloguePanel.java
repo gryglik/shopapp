@@ -153,12 +153,6 @@ public class CataloguePanel extends WelcomePanel {
   }
 
   private ImageView createImageView(Item item) {
-    // String imagePath = "/images/" + item.getFilename();
-    // InputStream inputStream = getClass().getResourceAsStream(imagePath);
-    // if (inputStream == null) {
-    //   inputStream = getClass().getResourceAsStream("/images/no_photo.jpg");
-    // }
-    // ImageView imageView = new ImageView(new Image(inputStream));
     InputStream inputStream;
     if (item.getImage() == null) {
       inputStream = getClass().getResourceAsStream("/images/no_photo.jpg");
