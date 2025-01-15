@@ -14,12 +14,12 @@ import shopapp.service.AssignedTaskService;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 
-public class DailySchedue {
+public class DailySchedule {
   public TableView<AssignedTask> table = new TableView<>();
   private LocalDate today;
-  private Employee employee;
+  private final Employee employee;
 
-  public DailySchedue(Employee emp){
+  public DailySchedule(Employee emp){
     today = LocalDate.now();
     employee = emp;
     table.setPlaceholder(new Label("Brak grafiku na ten dzień"));
@@ -73,37 +73,37 @@ public class DailySchedue {
   public void createColumns(){
 
     for (int i = 6; i <= 22; i++) {
-        String hour = String.valueOf(i);
-        Integer currentHour = i;
-        TableColumn<AssignedTask, String> hourCol = new TableColumn<>(hour);
+      String hour = String.valueOf(i);
+      Integer currentHour = i;
+      TableColumn<AssignedTask, String> hourCol = new TableColumn<>(hour);
 
-        // Ustawienie fabryki wartości dla komórki
-        hourCol.setCellValueFactory(cellData -> {
-          ObservableList<AssignedTask> tasks = table.getItems();
+      // Ustawienie fabryki wartości dla komórki
+      hourCol.setCellValueFactory(cellData -> {
+        ObservableList<AssignedTask> tasks = table.getItems();
 
-          // Iteracja po wszystkich zadaniach w tabeli
-          for (AssignedTask task : tasks) {
-              if (currentHour >= task.getStartHour() &&
-              currentHour < task.getStartHour() + task.getHours()) {
-                  return new SimpleStringProperty(task.getTask().getName());
-              }
-          }
-          return new SimpleStringProperty(""); // Jeśli brak zadania dla tej godziny
-        });
+        // Iteracja po wszystkich zadaniach w tabeli
+        for (AssignedTask task : tasks) {
+            if (currentHour >= task.getStartHour() &&
+            currentHour < task.getStartHour() + task.getHours()) {
+                return new SimpleStringProperty(task.getTask().getName());
+            }
+        }
+        return new SimpleStringProperty(""); // Jeśli brak zadania dla tej godziny
+      });
 
-        configureColumnStyle(hourCol);
-        table.getColumns().add(hourCol);
+      configureColumnStyle(hourCol);
+      table.getColumns().add(hourCol);
     }
 
     table.widthProperty().addListener((observable, oldValue, newValue) -> {
-        double tableWidth = newValue.doubleValue() - 18.0;
-        int columnCount = table.getColumns().size();
-        double columnWidth = tableWidth / columnCount;
-        table.getColumns().forEach(column -> {
-          column.setPrefWidth(columnWidth);
-          column.setResizable(false);
-        }
-        );
+      double tableWidth = newValue.doubleValue() - 18.0;
+      int columnCount = table.getColumns().size();
+      double columnWidth = tableWidth / columnCount;
+      table.getColumns().forEach(column -> {
+        column.setPrefWidth(columnWidth);
+        column.setResizable(false);
+      }
+      );
     });
 
     // Wyłaczenie edytowania kolumn
@@ -112,37 +112,28 @@ public class DailySchedue {
 }
 
 public void configureColumnStyle(TableColumn<AssignedTask, String> column) {
-    column.setCellFactory(col -> new TableCell<AssignedTask, String>() {
-        @Override
-        protected void updateItem(String item, boolean empty) {
-            super.updateItem(item, empty);
+  column.setCellFactory(col -> new TableCell<AssignedTask, String>() {
+    @Override
+    protected void updateItem(String item, boolean empty) {
+      super.updateItem(item, empty);
 
-            if (empty || item == null || item.isEmpty()) {
-                setText(null);
-                setStyle("");
-            } else {
-                setText(item);
-                setStyle("-fx-font-weight: bold; -fx-alignment: center;");
+      if (empty || item == null || item.isEmpty()) {
+        setText(null);
+        setStyle("");
+      } else {
+        setText(item);
+        setStyle("-fx-font-weight: bold; -fx-alignment: center;");
 
-                String cssClass;
-                switch (item) {
-                    case "A":
-                        cssClass = "taskA";
-                        break;
-                    case "B":
-                        cssClass = "taskB";
-                        break;
-                    case "C":
-                        cssClass = "taskC";
-                        break;
-                    default:
-                        cssClass = "defaultTask";
-                        break;
-                }
-                getStyleClass().add(cssClass);
-            }
-        }
-    });
+        String cssClass = switch (item) {
+          case "A" -> "taskA";
+          case "B" -> "taskB";
+          case "C" -> "taskC";
+          default -> "defaultTask";
+        };
+        getStyleClass().add(cssClass);
+      }
+    }
+  });
 }
 
 }

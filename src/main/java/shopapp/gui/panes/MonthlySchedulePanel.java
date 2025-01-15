@@ -6,10 +6,10 @@ import lombok.Getter;
 import shopapp.model.Employee;
 
 @Getter
-public class MonthlyScheduePanel extends TimeTablePanel {
-    private MonthlyCalendar calendar;
+public class MonthlySchedulePanel extends TimeTablePanel {
+    private final MonthlyCalendar calendar;
 
-    public MonthlyScheduePanel(Stage stage, Employee emp) {
+    public MonthlySchedulePanel(Stage stage, Employee emp) {
         super(stage, emp);
 
         pane.getStyleClass().add("daily-work-schedue-panel");
@@ -33,10 +33,4 @@ public class MonthlyScheduePanel extends TimeTablePanel {
         AnchorPane.setBottomAnchor(calendar.calendarGrid, 10.0);
         pane.getChildren().add(calendar.calendarGrid);
     }
-
-
-
-
-
-
 }

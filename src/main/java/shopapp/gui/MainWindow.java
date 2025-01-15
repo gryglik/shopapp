@@ -10,7 +10,7 @@ import shopapp.gui.panes.CataloguePanel;
 import shopapp.gui.panes.DailyTimeTablePanel;
 import shopapp.gui.panes.ManagerAdministrationPanel;
 import shopapp.gui.panes.ManagerAssignTasksPanel;
-import shopapp.gui.panes.MonthlyScheduePanel;
+import shopapp.gui.panes.MonthlySchedulePanel;
 import shopapp.gui.panes.NewOrderPanel;
 import shopapp.gui.panes.OrderStatusPanel;
 import shopapp.gui.panes.ReportProblemPanel;
@@ -59,7 +59,7 @@ public class MainWindow {
     // Dynamic Panels
     AssignmentsPanel assignmentsPanel = new AssignmentsPanel(stage, employee);
     DailyTimeTablePanel dailyTimeTable = new DailyTimeTablePanel(stage, employee);
-    MonthlyScheduePanel monthlySchedule = new MonthlyScheduePanel(stage, employee);
+    MonthlySchedulePanel monthlySchedule = new MonthlySchedulePanel(stage, employee);
     root.getChildren().add(0, assignmentsPanel.getPane());
 
     setupSidePanelActions(sidePanel, slidingPanel, assignmentsPanel);
@@ -131,7 +131,7 @@ public class MainWindow {
     });
   }
 
-  private void setupTopPanelActions(TopPanel topPanel, DailyTimeTablePanel dailyTimeTable, MonthlyScheduePanel monthlySchedule) {
+  private void setupTopPanelActions(TopPanel topPanel, DailyTimeTablePanel dailyTimeTable, MonthlySchedulePanel monthlySchedule) {
     dailyTimeTable.getChangeToMonthlyButton().setOnAction(event -> switchPanel(monthlySchedule.getPane()));
 
     monthlySchedule.getChangeToDailyButton().setOnAction(event -> switchPanel(dailyTimeTable.getPane()));
