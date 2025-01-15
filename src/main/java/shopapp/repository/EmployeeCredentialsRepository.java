@@ -19,7 +19,7 @@ public class EmployeeCredentialsRepository {
     try {
       employeeCredentials = em.createQuery(query).getSingleResult();
     } catch (NoResultException e) {
-      throw new EmployeeNotFoundException("Invalid userename");
+      throw new EmployeeNotFoundException("Invalid username");
     } finally {
       em.close();
     }

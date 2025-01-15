@@ -39,7 +39,6 @@
 .vbox {
   -fx-padding: 20;
   -fx-spacing: 10;
-  -fx-alignment: center-left;
   -fx-vgrow: always;
 }
 
@@ -49,7 +48,6 @@
 
 .hbox {
   -fx-spacing: 10;
-  -fx-alignment: center-left;
   -fx-hgrow: always;
 }
 

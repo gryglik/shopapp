@@ -2,10 +2,7 @@ package shopapp.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import org.junit.jupiter.api.Test;
-
 import shopapp.exception.EmployeeNotFoundException;
 import shopapp.exception.InvalidPasswordException;
 import shopapp.model.Employee;
@@ -28,7 +25,7 @@ public class EmployeeServiceTest {
   @Test
   public void authenticateWrongLoginOrPassword() {
     EmployeeService employeeService = new EmployeeService();
-    assertThrows(EmployeeNotFoundException.class, () -> employeeService.authenticate("nouser", "pass1"));
+    assertThrows(EmployeeNotFoundException.class, () -> employeeService.authenticate("nouser", "1"));
     assertThrows(InvalidPasswordException.class, () -> employeeService.authenticate("1", "nopass"));
   }
 

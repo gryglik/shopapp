@@ -13,10 +13,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import shopapp.gui.dialogs.AddItemDialog;
@@ -26,7 +23,7 @@ import shopapp.service.WarehouseItemService;
 
 public class CataloguePanel extends WelcomePanel {
   private final ItemService service = new ItemService();
-  private VBox itemsBox = new VBox();
+  private final VBox itemsBox = new VBox();
   private final WarehouseItemService wItemService = new WarehouseItemService();
 
   public CataloguePanel(Stage stage, String query) {
@@ -41,7 +38,6 @@ public class CataloguePanel extends WelcomePanel {
     scrollPane.setContent(itemsBox);
     scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
     scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-    scrollPane.setMaxWidth(Double.MAX_VALUE);
     scrollPane.setFitToWidth(true);
     scrollPane.getStyleClass().add("my-scrollpane-class");
 
