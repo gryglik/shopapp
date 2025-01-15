@@ -23,7 +23,7 @@ import shopapp.service.WarehouseItemService;
 
 public class CataloguePanel extends WelcomePanel {
   private final ItemService service = new ItemService();
-  private VBox itemsBox = new VBox();
+  private final VBox itemsBox = new VBox();
   private final WarehouseItemService wItemService = new WarehouseItemService();
 
   public CataloguePanel(Stage stage, String query) {

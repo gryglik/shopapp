@@ -2,10 +2,7 @@ package shopapp.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import org.junit.jupiter.api.Test;
-
 import shopapp.exception.EmployeeNotFoundException;
 import shopapp.exception.InvalidPasswordException;
 import shopapp.model.Employee;
