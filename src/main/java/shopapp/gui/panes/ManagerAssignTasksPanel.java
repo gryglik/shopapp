@@ -72,7 +72,16 @@ public class ManagerAssignTasksPanel extends WelcomePanel {
         addActionToAssignNewTaskButton();
 
         addAllElementsToGridPane();
-        pane.getChildren().add(gridPane);
+
+        VBox vbox = new VBox();
+        AnchorPane.setTopAnchor(vbox, 0.0);
+        AnchorPane.setBottomAnchor(vbox, 0.0);
+        AnchorPane.setLeftAnchor(vbox, 0.0);
+        AnchorPane.setRightAnchor(vbox, 0.0);
+        vbox.getChildren().add(gridPane);
+        vbox.getStyleClass().add("vbox");
+
+        pane.getChildren().add(vbox);
 }
 
     private void createGridPane(){
@@ -80,12 +89,6 @@ public class ManagerAssignTasksPanel extends WelcomePanel {
       gridPane.setPadding(new Insets(10));
       gridPane.setHgap(30);
       gridPane.setVgap(10);
-
-      // Rozciąganie GridPane w AnchorPane
-      AnchorPane.setTopAnchor(gridPane, 0.0);
-      AnchorPane.setBottomAnchor(gridPane, 0.0);
-      AnchorPane.setLeftAnchor(gridPane, 0.0);
-      AnchorPane.setRightAnchor(gridPane, 0.0);
 
       // Ustawienie rozciągania kolumn
       ColumnConstraints col1 = new ColumnConstraints();
@@ -98,7 +101,8 @@ public class ManagerAssignTasksPanel extends WelcomePanel {
 
   public void createTitleBox(){
     titleBox = new VBox(10);
-    Label titleLabel = new Label("Assign Tasks");
+    Label titleLabel = new Label("Dodaj zadania");
+    titleLabel.getStyleClass().add("title");
     Separator titleSeparator = new Separator();
     titleBox.getChildren().addAll(titleLabel, titleSeparator);
   }

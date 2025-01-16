@@ -32,12 +32,6 @@ public class ManagerAdministrationPanel extends WelcomePanel {
         gridPane.setHgap(10);
         gridPane.setVgap(10);
 
-        // Rozciąganie GridPane w AnchorPane
-        AnchorPane.setTopAnchor(gridPane, 0.0);
-        AnchorPane.setBottomAnchor(gridPane, 0.0);
-        AnchorPane.setLeftAnchor(gridPane, 0.0);
-        AnchorPane.setRightAnchor(gridPane, 0.0);
-
         // Ustawienie rozciągania kolumn
         ColumnConstraints col1 = new ColumnConstraints();
         col1.setPercentWidth(30); // Pierwsza kolumna zajmuje 30% szerokości
@@ -51,6 +45,7 @@ public class ManagerAdministrationPanel extends WelcomePanel {
         // VBox z tytułem
         VBox titleBox = new VBox(10);
         Label titleLabel = new Label("Administracja");
+        titleLabel.getStyleClass().add("title");
         Separator titleSeparator = new Separator();
         titleBox.getChildren().addAll(titleLabel, titleSeparator);
 
@@ -93,7 +88,13 @@ public class ManagerAdministrationPanel extends WelcomePanel {
         gridPane.add(resultEmailLabel, 0, 6);
         gridPane.add(resultEmailField, 1, 6, 2, 1);
 
+        VBox vbox = new VBox(gridPane);
+        AnchorPane.setTopAnchor(vbox, 0.0);
+        AnchorPane.setBottomAnchor(vbox, 0.0);
+        AnchorPane.setLeftAnchor(vbox, 0.0);
+        AnchorPane.setRightAnchor(vbox, 0.0);
+        vbox.getStyleClass().add("vbox");
 
-        pane.getChildren().add(gridPane);
+        pane.getChildren().add(vbox);
 }
 }
