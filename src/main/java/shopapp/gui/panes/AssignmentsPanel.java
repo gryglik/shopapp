@@ -26,6 +26,12 @@ public class AssignmentsPanel extends WelcomePanel {
     pane.getStyleClass().add("assignments-panel");
 
     // Buttons
+    manageButton = new Button("Zarządzaj");
+    manageButton.getStyleClass().add("assignments-panel-button");
+
+    addTaskButton = new Button("Dodaj zadanie");
+    addTaskButton.getStyleClass().add("assignments-panel-button");
+
     newOrderButton = new Button("Nowe Zamówienie");
     newOrderButton.getStyleClass().add("assignments-panel-button");
 
@@ -35,28 +41,24 @@ public class AssignmentsPanel extends WelcomePanel {
     warehouseButton = new Button("Magazyn");
     warehouseButton.getStyleClass().add("assignments-panel-button");
 
-    manageButton = new Button("Zarządzaj");
-    manageButton.getStyleClass().add("assignments-panel-button");
-
     addItemButton = new Button("Dodaj do magazynu");
     addItemButton.getStyleClass().add("assignments-panel-button");
-
-    addTaskButton = new Button("Dodaj zadanie");
-    addTaskButton.getStyleClass().add("assignments-panel-button");
 
     VBox buttonBox = new VBox();
     buttonBox.getStyleClass().add("vbox");
 
     Separator separator = new Separator();
-    separator.getStyleClass().add("separator");
     Separator separator2 = new Separator();
-    separator2.getStyleClass().add("separator");
+    Separator separator3 = new Separator();
+    Separator separator4 = new Separator();
+    Separator separator5 = new Separator();
 
     String positionName = employee.getPosition().getName();
 
     switch (positionName) {
       case "Menadzer" ->
-          buttonBox.getChildren().addAll(manageButton, separator, checkStateButton, separator2, addTaskButton);
+          buttonBox.getChildren().addAll(manageButton, separator, addTaskButton, separator2, newOrderButton,
+              separator3, checkStateButton, separator4, warehouseButton, separator5, addItemButton);
       case ("Sprzedawca") -> buttonBox.getChildren().addAll(newOrderButton, separator, checkStateButton);
       case ("Magazynier") -> buttonBox.getChildren().addAll(warehouseButton, separator, addItemButton);
       default -> buttonBox.getChildren().addAll(newOrderButton, separator, manageButton, separator2, addTaskButton);
