@@ -5,6 +5,11 @@
   //-fx-font-family: "Verdana";
 }
 
+:focused {
+  -fx-focus-color: transparent;
+
+}
+
 .button {
   -fx-background-color: #EAF4F8;
   -fx-text-fill: #2B2B2B;

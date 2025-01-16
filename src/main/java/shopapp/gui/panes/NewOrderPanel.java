@@ -108,7 +108,7 @@ public class NewOrderPanel extends WelcomePanel {
   private void setupSideBox() {
     sideBox.setSpacing(10);
 
-    deliveryButton.setText("Dostawa");
+    deliveryButton.setText("Wybierz miejsce dostawy");
     deliveryButton.setOnAction(event -> {
       new NewDeliveryDialog(newOrder, stage);
       refresh();

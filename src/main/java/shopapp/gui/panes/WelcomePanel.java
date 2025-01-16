@@ -15,7 +15,7 @@ public class WelcomePanel {
     this.stage = stage;
 
     // Setup
-    AnchorPane.setTopAnchor(pane, 50.0);
+    AnchorPane.setTopAnchor(pane, 60.0);
     AnchorPane.setBottomAnchor(pane, 0.0);
     AnchorPane.setLeftAnchor(pane, 80.0);
     AnchorPane.setRightAnchor(pane, 0.0);
