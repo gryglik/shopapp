@@ -32,10 +32,10 @@ public class AssignmentsPanel extends WelcomePanel {
     addTaskButton = new Button("Dodaj zadanie");
     addTaskButton.getStyleClass().add("assignments-panel-button");
 
-    newOrderButton = new Button("Nowe Zamówienie");
+    newOrderButton = new Button("Nowe zamówienie");
     newOrderButton.getStyleClass().add("assignments-panel-button");
 
-    checkStateButton = new Button("Sprawdź Status");
+    checkStateButton = new Button("Sprawdź status");
     checkStateButton.getStyleClass().add("assignments-panel-button");
 
     warehouseButton = new Button("Magazyn");

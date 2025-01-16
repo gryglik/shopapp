@@ -39,7 +39,7 @@
   -fx-border-color: none;
   -fx-text-fill: rgb(0, 0, 0);
   -fx-font-weight: bold;
-  -fx-font-size: 21px;
+  -fx-font-size: 22px;
   -fx-padding: 10px;
 }
 
@@ -96,6 +96,8 @@
   -fx-background-color: transparent;
   -fx-font-size: 20px;
   -fx-border-color: none;
+  -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 5, 0, 0, 1);
+  -fx-opacity: 0.6;
 }
 
 .separator {
