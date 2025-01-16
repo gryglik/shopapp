@@ -30,6 +30,8 @@ INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (defaul
 INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 8, 1, 2);
 INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 7, 2, 2);
 
+INSERT INTO employee_data (employee_data_id, employee_id, address, salary) VALUES(default, 1, '1', 5000)
+
 INSERT INTO tasks (id, name) VALUES (default, 'A');
 INSERT INTO tasks (id, name) VALUES (default, 'B');
 INSERT INTO tasks (id, name) VALUES (default, 'C');
