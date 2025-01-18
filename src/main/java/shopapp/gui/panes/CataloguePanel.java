@@ -1,6 +1,5 @@
 package shopapp.gui.panes;
 
-import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 
 import javafx.collections.FXCollections;
@@ -13,7 +12,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.*;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import shopapp.gui.dialogs.AddItemDialog;
@@ -154,11 +156,12 @@ public class CataloguePanel extends WelcomePanel {
 
   private ImageView createImageView(Item item) {
     InputStream inputStream;
-    if (item.getImage() == null) {
-      inputStream = getClass().getResourceAsStream("/images/no_photo.jpg");
-    } else {
-      inputStream = new ByteArrayInputStream(item.getImage());
-    }
+    // if (item.getImage() == null) {
+    //   inputStream = getClass().getResourceAsStream("/images/no_photo.jpg");
+    // } else {
+    //   inputStream = new ByteArrayInputStream(item.getImage());
+    // }
+    inputStream = getClass().getResourceAsStream("/images/no_photo.jpg");
     ImageView imageView = new ImageView(new Image(inputStream));
     imageView.setFitHeight(150);
     imageView.setPreserveRatio(true);

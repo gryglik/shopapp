@@ -1,17 +1,15 @@
 package shopapp.repository;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
-import jakarta.persistence.criteria.Expression;
 
-import shopapp.model.AssignedTask;
-import shopapp.model.Employee;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import shopapp.model.AssignedTask;
+import shopapp.model.Employee;
 
 public class AssignedTaskRepository {
   public List<AssignedTask> findByEmployeeIDAndDate(Employee employee, LocalDate date) {
@@ -45,17 +43,11 @@ public class AssignedTaskRepository {
     CriteriaQuery<AssignedTask> query = cb.createQuery(AssignedTask.class);
     Root<AssignedTask> root = query.from(AssignedTask.class);
 
-
-    // String desiredMonthYear = date.substring(0, 7);  // "yyyy/MM"
-
-    Expression<Integer> monthExpression = cb.function("MONTH", Integer.class, root.get("dateStart"));
-    Expression<Integer> yearExpression = cb.function("YEAR", Integer.class, root.get("dateStart"));
-
-    Predicate monthPredicate = cb.equal(monthExpression, date.getMonthValue());
-    Predicate yearPredicate = cb.equal(yearExpression, date.getYear());
+    Predicate dateGePredicate = cb.greaterThanOrEqualTo(root.get("dateStart"), LocalDate.of(date.getYear(), date.getMonthValue(), 1));
+    Predicate dateLtPredicate = cb.lessThan(root.get("dateStart"), LocalDate.of(date.getYear(), date.getMonthValue(), 1).plusMonths(1));
     Predicate employeePredicate = cb.equal(root.get("employee"), employee);
 
-    query.select(root).where(cb.and(monthPredicate, yearPredicate, employeePredicate));
+    query.select(root).where(cb.and(dateGePredicate, dateLtPredicate, employeePredicate));
 
     List<AssignedTask> assignedTask;
     try {
