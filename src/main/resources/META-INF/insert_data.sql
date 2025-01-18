@@ -62,19 +62,3 @@ INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, ho
 INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 3, 1, '2025-01-20', 8, 3);
 
 commit;
-
-select * from ASSIGNED_TASKS;
-
-select
-  at1_0.id,
-  at1_0.date_start,
-  at1_0.employee_id,
-  at1_0.hours,
-  at1_0.start_hour,
-  at1_0.task_id
-from
-  assigned_tasks at1_0
-where
-  EXTRACT(MONTH FROM at1_0.date_start)=1
-  and EXTRACT(YEAR FROM at1_0.date_start)=2025
-  and at1_0.employee_id=1;

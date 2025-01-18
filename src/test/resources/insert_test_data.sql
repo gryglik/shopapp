@@ -27,7 +27,7 @@ INSERT INTO orders (order_id, status, employee_id, delivery_id) VALUES (default,
 INSERT INTO orders (order_id, status, employee_id, delivery_id) VALUES (default, default, 1, 2);
 
 INSERT INTO warehouses (id, name, type, address_id) VALUES (default, 'Główny', 1, 1);
-INSERT INTO warehouses (id, name, type, address_id) VALUES (default, 'Sklep', 0, 2)
+INSERT INTO warehouses (id, name, type, address_id) VALUES (default, 'Sklep', 0, 2);
 
 INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 1, 1, 1);
 INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 2, 2, 1);
