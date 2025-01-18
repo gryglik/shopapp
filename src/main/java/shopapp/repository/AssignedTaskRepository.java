@@ -45,6 +45,7 @@ public class AssignedTaskRepository {
 
     Predicate dateGePredicate = cb.greaterThanOrEqualTo(root.get("dateStart"), LocalDate.of(date.getYear(), date.getMonthValue(), 1));
     Predicate dateLtPredicate = cb.lessThan(root.get("dateStart"), LocalDate.of(date.getYear(), date.getMonthValue(), 1).plusMonths(1));
+
     Predicate employeePredicate = cb.equal(root.get("employee"), employee);
 
     query.select(root).where(cb.and(dateGePredicate, dateLtPredicate, employeePredicate));

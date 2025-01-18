@@ -43,5 +43,7 @@ Michał Gryglicki
 # Makieta interfejsu
 ![makieta głównego interfejsu](attachments/interface_main_page.png)
 
+# Projekt bazy danych
+
 # Technologie
 - Java + Swing/React + MySQL
