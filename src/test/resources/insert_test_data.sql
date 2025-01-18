@@ -1,0 +1,60 @@
+INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(1, 'Menadzer', 10000, 25000);
+INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(2, 'Sprzedawca', 4000, 6000);
+INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(3, 'Magazynier', 7000, 9000);
+INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(4, 'Obsluga sklepu', 5000, 7000);
+
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Jan', 'Kowalski', 'jan.kowalski@example.com', '123456789', 1);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Edyta', 'Nowakowska', 'edyta.nowakowska@example.com', '987654321', 2);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Anna', 'Malinowska', 'anna.malinowska@example.com', '987654321', 3);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Jacek', 'Lipinski', 'jacek.lipinski@example.com', '987654321', 4);
+
+INSERT INTO employee_credentials (employee_credentials_id, username, password, employee_id) VALUES (default, '1', '1', 1);
+INSERT INTO employee_credentials (employee_credentials_id, username, password, employee_id) VALUES (default, '2', '2', 2);
+INSERT INTO employee_credentials (employee_credentials_id, username, password, employee_id) VALUES (default, '3', '3', 3);
+INSERT INTO employee_credentials (employee_credentials_id, username, password, employee_id) VALUES (default, '4', '4', 4);
+
+INSERT INTO items (id, name, price, colour, length, width, height, image) VALUES (default, 'TEODORES Chair', 149, 'blue', 54.0, 46.0, 80.0, null);
+INSERT INTO items (id, name, price, colour, length, width, height, image) VALUES (default, 'JANINGE Chair', 199, 'white', 46, 50, 76, null);
+INSERT INTO items (id, name, price, colour, length, width, height, image) VALUES (default, 'OSTANO Chair', 89, 'green', 46, 45, 76, null);
+
+INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Małżowa 5', 'Wrocław',  '09-876');
+INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Kwiatowa 7', 'Wrocław',  '09-876');
+
+INSERT INTO deliveries (delivery_id, type, address_id) VALUES (default, 0, 1);
+INSERT INTO deliveries (delivery_id, type, address_id) VALUES (default, 1, 2);
+
+INSERT INTO orders (order_id, status, employee_id, delivery_id) VALUES (default, default, 1, 1);
+INSERT INTO orders (order_id, status, employee_id, delivery_id) VALUES (default, default, 1, 2);
+
+INSERT INTO warehouses (id, name, type, address_id) VALUES (default, 'Główny', 1, 1);
+INSERT INTO warehouses (id, name, type, address_id) VALUES (default, 'Sklep', 0, 2);
+
+INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 1, 1, 1);
+INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 2, 2, 1);
+INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 8, 1, 2);
+INSERT INTO warehouse_items (id, quantity, item_id, warehouse_id) VALUES (default, 7, 2, 2);
+
+INSERT INTO tasks (id, name) VALUES (default, 'A');
+INSERT INTO tasks (id, name) VALUES (default, 'B');
+INSERT INTO tasks (id, name) VALUES (default, 'C');
+INSERT INTO tasks (id, name) VALUES (default, 'D');
+
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 1, '2025-01-14', 8, 3);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 2, '2025-01-14', 11, 2);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 3, '2025-01-14', 13, 1);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 1, '2025-01-14', 14, 2);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 2, '2025-01-15', 10, 4);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 4, '2025-01-15', 14, 2);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 1, '2025-01-16', 14, 2);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 2, '2025-01-16', 16, 2);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 3, '2025-01-16', 9, 3);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 3, '2025-01-17', 8, 3);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 2, '2025-01-17', 10, 3);
+
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 2, 2, '2025-01-16', 14, 2);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 2, 2, '2025-01-16', 16, 2);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 2, 3, '2025-01-17', 8, 3);
+
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 3, 4, '2025-01-16', 14, 2);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 3, 3, '2025-01-18', 8, 3);
+INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 3, 1, '2025-01-20', 8, 3);

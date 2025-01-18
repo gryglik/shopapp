@@ -1,9 +1,5 @@
 package shopapp.model;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -41,12 +37,6 @@ public class Item {
   @Column(name = "height", nullable = false)
   private Integer height;
 
-  @Column(name = "image", nullable = true, length = 102400)
-  private byte[] image;
-
-  // TODO: Implement test for this method
-  public void setImageFromPath(String imagePath) throws IOException {
-    Path path = Path.of(imagePath);
-    this.image = Files.readAllBytes(path);
-  }
+  @Column(name = "image", nullable = true, unique = true)
+  private String image;
 }

@@ -80,15 +80,14 @@ public class ItemRepository {
                               "AND i.colour = :colour " +
                               "AND i.length = :length " +
                               "AND i.width = :width " +
-                              "AND i.height = :height " +
-                              "AND i.image = :image", Long.class)
+                              "AND i.height = :height "
+                              , Long.class)
               .setParameter("name", item.getName())
               .setParameter("price", item.getPrice())
               .setParameter("colour", item.getColour())
               .setParameter("length", item.getLength())
               .setParameter("width", item.getWidth())
               .setParameter("height", item.getHeight())
-              .setParameter("image", item.getImage())
               .getSingleResult();
 
       return count > 0;

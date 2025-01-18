@@ -1,14 +1,16 @@
 package shopapp.repository;
 
-import shopapp.model.*;
-import shopapp.service.TaskService;
-
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
+
+import shopapp.model.AssignedTask;
+import shopapp.model.Employee;
+import shopapp.model.Task;
+import shopapp.service.TaskService;
 
 public class AssignedTaskTest {
 
@@ -17,11 +19,11 @@ public class AssignedTaskTest {
     // Creating employee
     EmployeeRepository er = new EmployeeRepository();
     Employee employee = er.findById(1);
-    LocalDate date = LocalDate.parse("2025-01-12");
+    LocalDate date = LocalDate.parse("2025-01-14");
+
     // Creating assigned task
     AssignedTaskRepository assignedTaskRepository = new AssignedTaskRepository();
     List<AssignedTask>assignedTasks = assignedTaskRepository.findByEmployeeIDAndDate(employee, date);
-
 
     // Accessing assigned tasks
     assertTrue(assignedTasks.get(0).getDateStart().equals(date));
@@ -33,7 +35,7 @@ public class AssignedTaskTest {
     // Creating employee
     EmployeeRepository er = new EmployeeRepository();
     Employee employee = er.findById(1);
-    LocalDate date = LocalDate.parse("2025-01-12");
+    LocalDate date = LocalDate.parse("2025-01-14");
 
     // Creating assigned task
     AssignedTaskRepository assignedTaskRepository = new AssignedTaskRepository();

@@ -4,36 +4,50 @@
              xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd"
              version="3.0">
 
-    <persistence-unit name="memory database">
+    <persistence-unit name="test">
         <description>
-          none
+          H2 test database
         </description>
-
-        <class>shopapp.model.User</class>
-        <class>shopapp.model.Item</class>
 
         <properties>
             <!-- Database connection settings -->
             <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:db1;DB_CLOSE_DELAY=-1" />
             <property name="jakarta.persistence.jdbc.user" value="sa" />
             <property name="jakarta.persistence.jdbc.password" value="" />
-            <property name="jakarta.persistence.sql-load-script-source" value="data.sql"/>
-
-            <!-- SQL scripts -->
 
             <!-- Automatically export the schema -->
-            <property name="jakarta.persistence.schema-generation.database.action" value="create-drop" />
+            <property name="jakarta.persistence.schema-generation.database.action" value="drop-and-create"/>
+
+            <!-- Load data from data.sql -->
+            <property name="jakarta.persistence.sql-load-script-source" value="insert_test_data.sql"/>
+
+            <!-- Hibernate settings -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.H2Dialect" />
 
             <!-- Echo all executed SQL to console -->
             <property name="hibernate.show_sql" value="true" />
             <property name="hibernate.format_sql" value="true" />
             <property name="hibernate.highlight_sql" value="true" />
-
-            <property name="hibernate.hbm2ddl.auto" value="create-drop"/>
-            <!-- <property name="hibernate.hbm2ddl.import_files" value="data.sql"/> -->
-
        </properties>
+    </persistence-unit>
 
+    <persistence-unit name="production">
+        <description>
+          Production Oracle database
+        </description>
+
+        <properties>
+            <!-- Database connection settings -->
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:oracle:thin:@ora4.ii.pw.edu.pl:1521/pdb1.ii.pw.edu.pl" />
+            <property name="jakarta.persistence.jdbc.user" value="z11" />
+            <property name="jakarta.persistence.jdbc.password" value="fsdasb" />
+            <property name="jakarta.persistence.jdbc.driver" value="oracle.jdbc.OracleDriver" />
+
+            <!-- Echo all executed SQL to console -->
+            <property name="hibernate.show_sql" value="true" />
+            <property name="hibernate.format_sql" value="true" />
+            <property name="hibernate.highlight_sql" value="true" />
+       </properties>
     </persistence-unit>
 
 </persistence>
