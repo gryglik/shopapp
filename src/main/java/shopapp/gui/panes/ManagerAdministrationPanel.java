@@ -20,6 +20,10 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 // import lombok.Getter;
 import shopapp.model.Employee;
+import shopapp.model.EmployeeData;
+import shopapp.model.Position;
+import shopapp.repository.*;
+import shopapp.service.EmployeeDataService;
 import shopapp.service.EmployeeService;
 
 public class ManagerAdministrationPanel extends WelcomePanel {
@@ -64,6 +68,19 @@ public class ManagerAdministrationPanel extends WelcomePanel {
         Label resultEmailLabel = new Label("Email:");
         TextField resultEmailField = new TextField();
         resultEmailField.setEditable(false);
+
+        Label resultPositionLabel = new Label("Stanowisko:");
+        TextField resultPositionField = new TextField();
+        resultPositionField.setEditable(false);
+
+        Label resultSalaryLabel = new Label("Wynagrodzenie:");
+        TextField resultSalaryField = new TextField();
+        resultSalaryField.setEditable(false);
+
+        Label resultAddressLabel = new Label("Adres:");
+        TextField resultAddressField = new TextField();
+        resultAddressField.setEditable(false);
+
         Button searchButton = new Button("Szukaj");
 
         searchButton.setOnAction(event -> {
@@ -72,21 +89,33 @@ public class ManagerAdministrationPanel extends WelcomePanel {
                 Employee employee = selectedEmployee;
                 resultIdField.setText(employee.getId().toString());
                 resultEmailField.setText(employee.getEmail());
+
+                resultPositionField.setText(employee.getPosition().getName());
+
+                EmployeeDataService eds = new EmployeeDataService();
+                EmployeeData eData = eds.getEmployeeData(employee);
+                resultSalaryField.setText(eData.getSalary().toString());
+                resultAddressField.setText(eData.getAddress().fullAddresText());
+
             } catch (NumberFormatException e) {
                 resultIdField.setText("Błąd");
             }
         });
 
-
-        // Dodanie elementów do GridPane
         gridPane.add(titleBox, 0, 0, 3, 1);
-        gridPane.add(nameLabel, 0, 2);
-        gridPane.add(chooseEmployeeBox, 1, 2);
-        gridPane.add(searchButton, 2, 2);
-        gridPane.add(resultIdLabel, 0, 4);
-        gridPane.add(resultIdField, 1, 4, 2, 1);
-        gridPane.add(resultEmailLabel, 0, 6);
-        gridPane.add(resultEmailField, 1, 6, 2, 1);
+        gridPane.add(nameLabel, 0, 1);
+        gridPane.add(chooseEmployeeBox, 1, 1);
+        gridPane.add(searchButton, 2, 1);
+        gridPane.add(resultIdLabel, 0, 2);
+        gridPane.add(resultIdField, 1, 2, 2, 1);
+        gridPane.add(resultEmailLabel, 0, 3);
+        gridPane.add(resultEmailField, 1, 3, 2, 1);
+        gridPane.add(resultPositionLabel, 0, 4);
+        gridPane.add(resultPositionField, 1, 4, 2, 1);
+        gridPane.add(resultSalaryLabel, 0, 5);
+        gridPane.add(resultSalaryField, 1, 5, 2, 1);
+        gridPane.add(resultAddressLabel, 0, 6);
+        gridPane.add(resultAddressField, 1, 6, 2, 1);
 
         VBox vbox = new VBox(gridPane);
         AnchorPane.setTopAnchor(vbox, 0.0);
