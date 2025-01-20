@@ -20,8 +20,9 @@ public class EmployeeData {
   @JoinColumn(name = "employee_id", nullable = false)
   private Employee employee;
 
-  @Column(name = "address", nullable = false)
-  private String address;
+  @OneToOne
+  @JoinColumn(name = "address", nullable = false)
+  private Address address;
 
   @Column(name = "salary", nullable = false)
   private Integer salary;
