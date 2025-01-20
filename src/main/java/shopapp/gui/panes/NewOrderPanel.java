@@ -1,6 +1,5 @@
 package shopapp.gui.panes;
 
-import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
@@ -72,6 +71,7 @@ public class NewOrderPanel extends WelcomePanel {
     setupMainBox();
     createNewOrder();
     refresh();
+    mainBox.getStyleClass().add("vbox");
 
     pane.getChildren().addAll(mainBox);
   }
@@ -87,8 +87,6 @@ public class NewOrderPanel extends WelcomePanel {
   }
 
   private void setupMainBox() {
-    mainBox.setSpacing(10);
-    mainBox.setPadding(new Insets(10));
     mainBox.prefWidthProperty().bind(pane.widthProperty());
     mainBox.prefHeightProperty().bind(pane.heightProperty());
 

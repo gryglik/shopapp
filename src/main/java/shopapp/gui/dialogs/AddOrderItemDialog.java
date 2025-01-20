@@ -44,7 +44,7 @@ public class AddOrderItemDialog {
     Label searchLabel = new Label("Wyszukaj produkt:");
     TextField searchField = new TextField();
 
-    Label nameLabel = new Label("nazwa:");
+    Label nameLabel = new Label("Nazwa:");
     Label nameField = new Label();
 
     Label priceLabel = new Label("Cena:");
