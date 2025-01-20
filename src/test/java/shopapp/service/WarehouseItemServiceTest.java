@@ -35,8 +35,10 @@ public class WarehouseItemServiceTest {
     assertEquals(1, item.getQuantity());
 
     WarehouseItemService warehouseService = new WarehouseItemService();
+    ItemService itemService = new ItemService();
+    Item item2 = itemService.getItemByID(1);
 
-    warehouseService.addById(1, 5, 1);
+    warehouseService.addById(item2, 5, 1);
 
     items = warehouseRepository.findAllFromWarehouse(1);
     item = items.get(0);
@@ -54,7 +56,7 @@ public class WarehouseItemServiceTest {
     assertNull(warehouseItemRepository.findByItemAndWarehouse(item, warehouse));
 
     WarehouseItemService warehouseItemService = new WarehouseItemService();
-    warehouseItemService.addById(3, 2, 2);
+    warehouseItemService.addById(item, 2, 2);
 
     WarehouseItem wItem = warehouseItemRepository.findByItemAndWarehouse(item, warehouse);
     assertEquals(2, wItem.getQuantity());
@@ -64,8 +66,9 @@ public class WarehouseItemServiceTest {
   @Test
   public void addNegativeQuantityThrowsExceptionTest() {
     WarehouseItemService warehouseService = new WarehouseItemService();
-
+    ItemRepository itemRepository = new ItemRepository();
+    Item item = itemRepository.findById(3);
     assertThrows(IllegalArgumentException.class, () ->
-            warehouseService.addById(1, -5, 1));
+            warehouseService.addById(item, -5, 1));
   }
 }
