@@ -1,0 +1,4 @@
+-- wyzwalacz, który przed dodaniem nowego taska przeliczy ilość godzin przypisanych
+-- w tym miesiącu (nie może przekraczać 200),
+-- sprawdzi czy został zachowany min. 11h odstęp między kolejnymi dniami w pracy
+--
