@@ -2,16 +2,12 @@ package shopapp.gui.panes;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.geometry.HPos;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Text;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
@@ -20,13 +16,11 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 // import lombok.Getter;
 import shopapp.model.Employee;
-import shopapp.model.EmployeeData;
-import shopapp.model.Position;
-import shopapp.repository.*;
-import shopapp.service.EmployeeDataService;
 import shopapp.service.EmployeeService;
 
 public class ManagerAdministrationPanel extends WelcomePanel {
+    private final EmployeeService employeeService = new EmployeeService();
+
     public ManagerAdministrationPanel(Stage stage) {
         super(stage);
         pane.getStyleClass().add("manager-administration-panel");
@@ -54,9 +48,7 @@ public class ManagerAdministrationPanel extends WelcomePanel {
         titleBox.getChildren().addAll(titleLabel, titleSeparator);
 
         Label nameLabel = new Label("Imię i nazwisko:");
-        // TextField nameField = new TextField();
-        EmployeeService emplRep = new EmployeeService();
-        ObservableList<Employee> employees = FXCollections.observableArrayList(emplRep.getAllEmployees());
+        ObservableList<Employee> employees = FXCollections.observableArrayList(employeeService.getAllEmployees());
         ChoiceBox<Employee> chooseEmployeeBox = new ChoiceBox<>(employees);
 
 
@@ -85,17 +77,14 @@ public class ManagerAdministrationPanel extends WelcomePanel {
 
         searchButton.setOnAction(event -> {
             try {
-                Employee selectedEmployee = chooseEmployeeBox.getValue();
-                Employee employee = selectedEmployee;
+                Employee employee = chooseEmployeeBox.getValue();
                 resultIdField.setText(employee.getId().toString());
                 resultEmailField.setText(employee.getEmail());
 
                 resultPositionField.setText(employee.getPosition().getName());
 
-                EmployeeDataService eds = new EmployeeDataService();
-                EmployeeData eData = eds.getEmployeeData(employee);
-                resultSalaryField.setText(eData.getSalary().toString());
-                resultAddressField.setText(eData.getAddress().fullAddresText());
+                resultSalaryField.setText(employee.getSalary().toString());
+                resultAddressField.setText(employee.getAddress().fullAddresText());
 
             } catch (NumberFormatException e) {
                 resultIdField.setText("Błąd");

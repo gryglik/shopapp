@@ -1,7 +1,5 @@
 package shopapp.model;
 
-import java.util.List;
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -28,12 +26,17 @@ public class Employee {
   @Column(name = "phone_number", nullable = false)
   private String phoneNumber;
 
+  @Column(name = "salary", nullable = false)
+  private Integer salary;
+
+  @ManyToOne
+  @JoinColumn(name = "address_id", nullable = false)
+  private Address address;
+
   @JoinColumn(name = "position_id")
   @ManyToOne
   private Position position;
 
-  // @OneToMany(mappedBy = "employee")
-  // private List<AssignedTask> assignedTasks;
   @Override
   public String toString() {
     return firstName + " " + lastName;
