@@ -44,6 +44,10 @@ public class Order {
   @JoinColumn(name = "delivery_id", nullable = true)
   private Delivery delivery;
 
+  @ManyToOne
+  @JoinColumn(name = "client_id", nullable = true)
+  private Client client;
+
   @PrePersist
   protected void onCreate() {
     if (status == null) {

@@ -10,7 +10,7 @@ public class OrderItemTest {
   public void createOrderItem() {
     Position position = new Position(1, "Sprzedawca", 6000, 7000);
     Employee employee = new Employee(1, "Jan", "Kowalski", "jan.kowalski@example.com", "123456789", position);
-    Order order = new Order(1, null, employee, null);
+    Order order = new Order(1, null, employee, null, null);
     Item item = new Item(1, "chair", 199f, "blue", 60, 70, 150, null);
 
     OrderItem orderItem = new OrderItem(1, 3, item, order);

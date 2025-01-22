@@ -6,6 +6,7 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
+import shopapp.model.Client;
 import shopapp.model.Employee;
 import shopapp.model.Order;
 import shopapp.model.OrderItem;
@@ -15,13 +16,17 @@ public class OrderItemServiceTest {
   @Test
   public void getOrderItemsByOrderBasic() {
     EmployeeService employeeService = new EmployeeService();
+    ClientService clientService = new ClientService();
     OrderService orderService = new OrderService();
     OrderItemService orderItemService = new OrderItemService();
     ItemService itemService = new ItemService();
 
     Employee employee = employeeService.authenticate("1", "1");
 
-    Order order = new Order(null, null, employee, null);
+    Client client = new Client(null, "Andrzej", "Kowalski", "a.kowalski@example.com", "123456789");
+    clientService.create(client);
+
+    Order order = new Order(null, null, employee, null, client);
     orderService.create(order);
 
     OrderItem item1 = new OrderItem(null, 2, itemService.getItemByID(1), order);
@@ -37,13 +42,17 @@ public class OrderItemServiceTest {
   @Test
   public void getTotalPriceBasic() {
     EmployeeService employeeService = new EmployeeService();
+    ClientService clientService = new ClientService();
     OrderService orderService = new OrderService();
     OrderItemService orderItemService = new OrderItemService();
     ItemService itemService = new ItemService();
 
     Employee employee = employeeService.authenticate("1", "1");
 
-    Order order = new Order(null, null, employee, null);
+    Client client = new Client(null, "Andrzej", "Kowalski", "a.kowalski@example.com", "123456789");
+    clientService.create(client);
+
+    Order order = new Order(null, null, employee, null, client);
     orderService.create(order);
 
     OrderItem item1 = new OrderItem(null, 2, itemService.getItemByID(1), order);

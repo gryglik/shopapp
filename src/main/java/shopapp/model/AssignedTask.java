@@ -20,7 +20,7 @@ import lombok.NoArgsConstructor;
 public class AssignedTask {
 
   @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "id")
+  @Column(name = "assigned_task_id")
   private Integer id;
 
   @ManyToOne

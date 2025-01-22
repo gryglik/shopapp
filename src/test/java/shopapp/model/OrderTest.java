@@ -13,7 +13,8 @@ public class OrderTest {
   public void createOrder() {
     Position position = new Position(1, "Sprzedawca", 6000, 7000);
     Employee employee = new Employee(1, "Jan", "Kowalski", "jan.kowalski@example.com", "123456789", position);
-    Order order = new Order(1, OrderStatus.NEW,  employee, null);
+    Client client = new Client(1, "Adam", "Nowak", "a.nowak@example.com", "987654321");
+    Order order = new Order(1, OrderStatus.NEW,  employee, null, client);
 
     assertNotNull(order);
     assertEquals(1, (int) order.getId());
@@ -24,5 +25,10 @@ public class OrderTest {
     assertEquals("jan.kowalski@example.com", order.getEmployee().getEmail());
     assertEquals("123456789", order.getEmployee().getPhoneNumber());
     assertEquals(order.getEmployee().getPosition(), position);
+    assertEquals(1, order.getClient().getId());
+    assertEquals("Adam", order.getClient().getFirstName());
+    assertEquals("Nowak", order.getClient().getLastName());
+    assertEquals("a.nowak@example.com", order.getClient().getEmail());
+    assertEquals("987654321", order.getClient().getPhoneNumber());
   }
 }

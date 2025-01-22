@@ -10,7 +10,7 @@
 
 }
 
-.button {
+Button {
   -fx-background-color: #EAF4F8;
   -fx-text-fill: #2B2B2B;
   -fx-font-size: 15px;
@@ -22,18 +22,18 @@
   -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.1), 5, 0, 0, 1);
 }
 
-.button:hover {
+Button:hover {
   -fx-background-color: #D6E8EF;
   -fx-text-fill: #424242;
   -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 5, 0, 0, 1);
 }
 
-.button:pressed {
+Button:pressed {
   -fx-background-color: #C8DDE5;
   -fx-effect: none;
 }
 
-.label {
+Label {
   -fx-text-fill: black;
   -fx-font-size: 16px;
 }
@@ -73,4 +73,13 @@
 
 .hbox > * {
   -fx-margin: 10;
+}
+
+HBox, VBox {
+  -fx-spacing: 10;
+}
+
+GridPane {
+  -fx-hgap: 7;
+  -fx-vgap: 7;
 }
