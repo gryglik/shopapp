@@ -1,7 +1,6 @@
 package shopapp.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
@@ -15,12 +14,11 @@ public class DeliveryServiceTest {
     AddressService addressService = new AddressService();
 
     Address address = addressService.getAddressById(1);
-    Delivery delivery = deliveryService.create(new Delivery(null, Delivery.DeliveryType.COURIER, address));
 
-    assertTrue(delivery.getId() != null);
+    Delivery delivery = new Delivery(null, Delivery.DeliveryType.COURIER, address);
+    deliveryService.create(delivery);
 
     Delivery foundDelivery = deliveryService.findById(delivery.getId());
-    assertEquals(Delivery.DeliveryType.COURIER, foundDelivery.getType());
-    assertEquals(address.getId(), foundDelivery.getAddress().getId());
+    assertEquals(foundDelivery, delivery);
   }
 }

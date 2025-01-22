@@ -11,6 +11,7 @@ import javafx.stage.Stage;
 import shopapp.gui.MainWindow;
 import shopapp.gui.dialogs.AddOrderItemDialog;
 import shopapp.gui.dialogs.ErrorDialog;
+import shopapp.gui.dialogs.NewClientDialog;
 import shopapp.gui.dialogs.NewDeliveryDialog;
 import shopapp.gui.views.OrderItemsTableView;
 import shopapp.model.Order;
@@ -29,6 +30,7 @@ public class NewOrderPanel extends WelcomePanel {
   private final VBox mainBox = new VBox();
   private final HBox orderBox = new HBox();
   private final VBox sideBox = new VBox();
+  private final GridPane clientSummaryBox = new GridPane();
   private final GridPane summaryBox = new GridPane();
   private final HBox bottomButtonBox = new HBox();
 
@@ -37,6 +39,17 @@ public class NewOrderPanel extends WelcomePanel {
 
   // Labels
   private final Label newOrderLabel = new Label();
+
+  private final Label clientLabel = new Label();
+  private final Label firstNameLabel = new Label();
+  private final Label firstNameValueLabel = new Label();
+  private final Label lastNameLabel = new Label();
+  private final Label lastNameValueLabel = new Label();
+  private final Label emailLabel = new Label();
+  private final Label emailValueLabel = new Label();
+  private final Label phoneNumberLabel = new Label();
+  private final Label phoneNumberValueLabel = new Label();
+
   private final Label deliveryLabel = new Label();
   private final Label deliveryTypeLabel = new Label();
   private final Label deliveryTypeValueLabel = new Label();
@@ -51,9 +64,11 @@ public class NewOrderPanel extends WelcomePanel {
   private final Label totalValueLabel = new Label();
   private final Label statusLabel = new Label();
   private final Label statusValueLabel = new Label();
+
   private final Label successLabel = new Label();
 
   // Buttons
+  private final Button clientButton = new Button();
   private final Button deliveryButton = new Button();
   private final Button addButton = new Button();
   private final Button cancelButton = new Button();
@@ -77,7 +92,7 @@ public class NewOrderPanel extends WelcomePanel {
   }
 
   private void createNewOrder() {
-    Order order = new Order(null, null, MainWindow.getEmployee(), null);
+    Order order = new Order(null, null, MainWindow.getEmployee(), null, null);
     try {
       orderService.create(order);
     } catch (Exception e) {
@@ -97,33 +112,62 @@ public class NewOrderPanel extends WelcomePanel {
   }
 
   private void setupOrderBox() {
-    orderBox.setSpacing(10);
     HBox.setHgrow(orderItemsTableView, Priority.SOMETIMES);
     setupSideBox();
     orderBox.getChildren().addAll(orderItemsTableView, sideBox);
   }
 
   private void setupSideBox() {
-    sideBox.setSpacing(10);
+    clientButton.setText("Wybierz klienta");
+    clientButton.setOnAction(event -> {
+      new NewClientDialog(newOrder, stage);
+      refresh();
+    });
+    clientButton.setMaxWidth(Double.MAX_VALUE);
+    HBox.setHgrow(clientButton, Priority.ALWAYS);
+
+    setupClientSummaryBox();
 
     deliveryButton.setText("Wybierz miejsce dostawy");
     deliveryButton.setOnAction(event -> {
       new NewDeliveryDialog(newOrder, stage);
       refresh();
     });
-    VBox.setVgrow(spacer2, Priority.ALWAYS);
-    setupSummaryBox();
-
-    sideBox.setPrefWidth(summaryBox.getPrefWidth());
     deliveryButton.setMaxWidth(Double.MAX_VALUE);
     HBox.setHgrow(deliveryButton, Priority.ALWAYS);
 
-    sideBox.getChildren().addAll(spacer2, deliveryButton, summaryBox);
+    setupSummaryBox();
+
+    sideBox.setPrefWidth(summaryBox.getPrefWidth());
+    sideBox.getChildren().addAll(clientButton, clientSummaryBox, deliveryButton, summaryBox);
+  }
+
+  private void setupClientSummaryBox() {
+    clientSummaryBox.setVgap(5);
+
+    clientLabel.setText("Klient:");
+    clientLabel.getStyleClass().add("label-bold");
+
+    firstNameLabel.setText("Imię:");
+
+    lastNameLabel.setText("Nazwisko:");
+
+    emailLabel.setText("Email:");
+
+    phoneNumberLabel.setText("Telefon:");
+
+    clientSummaryBox.add(clientLabel, 0, 0);
+    clientSummaryBox.add(firstNameLabel, 0, 1);
+    clientSummaryBox.add(firstNameValueLabel, 1, 1);
+    clientSummaryBox.add(lastNameLabel, 0, 2);
+    clientSummaryBox.add(lastNameValueLabel, 1, 2);
+    clientSummaryBox.add(emailLabel, 0, 3);
+    clientSummaryBox.add(emailValueLabel, 1, 3);
+    clientSummaryBox.add(phoneNumberLabel, 0, 4);
+    clientSummaryBox.add(phoneNumberValueLabel, 1, 4);
   }
 
   private void setupSummaryBox() {
-    summaryBox.setVgap(5);
-
     deliveryLabel.setText("Dostawa:");
     deliveryLabel.getStyleClass().add("label-bold");
 
@@ -219,6 +263,13 @@ public class NewOrderPanel extends WelcomePanel {
     orderItemsTableView.getItems().addAll(orderItemService.getOrderItemsByOrder(newOrder));
 
     newOrderLabel.setText("Nowe Zamówienie" + " nr " + newOrder.getId());
+
+    if (newOrder.getClient() != null) {
+      firstNameValueLabel.setText(newOrder.getClient().getFirstName());
+      lastNameValueLabel.setText(newOrder.getClient().getLastName());
+      emailValueLabel.setText(newOrder.getClient().getEmail());
+      phoneNumberValueLabel.setText(newOrder.getClient().getPhoneNumber());
+    }
 
     if (newOrder.getDelivery() != null) {
       deliveryTypeValueLabel.setText(newOrder.getDelivery().getType().toString());

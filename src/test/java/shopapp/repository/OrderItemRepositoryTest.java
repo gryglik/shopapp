@@ -6,6 +6,7 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
+import shopapp.model.Client;
 import shopapp.model.Employee;
 import shopapp.model.Order;
 import shopapp.model.OrderItem;
@@ -15,13 +16,16 @@ public class OrderItemRepositoryTest {
   public void createOrderItemBasic() {
     // Repositories
     EmployeeCredentialsRepository ec = new EmployeeCredentialsRepository();
-
+    ClientRepository clientRepository = new ClientRepository();
     OrderRepository orderRepository = new OrderRepository();
 
     // Creating order
     Employee employee = ec.findByUsername("1").getEmployee();
 
-    Order order = new Order(null, null, employee, null);
+    Client client = new Client(null, "Adam", "Nowak", "a.nowak@example.com", "987654321");
+    clientRepository.create(client);
+
+    Order order = new Order(null, null, employee, null, client);
     orderRepository.create(order);
 
     // Creating order items

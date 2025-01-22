@@ -1,7 +1,5 @@
 package shopapp.gui.dialogs;
 
-import shopapp.model.Item;
-
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -10,6 +8,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import shopapp.model.Item;
 import shopapp.model.Order;
 import shopapp.model.OrderItem;
 import shopapp.service.ItemService;
@@ -37,9 +36,7 @@ public class AddOrderItemDialog {
 
   private GridPane createMainGridPane(Stage newOrderItemStage, Order order) {
     GridPane mainGridPane = new GridPane();
-    mainGridPane.setPadding(new Insets(10));
-    mainGridPane.setHgap(20);
-    mainGridPane.setVgap(10);
+    mainGridPane.setPadding(new Insets(20));
 
     Label searchLabel = new Label("Wyszukaj produkt:");
     TextField searchField = new TextField();

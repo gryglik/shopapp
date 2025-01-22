@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
 public class Item {
 
   @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "id")
+  @Column(name = "item_id")
   private Integer id;
 
   @Column(name = "name", nullable = false)

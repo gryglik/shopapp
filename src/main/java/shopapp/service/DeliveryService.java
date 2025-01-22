@@ -3,24 +3,12 @@ package shopapp.service;
 import jakarta.persistence.EntityManager;
 import shopapp.model.Delivery;
 import shopapp.repository.DatabaseManager;
+import shopapp.repository.DeliveryRepository;
 
 public class DeliveryService {
-  public Delivery create(Delivery delivery) {
-    EntityManager em = DatabaseManager.getEmf().createEntityManager();
-
-    try {
-      em.getTransaction().begin();
-      em.persist(delivery);
-      em.getTransaction().commit();
-      return delivery;
-    } catch (Exception e) {
-      if (em.getTransaction().isActive()) {
-        em.getTransaction().rollback();
-      }
-      throw new RuntimeException("Failed to create delivery: " + delivery, e);
-    } finally {
-      em.close();
-    }
+  public void create(Delivery delivery) {
+    DeliveryRepository deliveryRepository = new DeliveryRepository();
+    deliveryRepository.create(delivery);
   }
 
   public Delivery findById(Integer id) {

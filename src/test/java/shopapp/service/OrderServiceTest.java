@@ -1,10 +1,12 @@
 package shopapp.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
 import shopapp.model.Address;
+import shopapp.model.Client;
 import shopapp.model.Delivery;
 import shopapp.model.Employee;
 import shopapp.model.Order;
@@ -26,22 +28,29 @@ public class OrderServiceTest {
 
   @Test
   public void createOrder() {
-    OrderService orderService = new OrderService();
     EmployeeService employeeService = new EmployeeService();
-    DeliveryService deliveryService = new DeliveryService();
     AddressService addressService = new AddressService();
+    DeliveryService deliveryService = new DeliveryService();
+    ClientService clientService = new ClientService();
+    OrderService orderService = new OrderService();
 
+    // Fetch employee with ID 1
     Employee employee = employeeService.authenticate("1", "1" );
 
+    // Create delivery
     Address address = addressService.getAddressById(1);
-    Delivery delivery = deliveryService.create(new Delivery(null, Delivery.DeliveryType.COURIER, address));
+    Delivery delivery = new Delivery(null, Delivery.DeliveryType.COURIER, address);
+    deliveryService.create(delivery);
 
-    Order newOrder = new Order(null, null, employee, delivery);
+    // Create client
+    Client client = new Client(null, "Andrzej", "Kowalski", "a.kowalski@example.com", "123456789");
+    clientService.create(client);
 
+    // Create order
+    Order newOrder = new Order(null, null, employee, delivery, client);
     orderService.create(newOrder);
 
     Order order = orderService.getOrderByID(newOrder.getId());
-    assertTrue(order.getId() == newOrder.getId());
-    assertTrue(order.getEmployee().getFirstName().equals("Jan"));
+    assertEquals(order, newOrder);
   }
 }
