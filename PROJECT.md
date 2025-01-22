@@ -54,12 +54,12 @@ Baza danych umożliwia zarządzanie:
 - zamówieniami
 - klientami
 
-### Model ER
+### Model ER - relacyjny
 Model ER wykonaliśmy używająć aplikacji lucid.app
 
 - [Link do schematu ER](https://lucid.app/lucidchart/ff3a8d62-8aa4-4b40-adb3-ef53f2aba307/edit?viewport_loc=626%2C7626%2C3426%2C2028%2C0_0&invitationId=inv_45699f43-2508-470f-a053-aef1b8a5bedf)
 
-![Schemat ER (JPEG)](attachments/er.pdf)
+![Schemat ER (JPEG)](database/er.jpeg)
 
 ### Skrypt do utworzenia schematu bazy danych
 - [Skrypt do utworzenia schematu bazy danych](database/create_schema.sql)
@@ -76,6 +76,10 @@ Model ER wykonaliśmy używająć aplikacji lucid.app
 - [Definicje procedur](database/Procedures)
 
 - [Definicje wyzwalaczy](database/triggers/)
+
+### Aplikacja Java
+Instrukcja uruchienia
+- [Instrukcja uruchomienia](README.md)
 
 # Technologie
 - Java
