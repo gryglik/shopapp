@@ -37,7 +37,13 @@ db.mode=test
 mvn verify
 ```
 
-4. Uruchomić aplikacje komendą
+3. Uruchomić aplikacje komendą
 ```
 mvn javafx:run
+```
+
+4. Zalogować się na konto menadżera
+```
+login: 1
+hasło: 1
 ```
