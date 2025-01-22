@@ -47,12 +47,23 @@ public class OrderStatusPanel extends WelcomePanel {
 
       TableColumn<Order, Float> totalPriceCol = new TableColumn<>("Suma");
       totalPriceCol.setCellValueFactory(cellData -> {
-          Order order = cellData.getValue();
-          float totalPrice = orderItemService.getTotalPrice(order);
-          return new SimpleFloatProperty(totalPrice).asObject();
+        Order order = cellData.getValue();
+        float totalPrice = orderItemService.getTotalPrice(order);
+        return new SimpleFloatProperty(totalPrice).asObject();
       });
 
-      orderTableView.getColumns().addAll(Arrays.asList(idCol, statusCol, totalPriceCol));
+      TableColumn<Order, String> clientCol = new TableColumn<>("Klient");
+      clientCol.setCellValueFactory(cellData -> {
+        Order order = cellData.getValue();
+        if (order.getClient() != null) {
+            String fullName = order.getClient().getFirstName() + " " + order.getClient().getLastName();
+            return new SimpleStringProperty(fullName);
+        } else {
+            return new SimpleStringProperty("Nieznany klient");
+        }
+      });
+
+      orderTableView.getColumns().addAll(Arrays.asList(idCol, statusCol, totalPriceCol, clientCol));
 
       orderTableView.setRowFactory(tv -> {
       TableRow<Order> row = new TableRow<>();

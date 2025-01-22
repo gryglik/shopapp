@@ -16,6 +16,8 @@ import shopapp.model.OrderItem;
 import shopapp.model.Warehouse;
 import shopapp.model.WarehouseItem;
 import shopapp.model.Order.OrderStatus;
+import shopapp.service.ClientService;
+import shopapp.service.EmailSender;
 import shopapp.service.OrderItemService;
 import shopapp.service.OrderService;
 import shopapp.service.WarehouseItemService;
@@ -31,6 +33,7 @@ public class OrderManagementDialog {
     private final OrderService orderService;
     private final WarehouseItemService warehouseItemService;
     private final WarehouseService warehouseService;
+    private final ClientService clientService;
 
     public OrderManagementDialog(Order order) {
       dialogStage = new Stage();
@@ -43,6 +46,7 @@ public class OrderManagementDialog {
       orderService = new OrderService();
       warehouseItemService = new WarehouseItemService();
       warehouseService = new WarehouseService();
+      clientService = new ClientService();
 
       for (OrderItem orderItem: orderItemService.getOrderItemsByOrder(order)){
         orderItemsTableView.getItems().add(orderItem);
@@ -102,6 +106,12 @@ public class OrderManagementDialog {
           }
         }
         orderService.update(order);
+        String subject = "Potwierdzenie zamówienia nr " + order.getId();
+        String content = "Miejsce odbioru:\n";
+        content += order.getDelivery().getAddress().fullAddresText() + "\n";
+        content +="Kod odbioru przesyłki: 123123";
+
+        EmailSender.sendEmail(clientService.findById(order.getClient().getId()).getEmail(), subject, content);
         infoLabel.setText("Obsłużono zamówienie");
         infoLabel.setTextFill(Color.GREEN);
       } else{

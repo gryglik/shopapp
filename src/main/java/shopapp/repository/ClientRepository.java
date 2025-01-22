@@ -25,7 +25,25 @@ public class ClientRepository {
 
     return clients;
   }
-  
+
+  public Client findById(int id) {
+    EntityManager em = DatabaseManager.getEmf().createEntityManager();
+    Client client;
+
+    try {
+        client = em.find(Client.class, id);
+        if (client == null) {
+            throw new RuntimeException("Client with ID " + id + " not found.");
+        }
+    } catch (Exception e) {
+        throw new RuntimeException("Failed to retrieve client with ID: " + id, e);
+    } finally {
+        em.close();
+    }
+
+    return client;
+}
+
   public void create(Client client) {
     EntityManager em = DatabaseManager.getEmf().createEntityManager();
 
