@@ -78,7 +78,6 @@ Model ER wykonaliśmy używająć aplikacji lucid.app
 - [Definicje wyzwalaczy](database/triggers/)
 
 ### Aplikacja Java
-Instrukcja uruchienia
 - [Instrukcja uruchomienia](README.md)
 
 # Technologie
