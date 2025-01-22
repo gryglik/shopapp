@@ -11,6 +11,11 @@ public class ClientService {
     return clientRepository.findAll();
   }
 
+  public Client findById(int id){
+    ClientRepository clientRepository = new ClientRepository();
+    return clientRepository.findById(id);
+  }
+
   public void create(Client client) {
     ClientRepository clientRepository = new ClientRepository();
     clientRepository.create(client);
