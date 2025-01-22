@@ -11,9 +11,9 @@
 2. Zainstalować na swojej maszynie JDK17 i mavena
 
 3. W pliku [```config.properties```](config.properties) ustawić
-  ```
-  db.mode=production
-  ```
+```
+db.mode=production
+```
 
 4. Uruchomić aplikacje komendą
 ```
