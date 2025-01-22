@@ -55,18 +55,27 @@ Baza danych umożliwia zarządzanie:
 - klientami
 
 ### Model ER
-Model ER wykonaliśmu używająć aplikacji lucid.app
-[Link do schematu ER](https://lucid.app/lucidchart/ff3a8d62-8aa4-4b40-adb3-ef53f2aba307/edit?viewport_loc=626%2C7626%2C3426%2C2028%2C0_0&invitationId=inv_45699f43-2508-470f-a053-aef1b8a5bedf)
+Model ER wykonaliśmy używająć aplikacji lucid.app
+
+- [Link do schematu ER](https://lucid.app/lucidchart/ff3a8d62-8aa4-4b40-adb3-ef53f2aba307/edit?viewport_loc=626%2C7626%2C3426%2C2028%2C0_0&invitationId=inv_45699f43-2508-470f-a053-aef1b8a5bedf)
 
 ![Schemat ER (JPEG)](attachments/er.pdf)
 
 ### Skrypt do utworzenia schematu bazy danych
-[Skrypt do utworzenia schematu bazy danych](src/main/resources/META-INF/create_schema.sql)
+- [Skrypt do utworzenia schematu bazy danych](database/create_schema.sql)
 
-### Skrypt do załadowania danych
-[Skrypt do załadowania przykładowych danych](src/main/resources/META-INF/insert_data.sql)
+### Skrypt do załadowania przykładowych danych
+- [Skrypt do załadowania przykładowych danych](database/insert_data.sql)
 
-### Definicje 
+### Przykładowe zapytania testujące działanie bazy danych
+- [Zapytania](database/queries.sql)
+
+### Definicje funkcji, procedur i wyzwalaczy oraz testy (prezentacje działania)
+- [Definicje funkcji](database/Functions/)
+
+- [Definicje procedur](database/Procedures)
+
+- [Definicje wyzwalaczy](database/triggers/)
 
 # Technologie
 - Java

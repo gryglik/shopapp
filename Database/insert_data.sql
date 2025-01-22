@@ -32,6 +32,14 @@ INSERT INTO clients (client_id, first_name, last_name, email, phone_number) VALU
 INSERT INTO orders (order_id, status, employee_id, delivery_id, client_id) VALUES (default, default, 1, 1, 1);
 INSERT INTO orders (order_id, status, employee_id, delivery_id, client_id) VALUES (default, default, 1, 2, 2);
 
+INSERT INTO order_items (order_item_id, quantity, item_id, order_id) VALUES (default, 2, 1, 1);
+INSERT INTO order_items (order_item_id, quantity, item_id, order_id) VALUES (default, 1, 2, 1);
+INSERT INTO order_items (order_item_id, quantity, item_id, order_id) VALUES (default, 3, 3, 1);
+
+INSERT INTO order_items (order_item_id, quantity, item_id, order_id) VALUES (default, 1, 1, 2);
+INSERT INTO order_items (order_item_id, quantity, item_id, order_id) VALUES (default, 1, 2, 2);
+INSERT INTO order_items (order_item_id, quantity, item_id, order_id) VALUES (default, 1, 3, 2);
+
 INSERT INTO warehouses (warehouse_id, name, type, address_id) VALUES (default, 'Główny', 1, 1);
 INSERT INTO warehouses (warehouse_id, name, type, address_id) VALUES (default, 'Sklep', 0, 2);
 

@@ -1,7 +1,0 @@
-<?xml version = '1.0' encoding = 'UTF-8'?>
-<BusinessInfoDesign class="oracle.dbtools.crest.model.businessinfo.BusinessInfoDesign" name="Business Information" id="A9EB38AA-B07D-443B-22BA-1B9F693F9AF0">
-<createdBy>szczy</createdBy>
-<createdTime>2024-12-01 17:23:15 UTC</createdTime>
-<ownerDesignName>pap_database</ownerDesignName>
-<shouldBeOpen>false</shouldBeOpen>
-</BusinessInfoDesign>
