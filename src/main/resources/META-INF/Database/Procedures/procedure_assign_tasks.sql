@@ -1,5 +1,5 @@
 -- procedura która wszystkim pracownikom przypisze losowe zadania w ciągu dnia.
---
+
 CREATE OR REPLACE PROCEDURE proc_assign_tasks_for_employees(p_date DATE)
 AS
     CURSOR emp_cursor IS

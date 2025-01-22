@@ -1,4 +1,5 @@
-// Procedura, która reprezentuje wszystkie rzeczy o danym kolorze
+-- Procedura, która wyświetla wszystkie rzeczy o danym kolorze
+
 CREATE OR replace PROCEDURE items_representation(colour VARCHAR)
 AS
     CURSOR cr IS SELECT * FROM items;
@@ -9,7 +10,7 @@ BEGIN
         EXIT WHEN cr%NOTFOUND;
         FETCH cr INTO v_item;
         IF v_item.colour = colour THEN
-            dbms_output.put_line('Rzecz '||v_item.name|| ' kosztuję '||v_item.price||', a paczka ma objętość, która wynosi '||v_item.height*v_item.width*v_item.length||' cm3.');
+            dbms_output.put_line('Rzecz '||v_item.name|| ' kosztuje: '||v_item.price||', a paczka ma objętość: '||v_item.height*v_item.width*v_item.length||' cm3.');
         END IF;
     END LOOP;
     CLOSE cr;

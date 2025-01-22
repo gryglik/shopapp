@@ -44,6 +44,34 @@ Michał Gryglicki
 ![makieta głównego interfejsu](attachments/interface_main_page.png)
 
 # Projekt bazy danych
+### Krótki opis rozwiązania
+Celem projektu jest utworzenie bazy danych pod obsługę sklepu i magazynu.
+Baza danych umożliwia zarządzanie:
+- pracownikami
+- zadaniami
+- stanem magazynowym
+- produktami
+- zamówieniami
+- klientami
+
+### Model ER
+Model ER wykonaliśmu używająć aplikacji lucid.app
+[Link do schematu ER](https://lucid.app/lucidchart/ff3a8d62-8aa4-4b40-adb3-ef53f2aba307/edit?viewport_loc=626%2C7626%2C3426%2C2028%2C0_0&invitationId=inv_45699f43-2508-470f-a053-aef1b8a5bedf)
+
+![Schemat ER (JPEG)](attachments/er.pdf)
+
+### Skrypt do utworzenia schematu bazy danych
+[Skrypt do utworzenia schematu bazy danych](src/main/resources/META-INF/create_schema.sql)
+
+### Skrypt do załadowania danych
+[Skrypt do załadowania przykładowych danych](src/main/resources/META-INF/insert_data.sql)
+
+### Definicje 
 
 # Technologie
-- Java + Swing/React + MySQL
+- Java
+- Maven
+- JavaFX
+- JPA(Hibernate)
+- H2 (baza testowa)
+- Oracje

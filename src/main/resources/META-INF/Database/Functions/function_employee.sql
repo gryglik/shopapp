@@ -5,8 +5,6 @@
 -- od wypłaty miesięcznej odprowadzane są podatki i składki na ubezpieczenie:
 -- w łącznej wysokości 22%
 
---
-
 CREATE OR REPLACE FUNCTION calculate_net_income(p_emp_id NUMBER)
 RETURN NUMBER
 AS
@@ -58,4 +56,3 @@ BEGIN
   dbms_output.put_line('Netto: ' || v_net_income || ' Przepracowane godziny: ' || v_hours);
 END;
 /
-

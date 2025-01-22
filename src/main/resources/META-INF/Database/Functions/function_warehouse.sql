@@ -1,4 +1,4 @@
-// Funkcja wylicza ile procent rzeczy jest w magazynie o danym id
+-- Funkcja wylicza ile procent rzeczy jest w magazynie o danym id
 
 CREATE or replace FUNCTION calculate_warehouse_share(w_id NUMBER)
 RETURN NUMBER

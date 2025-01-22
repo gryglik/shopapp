@@ -1,4 +1,5 @@
-// Wyzwalacz gdy ktos chce dodac do warehouse items rzecz gdy taka o tym samym item id i warehouse id juz istnieje wywolac blad
+-- Zgłasza wyjątek gdy ktoś chce dodac do warehouse_items rzecz,
+-- która juz istnieje
 
 CREATE OR replace TRIGGER tg_unique_item_id_warehouse_id
 BEFORE INSERT ON warehouse_items FOR EACH ROW
@@ -20,6 +21,6 @@ SELECT * FROM warehouse_items;
 DELETE FROM warehouse_items
 WHERE id=5;
 
-//TESTUJEMY PRÓBUJEMY DODAĆ COŚ o id które istniały
+-- Sprawdzamy czy trigger działa
 INSERT INTO warehouse_items(warehouse_id, item_id, quantity)
 VALUES(2, 2, 15);

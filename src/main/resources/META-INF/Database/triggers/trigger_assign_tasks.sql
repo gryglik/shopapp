@@ -1,6 +1,5 @@
 -- wyzwalacz, który przed dodaniem nowego taska przeliczy ilość godzin
 -- przypisanych w tym miesiącu (nie może przekraczać 200),
---
 
 CREATE OR REPLACE TRIGGER trg_before_insert_task
 BEFORE INSERT ON assigned_tasks
@@ -21,5 +20,5 @@ BEGIN
 END;
 /
 
-INSERT INTO assigned_tasks (id, employee_id, task_id, date_start, start_hour, hours) VALUES
-(default, 3, 1, SYSDATE, 8, 190);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES
+(default, 3, 1, SYSDATE, 8, 210);
