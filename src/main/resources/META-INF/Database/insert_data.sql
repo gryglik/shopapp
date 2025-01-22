@@ -5,10 +5,10 @@ INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(2, 'Spr
 INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(3, 'Magazynier', 7000, 9000);
 INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(4, 'Obsluga sklepu', 5000, 7000);
 
-INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Jan', 'Kowalski', 'jan.kowalski@example.com', '123456789', 1);
-INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Edyta', 'Nowakowska', 'edyta.nowakowska@example.com', '987654321', 2);
-INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Anna', 'Malinowska', 'anna.malinowska@example.com', '987654321', 3);
-INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Jacek', 'Lipinski', 'jacek.lipinski@example.com', '987654321', 4);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, salary, address_id, position_id) VALUES (default, 'Jan', 'Kowalski', 'jan.kowalski@example.com', '123456789', 14000, 1, 1);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, salary, address_id, position_id) VALUES (default, 'Edyta', 'Nowakowska', 'edyta.nowakowska@example.com', '987654321', 5000, 2,2);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, salary, address_id, position_id) VALUES (default, 'Anna', 'Malinowska', 'anna.malinowska@example.com', '987654321', 8000, 3,3);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, salary, address_id, position_id) VALUES (default, 'Jacek', 'Lipinski', 'jacek.lipinski@example.com', '987654321', 6000, 4,4);
 
 INSERT INTO employee_credentials (employee_credentials_id, username, password, employee_id) VALUES (default, '1', '1', 1);
 INSERT INTO employee_credentials (employee_credentials_id, username, password, employee_id) VALUES (default, '2', '2', 2);
@@ -40,26 +40,32 @@ INSERT INTO warehouse_items (warehouse_item_id, quantity, item_id, warehouse_id)
 INSERT INTO warehouse_items (warehouse_item_id, quantity, item_id, warehouse_id) VALUES (default, 8, 1, 2);
 INSERT INTO warehouse_items (warehouse_item_id, quantity, item_id, warehouse_id) VALUES (default, 7, 2, 2);
 
-INSERT INTO employee_data (employee_data_id, employee_id, address_id, salary) VALUES(default, 1, 1, 5000);
-INSERT INTO employee_data (employee_data_id, employee_id, address_id, salary) VALUES(default, 2, 2, 4000);
-INSERT INTO employee_data (employee_data_id, employee_id, address_id, salary) VALUES(default, 3, 3, 4500);
-
 INSERT INTO tasks (task_id, name) VALUES (default, 'A');
 INSERT INTO tasks (task_id, name) VALUES (default, 'B');
 INSERT INTO tasks (task_id, name) VALUES (default, 'C');
 INSERT INTO tasks (task_id, name) VALUES (default, 'D');
 
-INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 1, '2025-01-14', 8, 3);
-INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 2, '2025-01-14', 11, 2);
-INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 3, '2025-01-14', 13, 1);
-INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 1, '2025-01-14', 14, 2);
-INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 2, '2025-01-15', 10, 4);
-INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 4, '2025-01-15', 14, 2);
-INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 1, '2025-01-16', 14, 2);
-INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 2, '2025-01-16', 16, 2);
-INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 3, '2025-01-16', 9, 3);
-INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 3, '2025-01-17', 8, 3);
-INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 2, '2025-01-17', 10, 3);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 1, '2025-01-01', 8, 10);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 2, '2025-01-02', 8, 8);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 3, '2025-01-03', 9, 7);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 4, '2025-01-04', 8, 6);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 1, '2025-01-05', 8, 10);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 2, '2025-01-06', 8, 8);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 3, '2025-01-07', 8, 6);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 4, '2025-01-08', 7, 7);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 1, '2025-01-09', 8, 10);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 2, '2025-01-10', 8, 8);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 3, '2025-01-11', 8, 7);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 4, '2025-01-12', 8, 6);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 1, '2025-01-13', 8, 10);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 2, '2025-01-14', 8, 8);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 3, '2025-01-15', 8, 7);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 4, '2025-01-16', 8, 6);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 1, '2025-01-17', 8, 10);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 2, '2025-01-18', 8, 8);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 3, '2025-01-19', 8, 7);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 4, '2025-01-20', 8, 6);
+INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 1, 4, '2025-01-22', 10, 4);
 
 INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 2, 2, '2025-01-16', 14, 2);
 INSERT INTO assigned_tasks (assigned_task_id, employee_id, task_id, date_start, start_hour, hours) VALUES (default, 2, 2, '2025-01-16', 16, 2);
