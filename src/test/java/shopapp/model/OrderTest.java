@@ -12,7 +12,8 @@ public class OrderTest {
   @Test
   public void createOrder() {
     Position position = new Position(1, "Sprzedawca", 6000, 7000);
-    Employee employee = new Employee(1, "Jan", "Kowalski", "jan.kowalski@example.com", "123456789", position);
+    Address address = new Address(1, "Mleczna", "Warszawa", "00-001");
+    Employee employee = new Employee(1, "Jan", "Kowalski", "jan.kowalski@example.com", "123456789", 7000, address, position);
     Client client = new Client(1, "Adam", "Nowak", "a.nowak@example.com", "987654321");
     Order order = new Order(1, OrderStatus.NEW,  employee, null, client);
 
