@@ -3,10 +3,15 @@ INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(2, 'Spr
 INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(3, 'Magazynier', 7000, 9000);
 INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(4, 'Obsluga sklepu', 5000, 7000);
 
-INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Jan', 'Kowalski', 'jan.kowalski@example.com', '123456789', 1);
-INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Edyta', 'Nowakowska', 'edyta.nowakowska@example.com', '987654321', 2);
-INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Anna', 'Malinowska', 'anna.malinowska@example.com', '987654321', 3);
-INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, position_id) VALUES (default, 'Jacek', 'Lipinski', 'jacek.lipinski@example.com', '987654321', 4);
+INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Małżowa 5', 'Wrocław',  '09-876');
+INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Kwiatowa 7', 'Wrocław',  '09-876');
+INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Piękna 11A', 'Katowice',  '03-570');
+INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Piękna 17A', 'Katowice',  '03-570');
+
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, salary, address_id, position_id) VALUES (default, 'Jan', 'Kowalski', 'jan.kowalski@example.com', '123456789', 14000, 1, 1);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, salary, address_id, position_id) VALUES (default, 'Edyta', 'Nowakowska', 'edyta.nowakowska@example.com', '987654321', 5000, 2,2);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, salary, address_id, position_id) VALUES (default, 'Anna', 'Malinowska', 'anna.malinowska@example.com', '987654321', 8000, 3,3);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, salary, address_id, position_id) VALUES (default, 'Jacek', 'Lipinski', 'jacek.lipinski@example.com', '987654321', 6000, 4,4);
 
 INSERT INTO employee_credentials (employee_credentials_id, username, password, employee_id) VALUES (default, '1', '1', 1);
 INSERT INTO employee_credentials (employee_credentials_id, username, password, employee_id) VALUES (default, '2', '2', 2);
@@ -16,10 +21,6 @@ INSERT INTO employee_credentials (employee_credentials_id, username, password, e
 INSERT INTO items (item_id, name, price, colour, length, width, height, image) VALUES (default, 'TEODORES Chair', 149, 'blue', 54.0, 46.0, 80.0, null);
 INSERT INTO items (item_id, name, price, colour, length, width, height, image) VALUES (default, 'JANINGE Chair', 199, 'white', 46, 50, 76, null);
 INSERT INTO items (item_id, name, price, colour, length, width, height, image) VALUES (default, 'OSTANO Chair', 89, 'green', 46, 45, 76, null);
-
-INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Małżowa 5', 'Wrocław',  '09-876');
-INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Kwiatowa 7', 'Wrocław',  '09-876');
-INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Piękna 11A', 'Katowice',  '03-570');
 
 INSERT INTO deliveries (delivery_id, type, address_id) VALUES (default, 0, 1);
 INSERT INTO deliveries (delivery_id, type, address_id) VALUES (default, 1, 2);
@@ -37,10 +38,6 @@ INSERT INTO warehouse_items (warehouse_item_id, quantity, item_id, warehouse_id)
 INSERT INTO warehouse_items (warehouse_item_id, quantity, item_id, warehouse_id) VALUES (default, 2, 2, 1);
 INSERT INTO warehouse_items (warehouse_item_id, quantity, item_id, warehouse_id) VALUES (default, 8, 1, 2);
 INSERT INTO warehouse_items (warehouse_item_id, quantity, item_id, warehouse_id) VALUES (default, 7, 2, 2);
-
-INSERT INTO employee_data (employee_data_id, employee_id, address_id, salary) VALUES(default, 1, 1, 5000);
-INSERT INTO employee_data (employee_data_id, employee_id, address_id, salary) VALUES(default, 2, 2, 4000);
-INSERT INTO employee_data (employee_data_id, employee_id, address_id, salary) VALUES(default, 3, 3, 4500);
 
 INSERT INTO tasks (task_id, name) VALUES (default, 'A');
 INSERT INTO tasks (task_id, name) VALUES (default, 'B');
