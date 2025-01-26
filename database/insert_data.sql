@@ -1,9 +1,14 @@
 ALTER SESSION SET nls_date_format = "YYYY-MM-DD";
 
-INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(1, 'Menadzer', 10000, 25000);
-INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(2, 'Sprzedawca', 4000, 6000);
-INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(3, 'Magazynier', 7000, 9000);
-INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(4, 'Obsluga sklepu', 5000, 7000);
+INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES (default, 'Menadzer', 10000, 25000);
+INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES (default, 'Sprzedawca', 4000, 6000);
+INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES (default, 'Magazynier', 7000, 9000);
+INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES (default, 'Obsluga sklepu', 5000, 7000);
+
+INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Malzowa 5', 'Wroclaw',  '09-876');
+INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Kwiatowa 7', 'Wrocław',  '09-876');
+INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Piękna 11A', 'Katowice',  '03-570');
+INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Aleje Jerozolimskie 999', 'Warszawa',  '02-222');
 
 INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, salary, address_id, position_id) VALUES (default, 'Jan', 'Kowalski', 'jan.kowalski@example.com', '123456789', 14000, 1, 1);
 INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, salary, address_id, position_id) VALUES (default, 'Edyta', 'Nowakowska', 'edyta.nowakowska@example.com', '987654321', 5000, 2,2);
@@ -18,10 +23,6 @@ INSERT INTO employee_credentials (employee_credentials_id, username, password, e
 INSERT INTO items (item_id, name, price, colour, length, width, height, image) VALUES (default, 'TEODORES Chair', 149, 'blue', 54.0, 46.0, 80.0, null);
 INSERT INTO items (item_id, name, price, colour, length, width, height, image) VALUES (default, 'JANINGE Chair', 199, 'white', 46, 50, 76, null);
 INSERT INTO items (item_id, name, price, colour, length, width, height, image) VALUES (default, 'OSTANO Chair', 89, 'green', 46, 45, 76, null);
-
-INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Malzowa 5', 'Wroclaw',  '09-876');
-INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Kwiatowa 7', 'Wrocław',  '09-876');
-INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Piękna 11A', 'Katowice',  '03-570');
 
 INSERT INTO deliveries (delivery_id, type, address_id) VALUES (default, 0, 1);
 INSERT INTO deliveries (delivery_id, type, address_id) VALUES (default, 1, 2);
