@@ -1,8 +1,5 @@
 package shopapp.service;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import org.junit.jupiter.api.Test;
 
 import shopapp.model.Address;
@@ -13,19 +10,21 @@ import shopapp.model.Order;
 
 import java.time.LocalDate;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 public class OrderServiceTest {
   @Test
   public void getOrderByID() {
     OrderService orderService = new OrderService();
     Order order = orderService.getOrderByID(1);
-    assertTrue(order.getEmployee().getFirstName().equals("Jan"));
+    assertEquals("Jan", order.getEmployee().getFirstName());
   }
 
   @Test
   public void getOrderByIDNotFound() {
     OrderService orderService = new OrderService();
     Order order = orderService.getOrderByID(-1);
-    assertTrue(order == null);
+    assertNull(order);
   }
 
   @Test

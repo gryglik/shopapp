@@ -17,9 +17,7 @@ import shopapp.gui.views.OrderItemsTableView;
 import shopapp.model.Order;
 import shopapp.service.OrderItemService;
 import shopapp.service.OrderService;
-
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 public class NewOrderPanel extends WelcomePanel {
   // Services
