@@ -2,6 +2,7 @@ package shopapp.repository;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -25,7 +26,8 @@ public class OrderItemRepositoryTest {
     Client client = new Client(null, "Adam", "Nowak", "a.nowak@example.com", "987654321");
     clientRepository.create(client);
 
-    Order order = new Order(null, null, employee, null, client);
+    LocalDate date = LocalDate.of(2025, 1, 14);
+    Order order = new Order(null, null, date, employee, null, client);
     orderRepository.create(order);
 
     // Creating order items

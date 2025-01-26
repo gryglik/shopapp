@@ -11,6 +11,8 @@ import shopapp.model.Delivery;
 import shopapp.model.Employee;
 import shopapp.model.Order;
 
+import java.time.LocalDate;
+
 public class OrderServiceTest {
   @Test
   public void getOrderByID() {
@@ -47,7 +49,8 @@ public class OrderServiceTest {
     clientService.create(client);
 
     // Create order
-    Order newOrder = new Order(null, null, employee, delivery, client);
+    LocalDate today = LocalDate.now();
+    Order newOrder = new Order(null, null, today, employee, delivery, client);
     orderService.create(newOrder);
 
     Order order = orderService.getOrderByID(newOrder.getId());

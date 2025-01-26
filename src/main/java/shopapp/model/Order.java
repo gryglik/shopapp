@@ -18,6 +18,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDate;
+
 @Data @AllArgsConstructor @NoArgsConstructor
 @Entity
 @Table(name = "orders")
@@ -35,6 +37,9 @@ public class Order {
   @Column(name = "status", nullable = false)
   @ColumnDefault("'NEW'")
   private OrderStatus status;
+
+  @Column(name = "date", nullable = false)
+  private LocalDate date;
 
   @ManyToOne
   @JoinColumn(name = "employee_id", nullable = false)

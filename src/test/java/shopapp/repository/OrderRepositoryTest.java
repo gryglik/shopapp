@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -68,8 +69,8 @@ public class OrderRepositoryTest {
 
     Client client = new Client(null, "Wojciech", "Kowalski", "w.kowalski@example.com", "123456789");
     clientRepository.create(client);
-
-    Order order = new Order(null, null, employee, delivery, client);
+    LocalDate date = LocalDate.of(2025, 1, 14);
+    Order order = new Order(null, null, date, employee, delivery, client);
     orderRepository.create(order);
 
     List<Order> orders = orderRepository.findAll();
@@ -90,7 +91,8 @@ public class OrderRepositoryTest {
     Client client = new Client(null, "Albert", "Kosa", "a.kosa@example.com", "987654321");
     clientRepository.create(client);
 
-    Order order = new Order(null, null, employee, null, client);
+    LocalDate date = LocalDate.of(2025, 1, 14);
+    Order order = new Order(null, null, date, employee, null, client);
     orderRepository.create(order);
 
     order.setStatus(Order.OrderStatus.PROCESSING);
@@ -112,7 +114,8 @@ public class OrderRepositoryTest {
     Client client = new Client(null, "Albert", "Kosa", "a.kosa@example.com", "987654321");
     clientRepository.create(client);
 
-    Order order = new Order(999, null, employee, null, client);
+    LocalDate date = LocalDate.of(2025, 1, 14);
+    Order order = new Order(999, null, date, employee, null, client);
 
     assertThrows(Exception.class, () -> orderRepository.update(order));
   }

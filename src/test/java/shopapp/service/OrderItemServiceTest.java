@@ -2,6 +2,7 @@ package shopapp.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -26,7 +27,8 @@ public class OrderItemServiceTest {
     Client client = new Client(null, "Andrzej", "Kowalski", "a.kowalski@example.com", "123456789");
     clientService.create(client);
 
-    Order order = new Order(null, null, employee, null, client);
+    LocalDate today = LocalDate.now();
+    Order order = new Order(null, null, today, employee, null, client);
     orderService.create(order);
 
     OrderItem item1 = new OrderItem(null, 2, itemService.getItemByID(1), order);
@@ -52,7 +54,8 @@ public class OrderItemServiceTest {
     Client client = new Client(null, "Andrzej", "Kowalski", "a.kowalski@example.com", "123456789");
     clientService.create(client);
 
-    Order order = new Order(null, null, employee, null, client);
+    LocalDate today = LocalDate.now();
+    Order order = new Order(null, null, today, employee, null, client);
     orderService.create(order);
 
     OrderItem item1 = new OrderItem(null, 2, itemService.getItemByID(1), order);

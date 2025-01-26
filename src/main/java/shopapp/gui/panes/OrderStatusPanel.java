@@ -16,6 +16,7 @@ import shopapp.model.Order;
 import shopapp.service.OrderItemService;
 import shopapp.service.OrderService;
 
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -63,7 +64,11 @@ public class OrderStatusPanel extends WelcomePanel {
         }
       });
 
-      orderTableView.getColumns().addAll(Arrays.asList(idCol, statusCol, totalPriceCol, clientCol));
+      DateTimeFormatter Format = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+      TableColumn<Order, String> dateCol = new TableColumn<>("Data");
+      dateCol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getDate().format(Format)));
+
+      orderTableView.getColumns().addAll(Arrays.asList(idCol, statusCol, totalPriceCol, clientCol, dateCol));
 
       orderTableView.setRowFactory(tv -> {
       TableRow<Order> row = new TableRow<>();
