@@ -33,4 +33,8 @@ public class MonthlySchedulePanel extends TimeTablePanel {
         AnchorPane.setBottomAnchor(calendar.calendarGrid, 10.0);
         pane.getChildren().add(calendar.calendarGrid);
     }
+
+    public void refresh(){
+      calendar.refresh();
+    }
 }

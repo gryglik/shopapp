@@ -96,6 +96,8 @@ public class MainWindow {
     });
 
     slidingPanel.getTimeTableButton().setOnAction(event -> {
+      // dailyTimeTable = new DailyTimeTablePanel(stage, employee);
+      dailyTimeTable.refresh();
       switchPanel(dailyTimeTable.getPane());
       slidingPanel.movePane();
     });
@@ -129,7 +131,6 @@ public class MainWindow {
     });
 
     assignmentsPanel.getCheckStateButton().setOnAction(event -> {
-      // ManagerAssignTasksPanel managerAssignTasksPanel = new ManagerAssignTasksPanel(stage);
       OrderStatusPanel orderStatusPanel = new OrderStatusPanel(stage);
       switchPanel(orderStatusPanel.getPane());
     });
@@ -141,9 +142,15 @@ public class MainWindow {
   }
 
   private void setupTopPanelActions(TopPanel topPanel, DailyTimeTablePanel dailyTimeTable, MonthlySchedulePanel monthlySchedule) {
-    dailyTimeTable.getChangeToMonthlyButton().setOnAction(event -> switchPanel(monthlySchedule.getPane()));
+    dailyTimeTable.getChangeToMonthlyButton().setOnAction(event -> {
+      monthlySchedule.refresh();
+      switchPanel(monthlySchedule.getPane());
+    });
 
-    monthlySchedule.getChangeToDailyButton().setOnAction(event -> switchPanel(dailyTimeTable.getPane()));
+    monthlySchedule.getChangeToDailyButton().setOnAction(event -> {
+      dailyTimeTable.refresh();
+      switchPanel(dailyTimeTable.getPane());
+    });
 
     topPanel.getSearchBar().setOnAction(event -> {
       String query = topPanel.getSearchBar().getText();

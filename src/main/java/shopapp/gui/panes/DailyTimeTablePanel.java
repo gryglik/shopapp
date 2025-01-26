@@ -35,4 +35,9 @@ public class DailyTimeTablePanel extends TimeTablePanel {
 
     pane.getChildren().addAll(dailySchedule.table);
   }
+
+  public void refresh(){
+
+    dailySchedule.refresh();
+  }
 }
