@@ -1,14 +1,20 @@
 ALTER SESSION SET nls_date_format = "YYYY-MM-DD";
 
+truncate table EMPLOYEEs;
+
 INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(1, 'Menadzer', 10000, 25000);
 INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(2, 'Sprzedawca', 4000, 6000);
 INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(3, 'Magazynier', 7000, 9000);
 INSERT INTO positions (position_id, name, min_salary, max_salary) VALUES(4, 'Obsluga sklepu', 5000, 7000);
 
-INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, salary, address_id, position_id) VALUES (default, 'Jan', 'Kowalski', 'jan.kowalski@example.com', '123456789', 14000, 1, 1);
-INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, salary, address_id, position_id) VALUES (default, 'Edyta', 'Nowakowska', 'edyta.nowakowska@example.com', '987654321', 5000, 2,2);
-INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, salary, address_id, position_id) VALUES (default, 'Anna', 'Malinowska', 'anna.malinowska@example.com', '987654321', 8000, 3,3);
-INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, salary, address_id, position_id) VALUES (default, 'Jacek', 'Lipinski', 'jacek.lipinski@example.com', '987654321', 6000, 4,4);
+INSERT INTO addresses (address_id, street, city, zip_code) VALUES (1, 'Malzowa 5', 'Wroclaw',  '09-876');
+INSERT INTO addresses (address_id, street, city, zip_code) VALUES (2, 'Kwiatowa 7', 'Wrocław',  '09-876');
+INSERT INTO addresses (address_id, street, city, zip_code) VALUES (3, 'Piękna 11A', 'Katowice',  '03-570');
+
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, salary, address_id, position_id) VALUES (1, 'Jan', 'Kowalski', 'jan.kowalski@example.com', '123456789', 14000, 1, 1);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, salary, address_id, position_id) VALUES (2, 'Edyta', 'Nowakowska', 'edyta.nowakowska@example.com', '987654321', 5000, 2,2);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, salary, address_id, position_id) VALUES (3, 'Anna', 'Malinowska', 'anna.malinowska@example.com', '987654321', 8000, 3,3);
+INSERT INTO employees (employee_id, first_name, last_name, email, phone_number, salary, address_id, position_id) VALUES (4, 'Jacek', 'Lipinski', 'jacek.lipinski@example.com', '987654321', 6000, 3,4);
 
 INSERT INTO employee_credentials (employee_credentials_id, username, password, employee_id) VALUES (default, '1', '1', 1);
 INSERT INTO employee_credentials (employee_credentials_id, username, password, employee_id) VALUES (default, '2', '2', 2);
@@ -19,18 +25,14 @@ INSERT INTO items (item_id, name, price, colour, length, width, height, image) V
 INSERT INTO items (item_id, name, price, colour, length, width, height, image) VALUES (default, 'JANINGE Chair', 199, 'white', 46, 50, 76, null);
 INSERT INTO items (item_id, name, price, colour, length, width, height, image) VALUES (default, 'OSTANO Chair', 89, 'green', 46, 45, 76, null);
 
-INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Malzowa 5', 'Wroclaw',  '09-876');
-INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Kwiatowa 7', 'Wrocław',  '09-876');
-INSERT INTO addresses (address_id, street, city, zip_code) VALUES (default, 'Piękna 11A', 'Katowice',  '03-570');
-
 INSERT INTO deliveries (delivery_id, type, address_id) VALUES (default, 0, 1);
 INSERT INTO deliveries (delivery_id, type, address_id) VALUES (default, 1, 2);
 
 INSERT INTO clients (client_id, first_name, last_name, email, phone_number) VALUES (default, 'Adam', 'Nowak', 'a.nowak@example.com', '123456789');
 INSERT INTO clients (client_id, first_name, last_name, email, phone_number) VALUES (default, 'Barbara', 'Nowakowska', 'b.nowakowska@example.com', '9876654321');
 
-INSERT INTO orders (order_id, status, date, employee_id, delivery_id, client_id) VALUES (default, default, '2025-01-14', 1, 1, 1);
-INSERT INTO orders (order_id, status, date, employee_id, delivery_id, client_id) VALUES (default, default, '2025-01-14', 1, 2, 2);
+INSERT INTO orders (order_id, status, date_start, employee_id, delivery_id, client_id) VALUES (default, default, '2025-01-14', 2, 1, 1);
+INSERT INTO orders (order_id, status, date_start, employee_id, delivery_id, client_id) VALUES (default, default, '2025-01-14', 2, 2, 2);
 
 INSERT INTO order_items (order_item_id, quantity, item_id, order_id) VALUES (default, 2, 1, 1);
 INSERT INTO order_items (order_item_id, quantity, item_id, order_id) VALUES (default, 1, 2, 1);
