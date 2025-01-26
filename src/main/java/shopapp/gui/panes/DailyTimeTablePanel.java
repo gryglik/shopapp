@@ -29,10 +29,6 @@ public class DailyTimeTablePanel extends TimeTablePanel {
         dateLabel.setText(dailySchedule.getToday());
     });
 
-    AnchorPane.setTopAnchor(dailySchedule.table, 150.0);
-    AnchorPane.setLeftAnchor(dailySchedule.table, 10.0);
-    AnchorPane.setRightAnchor(dailySchedule.table, 10.0);
-
-    pane.getChildren().addAll(dailySchedule.table);
+    mainVBox.getChildren().add(dailySchedule.table);
   }
 }

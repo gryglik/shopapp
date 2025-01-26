@@ -49,7 +49,6 @@ public class WareHousePanel extends WelcomePanel{
     ObservableList<WarehouseItem> items = FXCollections.observableArrayList(warehouseItemService.getAll(1));
     table.setItems(items);
     table.setId("my-table");
-    table.getColumns().clear();
     table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
     table.getColumns().addAll(Arrays.asList(nameCol, priceCol, colourCol, lengthCol, widthCol, heightCol, quantityCol));
 

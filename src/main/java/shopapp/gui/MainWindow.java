@@ -35,7 +35,7 @@ public class MainWindow {
     root = new AnchorPane();
     initializeUI();
 
-    Scene scene = new Scene(root, 800, 600);
+    Scene scene = new Scene(root, 830, 680);
     scene.getStylesheets().addAll(
         getClass().getResource("/stylesheets/MainStyle.css").toExternalForm(),
         getClass().getResource("/stylesheets/MainWindowStyle.css").toExternalForm(),
@@ -43,7 +43,7 @@ public class MainWindow {
     );
 
     stage.setScene(scene);
-    stage.setMinHeight(270);
+    stage.setMinHeight(340);
     stage.setMinWidth(650);
     stage.show();
   }
