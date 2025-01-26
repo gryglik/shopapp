@@ -13,13 +13,13 @@ import shopapp.model.Employee;
 public class TimeTablePanel extends WelcomePanel {
     protected Employee employee;
     protected Label titleLabel;
-    protected Button editTimeTableButton;
     protected Button changeToDailyButton;
     protected Button changeToMonthlyButton;
     protected Label dateLabel;
     protected Button nextDateButton;
     protected Button prevDateButton;
     protected VBox calendarBox;
+    protected VBox mainVBox = new VBox();
 
     public TimeTablePanel(Stage stage, Employee emp) {
         super(stage);
@@ -29,14 +29,13 @@ public class TimeTablePanel extends WelcomePanel {
         titleLabel.getStyleClass().add("title");
 
         // buttons
-        editTimeTableButton = new Button("Edytuj");
         changeToDailyButton = new Button("Dzienny");
         changeToMonthlyButton = new Button("Miesięczny");
 
         HBox buttonBox = new HBox(10);
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
-        buttonBox.getChildren().addAll(editTimeTableButton, spacer, changeToDailyButton, changeToMonthlyButton);
+        buttonBox.getChildren().addAll(spacer, changeToDailyButton, changeToMonthlyButton);
 
         // dateBox
         dateLabel = new Label();
@@ -52,18 +51,16 @@ public class TimeTablePanel extends WelcomePanel {
         dateBox.setAlignment(Pos.CENTER);
         dateBox.getChildren().addAll(prevDateButton, dateLabel, nextDateButton);
 
-        VBox vbox = new VBox();
-        AnchorPane.setTopAnchor(vbox, 0.0);
-        AnchorPane.setBottomAnchor(vbox, 0.0);
-        AnchorPane.setLeftAnchor(vbox, 0.0);
-        AnchorPane.setRightAnchor(vbox, 0.0);
+        AnchorPane.setTopAnchor(mainVBox, 0.0);
+        AnchorPane.setBottomAnchor(mainVBox, 0.0);
+        AnchorPane.setLeftAnchor(mainVBox, 0.0);
+        AnchorPane.setRightAnchor(mainVBox, 0.0);
 
         Separator separator = new Separator();
         Separator separator1 = new Separator();
-        Separator separator2 = new Separator();
-        vbox.getChildren().addAll(titleLabel, separator, buttonBox, separator1, dateBox, separator2);
-        vbox.getStyleClass().add("vbox");
+        mainVBox.getChildren().addAll(titleLabel, separator, buttonBox, separator1, dateBox);
+        mainVBox.getStyleClass().add("vbox");
 
-        pane.getChildren().addAll(vbox);
+        pane.getChildren().addAll(mainVBox);
     }
 }

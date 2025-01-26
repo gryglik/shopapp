@@ -2,6 +2,7 @@ package shopapp.gui.panes;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -112,7 +113,8 @@ public class NewOrderPanel extends WelcomePanel {
   }
 
   private void setupOrderBox() {
-    HBox.setHgrow(orderItemsTableView, Priority.SOMETIMES);
+    HBox.setHgrow(orderItemsTableView, Priority.ALWAYS);
+    orderItemsTableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
     setupSideBox();
     orderBox.getChildren().addAll(orderItemsTableView, sideBox);
   }

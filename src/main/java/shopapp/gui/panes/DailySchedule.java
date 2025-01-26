@@ -52,6 +52,7 @@ public class DailySchedule {
     table.setContextMenu(null);
     table.setPrefHeight(70);
     table.setFixedCellSize(40);
+    table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
     loadProperDayToTable(today, employee);
   }
