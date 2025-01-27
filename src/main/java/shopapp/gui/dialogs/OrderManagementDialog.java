@@ -109,7 +109,8 @@ public class OrderManagementDialog {
         }
         orderService.update(order);
         String subject = "Potwierdzenie zamówienia nr " + order.getId();
-        String content = "Miejsce odbioru:\n";
+        String content = "Dzień Dobry " + order.getClient().getFirstName() + "!\n";
+        content += "Miejsce odbioru:\n";
         content += order.getDelivery().getAddress().fullAddresText() + "\n";
         content +="Kod odbioru przesyłki: ";
         Random random = new Random();
