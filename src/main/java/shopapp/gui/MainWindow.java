@@ -96,7 +96,6 @@ public class MainWindow {
     });
 
     slidingPanel.getTimeTableButton().setOnAction(event -> {
-      // dailyTimeTable = new DailyTimeTablePanel(stage, employee);
       dailyTimeTable.refresh();
       switchPanel(dailyTimeTable.getPane());
       slidingPanel.movePane();
