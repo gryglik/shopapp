@@ -19,6 +19,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import shopapp.gui.dialogs.AddItemDialog;
+import shopapp.gui.dialogs.ErrorDialog;
 import shopapp.model.Item;
 import shopapp.service.ItemService;
 import shopapp.service.WarehouseItemService;
@@ -156,12 +157,17 @@ public class CataloguePanel extends WelcomePanel {
 
   private ImageView createImageView(Item item) {
     InputStream inputStream;
-    // if (item.getImage() == null) {
-    //   inputStream = getClass().getResourceAsStream("/images/no_photo.jpg");
-    // } else {
-    //   inputStream = new ByteArrayInputStream(item.getImage());
-    // }
-    inputStream = getClass().getResourceAsStream("/images/no_photo.jpg");
+    if (item.getImage() == null) {
+      inputStream = getClass().getResourceAsStream("/images/no_photo.jpg");
+    } else {
+      try {
+        inputStream = getClass().getResourceAsStream("/images/" + item.getImage());
+      } catch (Exception e) {
+        ErrorDialog.showErrorDialog("Error", null, "Błąd podczas wczytywania zdjęcia" + e.getMessage());
+        inputStream = getClass().getResourceAsStream("/images/no_photo.jpg");
+      }
+    }
+
     ImageView imageView = new ImageView(new Image(inputStream));
     imageView.setFitHeight(150);
     imageView.setPreserveRatio(true);
