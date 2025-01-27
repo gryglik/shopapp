@@ -89,6 +89,8 @@ public class NewClientDialog {
         clientService.create(client);
         order.setClient(client);
         orderService.update(order);
+
+        newClientStage.close();
       } catch (Exception e) {
         ErrorDialog.showErrorDialog("Error", null, e.getMessage());
       }
