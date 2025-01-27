@@ -92,10 +92,10 @@ public class ManagerAssignTasksPanel extends WelcomePanel {
 
       // Ustawienie rozciągania kolumn
       ColumnConstraints col1 = new ColumnConstraints();
-      col1.setPercentWidth(30); // Pierwsza kolumna zajmuje 30% szerokości
+      col1.setPercentWidth(30);
       ColumnConstraints col2 = new ColumnConstraints();
       col2.setPercentWidth(70);
-      col2.setHgrow(Priority.ALWAYS); // Rozciąganie drugiej kolumny
+      col2.setHgrow(Priority.ALWAYS);
       gridPane.getColumnConstraints().addAll(col1, col2);
     }
 
@@ -226,38 +226,31 @@ public class ManagerAssignTasksPanel extends WelcomePanel {
   private void addAllElementsToGridPane(){
 
       gridPane.add(titleBox, 0, 0, 2, 1);
-      GridPane.setHgrow(titleBox, Priority.ALWAYS);  // Rozciąganie w poziomie
+      GridPane.setHgrow(titleBox, Priority.ALWAYS);
 
       gridPane.add(employeeIdLabel, 0, 1);
       gridPane.add(chooseEmployeeBox, 1, 1);
       chooseEmployeeBox.setPrefWidth(400);
-      // GridPane.setHalignment(chooseEmployeeBox, HPos.LEFT);
-      // GridPane.setHgrow(chooseEmployeeBox, Priority.ALWAYS);  // Rozciąganie w poziomie
 
       gridPane.add(taskNameLabel, 0, 2);
       gridPane.add(taskType, 1, 2);
       taskType.setPrefWidth(400);
-      // GridPane.setHgrow(taskType, Priority.ALWAYS);  // Rozciąganie w poziomie
 
       gridPane.add(dateLabel, 0, 3);
       gridPane.add(datePicker, 1, 3);
       datePicker.setPrefWidth(400);
-      // GridPane.setHgrow(datePicker, Priority.ALWAYS);  // Rozciąganie w poziomie
 
       gridPane.add(startHourLabel, 0, 4);
       gridPane.add(startHourChoiceBox, 1, 4);
       startHourChoiceBox.setPrefWidth(400);
-      // GridPane.setHgrow(startHourChoiceBox, Priority.ALWAYS);  // Rozciąganie w poziomie
 
       gridPane.add(timeOfTaskLabel, 0, 5);
       gridPane.add(timeOfTaskChoiceBox, 1, 5);
       timeOfTaskChoiceBox.setPrefWidth(400);
-      // GridPane.setHgrow(timeOfTaskChoiceBox, Priority.ALWAYS);  // Rozciąganie w poziomie
 
       gridPane.add(assignNewTaskButton, 1, 6);
       gridPane.setPrefWidth(400);
 
       gridPane.add(successLabel, 1, 7);
-      // GridPane.setHgrow(assignNewTaskButton, Priority.ALWAYS);  // Rozciąganie w poziomie
   }
 }

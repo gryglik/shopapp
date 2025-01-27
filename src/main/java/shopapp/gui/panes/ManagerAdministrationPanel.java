@@ -14,7 +14,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-// import lombok.Getter;
 import shopapp.model.Employee;
 import shopapp.service.EmployeeService;
 
@@ -35,7 +34,7 @@ public class ManagerAdministrationPanel extends WelcomePanel {
         col1.setPercentWidth(30); // Pierwsza kolumna zajmuje 30% szerokości
         ColumnConstraints col2 = new ColumnConstraints();
         col2.setPercentWidth(40); // Druga kolumna zajmuje 70% szerokości
-        col2.setHgrow(Priority.ALWAYS); // Rozciąganie drugiej kolumny
+        col2.setHgrow(Priority.ALWAYS);
         ColumnConstraints col3 = new ColumnConstraints();
         col3.setPercentWidth(30);
         gridPane.getColumnConstraints().addAll(col1, col2, col3);
