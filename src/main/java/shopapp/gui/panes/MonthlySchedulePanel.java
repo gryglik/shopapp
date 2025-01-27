@@ -31,4 +31,8 @@ public class MonthlySchedulePanel extends TimeTablePanel {
         VBox.setVgrow(calendar.calendarGrid, Priority.ALWAYS);
         mainVBox.getChildren().add(calendar.calendarGrid);
     }
+
+    public void refresh(){
+      calendar.refresh();
+    }
 }

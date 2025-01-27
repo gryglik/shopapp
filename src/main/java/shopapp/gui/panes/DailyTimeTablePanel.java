@@ -31,4 +31,9 @@ public class DailyTimeTablePanel extends TimeTablePanel {
 
     mainVBox.getChildren().add(dailySchedule.table);
   }
+
+  public void refresh(){
+
+    dailySchedule.refresh();
+  }
 }

@@ -28,6 +28,10 @@ public class MonthlyCalendar {
     loadMonthCalendar(today, employee);
   }
 
+  public void refresh(){
+    loadMonthCalendar(today, employee);
+  }
+
   public void setNextDay(){
     today = today.plusMonths(1);
     loadMonthCalendar(today, employee);

@@ -1,42 +1,39 @@
 package shopapp.gui.panes;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import javafx.collections.FXCollections;
-import javafx.geometry.HPos;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Text;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
-import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import javafx.collections.ObservableList;
 import javafx.util.StringConverter;
 
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Observable;
-
-// import lombok.Getter;
 import shopapp.model.Task;
 import shopapp.model.AssignedTask;
 import shopapp.model.Employee;
 import shopapp.service.AssignedTaskService;
 import shopapp.service.EmployeeService;
 import shopapp.service.TaskService;
+import shopapp.exception.AssignTaskOverladException;
+import shopapp.gui.dialogs.ErrorDialog;
 
 public class ManagerAssignTasksPanel extends WelcomePanel {
+  private static final String SUCCESS_MESSAGE = "Sukces: Zadanie zostało dodane.";
+  private static final String ERROR_TITLE = "Error";
+  private static final String INVALID_DATA_MESSAGE = "Nie można przypisać zadania.";
+  private static final String UNEXPECTED_ERROR_MESSAGE = "Wystąpił nieoczekiwany problem.";
+
   private GridPane gridPane;
   private VBox titleBox;
   private ChoiceBox<Employee> chooseEmployeeBox;
@@ -51,6 +48,7 @@ public class ManagerAssignTasksPanel extends WelcomePanel {
   private Label timeOfTaskLabel;
   private ChoiceBox<Integer> timeOfTaskChoiceBox;
   private Button assignNewTaskButton;
+  private Label successLabel;
 
     public ManagerAssignTasksPanel(Stage stage) {
         super(stage);
@@ -70,6 +68,8 @@ public class ManagerAssignTasksPanel extends WelcomePanel {
         timeOfTaskLabel = new Label("Czas trwania:");
         assignNewTaskButton = new Button("Dodaj");
         addActionToAssignNewTaskButton();
+        successLabel = new Label(SUCCESS_MESSAGE);
+        successLabel.setVisible(false);
 
         addAllElementsToGridPane();
 
@@ -176,16 +176,51 @@ public class ManagerAssignTasksPanel extends WelcomePanel {
 
   private void addActionToAssignNewTaskButton(){
     assignNewTaskButton.setOnAction(event -> {
-      Employee selectedEmployee = chooseEmployeeBox.getValue();
-      Task selectedTask = taskType.getValue();
-      LocalDate selectedDateStart = datePicker.getValue();
-      Integer selectedStartHour = startHourChoiceBox.getValue();
-      Integer selectedHours = timeOfTaskChoiceBox.getValue();
-      AssignedTask newAssignedTask = new AssignedTask(null, selectedEmployee, selectedTask, selectedDateStart, selectedStartHour, selectedHours);
+      try{
+        Employee selectedEmployee = chooseEmployeeBox.getValue();
+        Task selectedTask = taskType.getValue();
+        LocalDate selectedDateStart = datePicker.getValue();
+        Integer selectedStartHour = startHourChoiceBox.getValue();
+        Integer selectedHours = timeOfTaskChoiceBox.getValue();
+        AssignedTask newAssignedTask = new AssignedTask(null, selectedEmployee, selectedTask, selectedDateStart, selectedStartHour, selectedHours);
 
-      AssignedTaskService assignedTaskService = new AssignedTaskService();
-      assignedTaskService.create(newAssignedTask);
+
+        AssignedTaskService assignedTaskService = new AssignedTaskService();
+        List<AssignedTask> thatDayTasks = assignedTaskService.getAssignedTasksByEmployeeAndDate(selectedEmployee, selectedDateStart);
+        if (thatDayTasks.size() > 0){
+          Integer thatDayEndHour = selectedStartHour + selectedHours;
+          for (AssignedTask task: thatDayTasks){
+            if ((task.getStartHour() >= thatDayEndHour) ||
+                (task.getStartHour() + task.getHours() <= selectedStartHour)
+            ){}
+            else{
+              throw new AssignTaskOverladException("Pracownik ma już w tym czasie przypisane zadanie");
+            }
+          }
+        }
+
+        assignedTaskService.create(newAssignedTask);
+        showSuccess(successLabel);
+      } catch (AssignTaskOverladException ex) {
+        ErrorDialog.showErrorDialog(ERROR_TITLE, INVALID_DATA_MESSAGE, "Błąd: " + ex.getMessage());
+      } catch (Exception ex) {
+        ErrorDialog.showErrorDialog(ERROR_TITLE, INVALID_DATA_MESSAGE, "Błąd: " + UNEXPECTED_ERROR_MESSAGE);
+      }
+
     });
+  }
+
+  private void showSuccess(Label successLabel) {
+    successLabel.setVisible(true);
+    successLabel.setStyle("-fx-text-fill: #285c28;");
+    new Thread(() -> {
+      try {
+        Thread.sleep(2500);
+      } catch (InterruptedException ex) {
+        ex.printStackTrace();
+      }
+      successLabel.setVisible(false);
+    }).start();
   }
 
   private void addAllElementsToGridPane(){
@@ -219,8 +254,10 @@ public class ManagerAssignTasksPanel extends WelcomePanel {
       timeOfTaskChoiceBox.setPrefWidth(400);
       // GridPane.setHgrow(timeOfTaskChoiceBox, Priority.ALWAYS);  // Rozciąganie w poziomie
 
-      gridPane.add(assignNewTaskButton, 1, 7);
+      gridPane.add(assignNewTaskButton, 1, 6);
       gridPane.setPrefWidth(400);
+
+      gridPane.add(successLabel, 1, 7);
       // GridPane.setHgrow(assignNewTaskButton, Priority.ALWAYS);  // Rozciąganie w poziomie
   }
 }

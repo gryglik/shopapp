@@ -30,6 +30,9 @@ public class DailySchedule {
     return today.toString();
   }
 
+  public void refresh(){
+    loadProperDayToTable(today, employee);
+  }
 
   public void setNextDate(){
     today = today.plusDays(1);
