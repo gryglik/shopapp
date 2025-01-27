@@ -184,6 +184,7 @@ public class NewOrderPanel extends WelcomePanel {
     zipCodeLabel.setText("Kod pocztowy:");
 
     summaryLabel.setText("Podsumowanie:");
+    summaryLabel.setMinWidth(120);
     summaryLabel.getStyleClass().add("label-bold");
 
     totalLabel.setText("Suma:");
