@@ -23,6 +23,7 @@ import shopapp.service.OrderService;
 import shopapp.service.WarehouseItemService;
 import shopapp.service.WarehouseService;
 import shopapp.model.Order;
+import java.util.Random;
 
 public class OrderManagementDialog {
 
@@ -109,8 +110,9 @@ public class OrderManagementDialog {
         String subject = "Potwierdzenie zamówienia nr " + order.getId();
         String content = "Miejsce odbioru:\n";
         content += order.getDelivery().getAddress().fullAddresText() + "\n";
-        content +="Kod odbioru przesyłki: 123123";
-
+        content +="Kod odbioru przesyłki: ";
+        Random random = new Random();
+        content += 100000 + random.nextInt(900000);
         EmailSender.sendEmail(clientService.findById(order.getClient().getId()).getEmail(), subject, content);
         infoLabel.setText("Obsłużono zamówienie");
         infoLabel.setTextFill(Color.GREEN);
