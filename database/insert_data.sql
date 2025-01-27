@@ -20,9 +20,9 @@ INSERT INTO employee_credentials (employee_credentials_id, username, password, e
 INSERT INTO employee_credentials (employee_credentials_id, username, password, employee_id) VALUES (default, '3', '3', 3);
 INSERT INTO employee_credentials (employee_credentials_id, username, password, employee_id) VALUES (default, '4', '4', 4);
 
-INSERT INTO items (item_id, name, price, colour, length, width, height, image) VALUES (default, 'TEODORES Chair', 149, 'blue', 54.0, 46.0, 80.0, null);
-INSERT INTO items (item_id, name, price, colour, length, width, height, image) VALUES (default, 'JANINGE Chair', 199, 'white', 46, 50, 76, null);
-INSERT INTO items (item_id, name, price, colour, length, width, height, image) VALUES (default, 'OSTANO Chair', 89, 'green', 46, 45, 76, null);
+INSERT INTO items (item_id, name, price, colour, length, width, height, image) VALUES (default, 'TEODORES Chair', 149, 'blue', 54.0, 46.0, 80.0, 'teodores_blue.jpeg');
+INSERT INTO items (item_id, name, price, colour, length, width, height, image) VALUES (default, 'JANINGE Chair', 199, 'white', 46, 50, 76, 'janinge_white.jpeg');
+INSERT INTO items (item_id, name, price, colour, length, width, height, image) VALUES (default, 'OSTANO Chair', 89, 'green', 46, 45, 76, 'ostano_chair_deep_green.jpeg');
 
 INSERT INTO deliveries (delivery_id, type, address_id) VALUES (default, 0, 1);
 INSERT INTO deliveries (delivery_id, type, address_id) VALUES (default, 1, 2);
