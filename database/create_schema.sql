@@ -201,3 +201,5 @@ alter table warehouses
   add constraint fk_warehouses_addresses
   foreign key (address_id)
   references addresses;
+
+commit;
