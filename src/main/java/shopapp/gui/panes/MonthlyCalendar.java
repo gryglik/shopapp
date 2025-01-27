@@ -56,33 +56,33 @@ public class MonthlyCalendar {
   private void createColumns(){
     for (int i = 0; i < 7; i++) {
       ColumnConstraints column = new ColumnConstraints();
-      column.setPercentWidth(100.0 / 7); // Każda kolumna zajmuje 1/7 szerokości
-      column.setHgrow(Priority.ALWAYS); // Rozciąganie w poziomies
+      column.setPercentWidth(100.0 / 7);
+      column.setHgrow(Priority.ALWAYS);
       calendarGrid.getColumnConstraints().add(column);
     }
 
     String[] weekdays = {"Pon", "Wt", "Śr", "Czw", "Pt", "Sb", "Nd"};
     for (int i = 0; i < 7; i++) {
         Label weekdayLabel = new Label(weekdays[i]);
-        weekdayLabel.setStyle("-fx-background-color: lightgray; -fx-border-color: black;"); // Szare z obramowaniem
+        weekdayLabel.setStyle("-fx-background-color: lightgray; -fx-border-color: black;");
         weekdayLabel.setMaxWidth(Double.MAX_VALUE);
         weekdayLabel.setMaxHeight(Double.MAX_VALUE);
-        weekdayLabel.setAlignment(Pos.CENTER); // Wyśrodkowanie tekstu
+        weekdayLabel.setAlignment(Pos.CENTER);
         calendarGrid.add(weekdayLabel, i, 0);
     }
   }
 
   private void createRows(){
     RowConstraints headerRow = new RowConstraints();
-    headerRow.setPercentHeight(10); // Nagłówki zajmują 10% wysokości
-    headerRow.setVgrow(Priority.ALWAYS); // Rozciąganie w pionie
+    headerRow.setPercentHeight(10);
+    headerRow.setVgrow(Priority.ALWAYS);
     calendarGrid.getRowConstraints().add(headerRow);
 
     // Dodanie wierszy dla dni miesiąca
     for (int i = 0; i < 6; i++) { // Maksymalnie 6 wierszy (dla 42 dni)
         RowConstraints row = new RowConstraints();
-        row.setPercentHeight(90.0 / 6); // Pozostałe 90% wysokości dzielone na 6 wierszy
-        row.setVgrow(Priority.ALWAYS); // Rozciąganie w pionie
+        row.setPercentHeight(90.0 / 6);
+        row.setVgrow(Priority.ALWAYS);
         calendarGrid.getRowConstraints().add(row);
     }
   }
@@ -103,7 +103,7 @@ public class MonthlyCalendar {
         Label dayLabel = new Label(String.valueOf(day));
         dayLabel.setMaxWidth(Double.MAX_VALUE);
         dayLabel.setMaxHeight(Double.MAX_VALUE);
-        dayLabel.setAlignment(Pos.CENTER); // Wyśrodkowanie tekstu
+        dayLabel.setAlignment(Pos.CENTER);
 
         LocalDate thatDay = LocalDate.of(year, month, day);
         Integer startHour = 25;
@@ -119,7 +119,7 @@ public class MonthlyCalendar {
         }
         if (startHour != 25) {
           dayLabel.setText(day + "\n" + "praca\n" + startHour + ":00 - " + (startHour + endHour) + ":00");
-          dayLabel.setStyle("-fx-background-color: lightgreen;-fx-border-color: black;"); // Zielony z obramowaniem
+          dayLabel.setStyle("-fx-background-color: lightgreen;-fx-border-color: black;");
           }
 
         calendarGrid.add(dayLabel, col, row);
