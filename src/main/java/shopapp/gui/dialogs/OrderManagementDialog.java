@@ -1,10 +1,12 @@
 package shopapp.gui.dialogs;
 
 import java.util.List;
+import java.util.Random;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -12,18 +14,17 @@ import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import shopapp.gui.views.OrderItemsTableView;
+import shopapp.model.Order;
+import shopapp.model.Order.OrderStatus;
 import shopapp.model.OrderItem;
 import shopapp.model.Warehouse;
 import shopapp.model.WarehouseItem;
-import shopapp.model.Order.OrderStatus;
 import shopapp.service.ClientService;
 import shopapp.service.EmailSender;
 import shopapp.service.OrderItemService;
 import shopapp.service.OrderService;
 import shopapp.service.WarehouseItemService;
 import shopapp.service.WarehouseService;
-import shopapp.model.Order;
-import java.util.Random;
 
 public class OrderManagementDialog {
 
@@ -123,7 +124,7 @@ public class OrderManagementDialog {
     }
 
     private void handleCancel(Order order) {
-      if (order.getStatus().equals(OrderStatus.PROCESSING)){
+      if (order.getStatus().equals(OrderStatus.PROCESSING) || order.getStatus().equals(OrderStatus.NEW)){
         order.setStatus(OrderStatus.CANCELLED);
         orderService.update(order);
         infoLabel.setText("Anulowano zamówienie");
