@@ -12,10 +12,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import shopapp.gui.dialogs.AddItemDialog;
@@ -26,8 +23,14 @@ import shopapp.service.WarehouseItemService;
 
 public class CataloguePanel extends WelcomePanel {
   private final ItemService service = new ItemService();
-  private final VBox itemsBox = new VBox();
+  private final VBox rightBox = new VBox();
+  private final VBox leftBox = new VBox();
+  private final HBox hBox = new HBox();
+  private final HBox titleBox = new HBox();
+  private final ScrollPane scrollPane = new ScrollPane();
+  private final VBox mainLayout = new VBox();
   private final WarehouseItemService wItemService = new WarehouseItemService();
+
 
   public CataloguePanel(Stage stage, String query) {
     super(stage);
@@ -37,20 +40,17 @@ public class CataloguePanel extends WelcomePanel {
 
     populateItemsBox(filteredItems);
 
-    ScrollPane scrollPane = new ScrollPane();
-    scrollPane.setContent(itemsBox);
+    hBox.setMaxWidth(Double.MAX_VALUE);
+    HBox.setHgrow(hBox, javafx.scene.layout.Priority.ALWAYS);
+    hBox.getChildren().addAll(leftBox, rightBox);
+
+    scrollPane.setContent(hBox);
     scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
     scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
     scrollPane.setFitToWidth(true);
     scrollPane.getStyleClass().add("my-scrollpane-class");
 
-    itemsBox.setMaxWidth(Double.MAX_VALUE);
-    VBox.setVgrow(itemsBox, javafx.scene.layout.Priority.ALWAYS);
-
-    Button addItemButton = createAddItemButton(stage);
-    HBox dualPane = createDualPane(scrollPane, addItemButton);
-
-    VBox mainLayout = createMainLayout(dualPane);
+    createMainLayout();
     pane.getChildren().add(mainLayout);
   }
 
@@ -65,15 +65,18 @@ public class CataloguePanel extends WelcomePanel {
   }
 
   private void populateItemsBox(FilteredList<Item> items) {
-    itemsBox.getChildren().clear();
-    itemsBox.setStyle("-fx-spacing: 15");
-    for (Item item : items) {
-      HBox itemBlock = createItemBlock(item);
+    rightBox.getChildren().clear();
+    rightBox.setStyle("-fx-spacing: 15");
+    leftBox.getChildren().clear();
+    leftBox.setStyle("-fx-spacing: 15");
+    for (int i=0; i<items.size(); i++) {
+      HBox itemBlock = createItemBlock(items.get(i));
       HBox.setHgrow(itemBlock, Priority.ALWAYS);
-      itemsBox.getChildren().add(itemBlock);
+      if(i%2==0)leftBox.getChildren().add(itemBlock);
+      else rightBox.getChildren().add(itemBlock);
     }
-    if (itemsBox.getChildren().isEmpty()) {
-      itemsBox.getChildren().add(new Label("No items found"));
+    if (leftBox.getChildren().isEmpty()) {
+      leftBox.getChildren().add(new Label("No items found"));
     }
   }
 
@@ -86,29 +89,19 @@ public class CataloguePanel extends WelcomePanel {
     return addItemButton;
   }
 
-  private HBox createDualPane(ScrollPane scrollPane, Button addItemButton) {
-    HBox dualPane = new HBox();
-    dualPane.getStyleClass().add("hbox");
-    dualPane.getChildren().addAll(scrollPane, new VBox(addItemButton));
-    dualPane.widthProperty().addListener((obs, oldWidth, newWidth) -> {
-      double totalWidth = newWidth.doubleValue();
-      scrollPane.setPrefWidth(totalWidth * 0.7);
-      addItemButton.setPrefWidth(totalWidth * 0.3);
-    });
-    return dualPane;
-  }
-
-  private VBox createMainLayout(HBox dualPane) {
-    VBox vbox = new VBox();
-    vbox.getStyleClass().add("vbox");
-    vbox.prefWidthProperty().bind(pane.widthProperty());
-    vbox.prefHeightProperty().bind(pane.heightProperty());
+  void createMainLayout() {
+    mainLayout.getStyleClass().add("vbox");
+    mainLayout.prefWidthProperty().bind(pane.widthProperty());
+    mainLayout.prefHeightProperty().bind(pane.heightProperty());
 
     Label titleLabel = new Label("Katalog");
     titleLabel.getStyleClass().add("title");
 
-    vbox.getChildren().addAll(titleLabel, dualPane);
-    return vbox;
+    Button addItemButton = createAddItemButton(stage);
+    Region spacer = new Region();
+    HBox.setHgrow(spacer, Priority.ALWAYS);
+    titleBox.getChildren().addAll(titleLabel, spacer, addItemButton);
+    mainLayout.getChildren().addAll(titleBox, scrollPane);
   }
 
   private HBox createItemBlock(Item item) {
