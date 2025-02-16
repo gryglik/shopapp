@@ -1,10 +1,12 @@
 package shopapp.gui.dialogs;
 
 import java.util.List;
+import java.util.Random;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -12,17 +14,17 @@ import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import shopapp.gui.views.OrderItemsTableView;
+import shopapp.model.Order;
+import shopapp.model.Order.OrderStatus;
 import shopapp.model.OrderItem;
 import shopapp.model.Warehouse;
 import shopapp.model.WarehouseItem;
-import shopapp.model.Order.OrderStatus;
 import shopapp.service.ClientService;
 import shopapp.service.EmailSender;
 import shopapp.service.OrderItemService;
 import shopapp.service.OrderService;
 import shopapp.service.WarehouseItemService;
 import shopapp.service.WarehouseService;
-import shopapp.model.Order;
 
 public class OrderManagementDialog {
 
@@ -107,10 +109,12 @@ public class OrderManagementDialog {
         }
         orderService.update(order);
         String subject = "Potwierdzenie zamówienia nr " + order.getId();
-        String content = "Miejsce odbioru:\n";
+        String content = "Dzień Dobry " + order.getClient().getFirstName() + "!\n";
+        content += "Miejsce odbioru:\n";
         content += order.getDelivery().getAddress().fullAddresText() + "\n";
-        content +="Kod odbioru przesyłki: 123123";
-
+        content +="Kod odbioru przesyłki: ";
+        Random random = new Random();
+        content += 100000 + random.nextInt(900000);
         EmailSender.sendEmail(clientService.findById(order.getClient().getId()).getEmail(), subject, content);
         infoLabel.setText("Obsłużono zamówienie");
         infoLabel.setTextFill(Color.GREEN);
@@ -121,7 +125,7 @@ public class OrderManagementDialog {
     }
 
     private void handleCancel(Order order) {
-      if (order.getStatus().equals(OrderStatus.PROCESSING)){
+      if (order.getStatus().equals(OrderStatus.PROCESSING) || order.getStatus().equals(OrderStatus.NEW)){
         order.setStatus(OrderStatus.CANCELLED);
         orderService.update(order);
         infoLabel.setText("Anulowano zamówienie");

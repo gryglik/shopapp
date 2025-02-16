@@ -1,7 +1,9 @@
 package shopapp.gui.panes;
 
+import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -114,7 +116,8 @@ public class NewOrderPanel extends WelcomePanel {
   }
 
   private void setupOrderBox() {
-    HBox.setHgrow(orderItemsTableView, Priority.SOMETIMES);
+    HBox.setHgrow(orderItemsTableView, Priority.ALWAYS);
+    orderItemsTableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
     setupSideBox();
     orderBox.getChildren().addAll(orderItemsTableView, sideBox);
   }
@@ -148,6 +151,7 @@ public class NewOrderPanel extends WelcomePanel {
     clientSummaryBox.setVgap(5);
 
     clientLabel.setText("Klient:");
+    clientLabel.setMinWidth(120);
     clientLabel.getStyleClass().add("label-bold");
 
     firstNameLabel.setText("Imię:");
@@ -181,7 +185,7 @@ public class NewOrderPanel extends WelcomePanel {
 
     zipCodeLabel.setText("Kod pocztowy:");
 
-    summaryLabel.setText("Podsumowanie zamówienia:");
+    summaryLabel.setText("Podsumowanie:");
     summaryLabel.getStyleClass().add("label-bold");
 
     totalLabel.setText("Suma:");
@@ -213,6 +217,7 @@ public class NewOrderPanel extends WelcomePanel {
     makeButton.setText("Złóż zamówienie");
 
     successLabel.setText("Zamówienie zostało złożone.");
+    successLabel.setStyle("-fx-text-fill: #285c28;");
     successLabel.setVisible(false);
 
     HBox.setHgrow(spacer1, Priority.ALWAYS);
@@ -234,6 +239,9 @@ public class NewOrderPanel extends WelcomePanel {
       });
 
     makeButton.setOnAction(event -> {
+        if (!validateOrder(newOrder)) {
+          return;
+        }
         newOrder.setStatus(Order.OrderStatus.PROCESSING);
         try {
           orderService.update(newOrder);
@@ -244,15 +252,32 @@ public class NewOrderPanel extends WelcomePanel {
           ErrorDialog.showErrorDialog("Error", "Zmiana statusu zamówienia: ", e.getMessage());
         }
       });
-
     bottomButtonBox.getChildren().addAll(addButton, spacer1, successLabel, cancelButton, makeButton);
+    HBox.setMargin(successLabel, new Insets(5, 5, 5, 5));
+  }
+
+  private boolean validateOrder(Order newOrder) {
+    if (newOrder.getClient() == null) {
+      ErrorDialog.showErrorDialog("Error", "Błędne dane", "Błąd: Nie dodano klienta.");
+      return false;
+    }
+    if (newOrder.getDelivery() == null) {
+      ErrorDialog.showErrorDialog("Error", "Błędne dane", "Błąd: Nie dodano miejsca dostawy.");
+      return false;
+    }
+    if (orderItemService.getOrderItemsByOrder(newOrder).isEmpty()) {
+      ErrorDialog.showErrorDialog("Error", "Błędne dane", "Błąd: Nie dodano żadnych produktów do zamówienia.");
+      return false;
+    }
+
+    return true;
   }
 
   private void showSuccessLabel(Label successLabel) {
     successLabel.setVisible(true);
     new Thread(() -> {
       try {
-        Thread.sleep(5000);
+        Thread.sleep(2500);
       } catch (InterruptedException e) {
         e.printStackTrace();
       }
@@ -271,6 +296,11 @@ public class NewOrderPanel extends WelcomePanel {
       lastNameValueLabel.setText(newOrder.getClient().getLastName());
       emailValueLabel.setText(newOrder.getClient().getEmail());
       phoneNumberValueLabel.setText(newOrder.getClient().getPhoneNumber());
+    }else{
+      firstNameValueLabel.setText("");
+      lastNameValueLabel.setText("");
+      emailValueLabel.setText("");
+      phoneNumberValueLabel.setText("");
     }
 
     if (newOrder.getDelivery() != null) {
@@ -278,6 +308,11 @@ public class NewOrderPanel extends WelcomePanel {
       streetValueLabel.setText(newOrder.getDelivery().getAddress().getStreet());
       cityValueLabel.setText(newOrder.getDelivery().getAddress().getCity());
       zipCodeValueLabel.setText(newOrder.getDelivery().getAddress().getZipCode());
+    }else{
+      deliveryTypeValueLabel.setText("");
+      streetValueLabel.setText("");
+      cityValueLabel.setText("");
+      zipCodeValueLabel.setText("");
     }
 
     totalValueLabel.setText(String.format("%.2f", orderItemService.getTotalPrice(newOrder)));

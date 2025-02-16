@@ -1,6 +1,8 @@
 package shopapp.gui.panes;
 
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import lombok.Getter;
 import shopapp.model.Employee;
@@ -12,7 +14,7 @@ public class MonthlySchedulePanel extends TimeTablePanel {
     public MonthlySchedulePanel(Stage stage, Employee emp) {
         super(stage, emp);
 
-        pane.getStyleClass().add("daily-work-schedue-panel");
+        pane.getStyleClass().add("daily-work-schedule-panel");
         calendar = new MonthlyCalendar(emp);
         titleLabel.setText("Grafik miesięczny");
         dateLabel.setText(calendar.getMonthAndYearText());
@@ -26,11 +28,11 @@ public class MonthlySchedulePanel extends TimeTablePanel {
             calendar.setPreviousDay();
             dateLabel.setText(calendar.getMonthAndYearText());
         });
+        VBox.setVgrow(calendar.calendarGrid, Priority.ALWAYS);
+        mainVBox.getChildren().add(calendar.calendarGrid);
+    }
 
-        AnchorPane.setTopAnchor(calendar.calendarGrid, 150.0);
-        AnchorPane.setLeftAnchor(calendar.calendarGrid, 10.0);
-        AnchorPane.setRightAnchor(calendar.calendarGrid, 10.0);
-        AnchorPane.setBottomAnchor(calendar.calendarGrid, 10.0);
-        pane.getChildren().add(calendar.calendarGrid);
+    public void refresh(){
+      calendar.refresh();
     }
 }

@@ -75,6 +75,7 @@ public class AssignmentsPanel extends WelcomePanel {
     calendarBox.getChildren().addAll(calendarLabel, innerCalendarBox);
 
     Region spacer = new Region();
+    HBox.setHgrow(calendarBox, Priority.ALWAYS);
     HBox.setHgrow(spacer, Priority.ALWAYS);
 
     HBox dual = new HBox();

@@ -35,7 +35,7 @@ public class MainWindow {
     root = new AnchorPane();
     initializeUI();
 
-    Scene scene = new Scene(root, 800, 600);
+    Scene scene = new Scene(root, 830, 680);
     scene.getStylesheets().addAll(
         getClass().getResource("/stylesheets/MainStyle.css").toExternalForm(),
         getClass().getResource("/stylesheets/MainWindowStyle.css").toExternalForm(),
@@ -43,7 +43,7 @@ public class MainWindow {
     );
 
     stage.setScene(scene);
-    stage.setMinHeight(270);
+    stage.setMinHeight(340);
     stage.setMinWidth(650);
     stage.show();
   }
@@ -96,6 +96,7 @@ public class MainWindow {
     });
 
     slidingPanel.getTimeTableButton().setOnAction(event -> {
+      dailyTimeTable.refresh();
       switchPanel(dailyTimeTable.getPane());
       slidingPanel.movePane();
     });
@@ -129,7 +130,6 @@ public class MainWindow {
     });
 
     assignmentsPanel.getCheckStateButton().setOnAction(event -> {
-      // ManagerAssignTasksPanel managerAssignTasksPanel = new ManagerAssignTasksPanel(stage);
       OrderStatusPanel orderStatusPanel = new OrderStatusPanel(stage);
       switchPanel(orderStatusPanel.getPane());
     });
@@ -141,9 +141,15 @@ public class MainWindow {
   }
 
   private void setupTopPanelActions(TopPanel topPanel, DailyTimeTablePanel dailyTimeTable, MonthlySchedulePanel monthlySchedule) {
-    dailyTimeTable.getChangeToMonthlyButton().setOnAction(event -> switchPanel(monthlySchedule.getPane()));
+    dailyTimeTable.getChangeToMonthlyButton().setOnAction(event -> {
+      monthlySchedule.refresh();
+      switchPanel(monthlySchedule.getPane());
+    });
 
-    monthlySchedule.getChangeToDailyButton().setOnAction(event -> switchPanel(dailyTimeTable.getPane()));
+    monthlySchedule.getChangeToDailyButton().setOnAction(event -> {
+      dailyTimeTable.refresh();
+      switchPanel(dailyTimeTable.getPane());
+    });
 
     topPanel.getSearchBar().setOnAction(event -> {
       String query = topPanel.getSearchBar().getText();

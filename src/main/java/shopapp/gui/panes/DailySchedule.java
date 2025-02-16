@@ -30,6 +30,9 @@ public class DailySchedule {
     return today.toString();
   }
 
+  public void refresh(){
+    loadProperDayToTable(today, employee);
+  }
 
   public void setNextDate(){
     today = today.plusDays(1);
@@ -52,13 +55,13 @@ public class DailySchedule {
     table.setContextMenu(null);
     table.setPrefHeight(70);
     table.setFixedCellSize(40);
+    // table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
     loadProperDayToTable(today, employee);
   }
 
   public void loadProperDayToTable(LocalDate date, Employee employee){
     try{
-      // String todayDate = date.toString();
       AssignedTaskService assignedTaskService = new AssignedTaskService();
       List<AssignedTask> assignedTask = assignedTaskService.getAssignedTasksByEmployeeAndDate(employee, date);
       ObservableList<AssignedTask> filteredList = FXCollections.observableArrayList(assignedTask);
@@ -77,11 +80,9 @@ public class DailySchedule {
       Integer currentHour = i;
       TableColumn<AssignedTask, String> hourCol = new TableColumn<>(hour);
 
-      // Ustawienie fabryki wartości dla komórki
       hourCol.setCellValueFactory(cellData -> {
         ObservableList<AssignedTask> tasks = table.getItems();
 
-        // Iteracja po wszystkich zadaniach w tabeli
         for (AssignedTask task : tasks) {
             if (currentHour >= task.getStartHour() &&
             currentHour < task.getStartHour() + task.getHours()) {
@@ -106,7 +107,6 @@ public class DailySchedule {
       );
     });
 
-    // Wyłaczenie edytowania kolumn
     table.getColumns().forEach(col -> col.setReorderable(false));
     table.getColumns().forEach(col -> col.setSortable(false));
 }

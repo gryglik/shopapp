@@ -1,6 +1,5 @@
 package shopapp.gui.panes;
 
-import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import lombok.Getter;
 import shopapp.model.Employee;
@@ -29,10 +28,11 @@ public class DailyTimeTablePanel extends TimeTablePanel {
         dateLabel.setText(dailySchedule.getToday());
     });
 
-    AnchorPane.setTopAnchor(dailySchedule.table, 150.0);
-    AnchorPane.setLeftAnchor(dailySchedule.table, 10.0);
-    AnchorPane.setRightAnchor(dailySchedule.table, 10.0);
+    mainVBox.getChildren().add(dailySchedule.table);
+  }
 
-    pane.getChildren().addAll(dailySchedule.table);
+  public void refresh(){
+
+    dailySchedule.refresh();
   }
 }
