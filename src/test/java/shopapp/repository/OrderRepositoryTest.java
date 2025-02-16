@@ -1,9 +1,6 @@
 package shopapp.repository;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
+import java.time.LocalDate;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -13,6 +10,8 @@ import shopapp.model.Delivery;
 import shopapp.model.Employee;
 import shopapp.model.Order;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 public class OrderRepositoryTest {
 
   @Test
@@ -21,16 +20,16 @@ public class OrderRepositoryTest {
 
     Order order = orderRepository.findById(1);
 
-    assertTrue(order.getId() == 1);
-    assertTrue(order.getEmployee().getId() == 1);
-    assertTrue(order.getEmployee().getFirstName().equals("Jan"));
+    assertEquals(1, (int) order.getId());
+    assertEquals(1, (int) order.getEmployee().getId());
+    assertEquals("Jan", order.getEmployee().getFirstName());
   }
 
   @Test
   public void findByIdNotFound() {
     OrderRepository orderRepository = new OrderRepository();
 
-    assertTrue(null == orderRepository.findById(-1));
+    assertNull(orderRepository.findById(-1));
   }
 
   @Test
@@ -40,16 +39,16 @@ public class OrderRepositoryTest {
     List<Order> orders = orderRepository.findAll();
 
     Order order1 = orders.get(0);
-    assertTrue(order1.getId() == 1);
-    assertTrue(order1.getEmployee().getId() == 1);
-    assertTrue(order1.getEmployee().getFirstName().equals("Jan"));
-    assertEquals(order1.getClient().getFirstName(), "Adam");
+    assertEquals(1, (int) order1.getId());
+    assertEquals(1, (int) order1.getEmployee().getId());
+    assertEquals("Jan", order1.getEmployee().getFirstName());
+    assertEquals("Adam", order1.getClient().getFirstName());
 
     Order order2 = orders.get(1);
-    assertTrue(order2.getId() == 2);
-    assertTrue(order2.getEmployee().getId() == 1);
-    assertTrue(order2.getEmployee().getFirstName().equals("Jan"));
-    assertEquals(order2.getClient().getFirstName(), "Barbara");
+    assertEquals(2, (int) order2.getId());
+    assertEquals(1, (int) order2.getEmployee().getId());
+    assertEquals("Jan", order2.getEmployee().getFirstName());
+    assertEquals("Barbara", order2.getClient().getFirstName());
 
   }
 
@@ -68,15 +67,15 @@ public class OrderRepositoryTest {
 
     Client client = new Client(null, "Wojciech", "Kowalski", "w.kowalski@example.com", "123456789");
     clientRepository.create(client);
-
-    Order order = new Order(null, null, employee, delivery, client);
+    LocalDate date = LocalDate.of(2025, 1, 14);
+    Order order = new Order(null, null, date, employee, delivery, client);
     orderRepository.create(order);
 
     List<Order> orders = orderRepository.findAll();
     Order lastOrder = orders.get(orders.size() - 1);
-    assertTrue(null != lastOrder.getId());
-    assertTrue(lastOrder.getEmployee().getId() == 1);
-    assertTrue(lastOrder.getClient().getFirstName().equals("Wojciech"));
+    assertNotNull(lastOrder.getId());
+    assertEquals(1, (int) lastOrder.getEmployee().getId());
+    assertEquals("Wojciech", lastOrder.getClient().getFirstName());
   }
 
   @Test
@@ -90,7 +89,8 @@ public class OrderRepositoryTest {
     Client client = new Client(null, "Albert", "Kosa", "a.kosa@example.com", "987654321");
     clientRepository.create(client);
 
-    Order order = new Order(null, null, employee, null, client);
+    LocalDate date = LocalDate.of(2025, 1, 14);
+    Order order = new Order(null, null, date, employee, null, client);
     orderRepository.create(order);
 
     order.setStatus(Order.OrderStatus.PROCESSING);
@@ -98,7 +98,7 @@ public class OrderRepositoryTest {
 
     Order updatedOrder = orderRepository.findById(order.getId());
 
-    assertTrue(updatedOrder.getStatus() == Order.OrderStatus.PROCESSING);
+    assertSame(Order.OrderStatus.PROCESSING, updatedOrder.getStatus());
   }
 
   @Test
@@ -112,7 +112,8 @@ public class OrderRepositoryTest {
     Client client = new Client(null, "Albert", "Kosa", "a.kosa@example.com", "987654321");
     clientRepository.create(client);
 
-    Order order = new Order(999, null, employee, null, client);
+    LocalDate date = LocalDate.of(2025, 1, 14);
+    Order order = new Order(999, null, date, employee, null, client);
 
     assertThrows(Exception.class, () -> orderRepository.update(order));
   }

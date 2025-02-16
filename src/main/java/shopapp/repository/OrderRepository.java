@@ -1,10 +1,13 @@
 package shopapp.repository;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.criteria.*;
 import shopapp.model.Order;
+import shopapp.model.OrderItem;
 
 public class OrderRepository {
 
@@ -25,6 +28,29 @@ public class OrderRepository {
     em.close();
 
     return orders;
+  }
+
+  public Map<Order, Float> findAllOrdersWithPrice() {
+    EntityManager em = DatabaseManager.getEmf().createEntityManager();
+    try {
+      CriteriaBuilder cb = em.getCriteriaBuilder();
+      CriteriaQuery<Object[]> query = cb.createQuery(Object[].class);
+      Root<OrderItem> orderItemRoot = query.from(OrderItem.class);
+      Join<OrderItem, Order> orderJoin = orderItemRoot.join("order");
+      query.multiselect(
+          orderJoin,
+          cb.sum(cb.prod(orderItemRoot.get("quantity"), orderItemRoot.get("item").get("price")))
+      );
+      query.groupBy(orderJoin);
+      List<Object[]> results = em.createQuery(query).getResultList();
+      Map<Order, Float> ordersWithPrice = new HashMap<>();
+      for (Object[] result : results) {
+        ordersWithPrice.put((Order) result[0], ((Number) result[1]).floatValue());
+      }
+      return ordersWithPrice;
+    } finally {
+      em.close();
+    }
   }
 
   public void create(Order order) {

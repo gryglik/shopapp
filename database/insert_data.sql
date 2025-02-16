@@ -30,8 +30,8 @@ INSERT INTO deliveries (delivery_id, type, address_id) VALUES (default, 1, 2);
 INSERT INTO clients (client_id, first_name, last_name, email, phone_number) VALUES (default, 'Adam', 'Nowak', 'a.nowak@example.com', '123456789');
 INSERT INTO clients (client_id, first_name, last_name, email, phone_number) VALUES (default, 'Barbara', 'Nowakowska', 'b.nowakowska@example.com', '9876654321');
 
-INSERT INTO orders (order_id, status, employee_id, delivery_id, client_id) VALUES (default, default, 1, 1, 1);
-INSERT INTO orders (order_id, status, employee_id, delivery_id, client_id) VALUES (default, default, 1, 2, 2);
+INSERT INTO orders (order_id, status, order_date, employee_id, delivery_id, client_id) VALUES (default, default, '2025-01-16', 1, 1, 1);
+INSERT INTO orders (order_id, status, order_date, employee_id, delivery_id, client_id) VALUES (default, default, '2025-01-16', 1, 2, 2);
 
 INSERT INTO order_items (order_item_id, quantity, item_id, order_id) VALUES (default, 2, 1, 1);
 INSERT INTO order_items (order_item_id, quantity, item_id, order_id) VALUES (default, 1, 2, 1);

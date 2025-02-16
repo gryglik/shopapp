@@ -8,6 +8,8 @@ import org.junit.jupiter.api.Test;
 
 import shopapp.model.Order.OrderStatus;
 
+import java.time.LocalDate;
+
 public class OrderTest {
   @Test
   public void createOrder() {
@@ -15,7 +17,8 @@ public class OrderTest {
     Address address = new Address(1, "Mleczna", "Warszawa", "00-001");
     Employee employee = new Employee(1, "Jan", "Kowalski", "jan.kowalski@example.com", "123456789", 7000, address, position);
     Client client = new Client(1, "Adam", "Nowak", "a.nowak@example.com", "987654321");
-    Order order = new Order(1, OrderStatus.NEW,  employee, null, client);
+    LocalDate date = LocalDate.of(2025, 1, 14);
+    Order order = new Order(1, OrderStatus.NEW, date, employee, null, client);
 
     assertNotNull(order);
     assertEquals(1, (int) order.getId());
@@ -31,5 +34,6 @@ public class OrderTest {
     assertEquals("Nowak", order.getClient().getLastName());
     assertEquals("a.nowak@example.com", order.getClient().getEmail());
     assertEquals("987654321", order.getClient().getPhoneNumber());
+    assertEquals("2025-01-14", order.getDate().toString());
   }
 }

@@ -5,13 +5,16 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDate;
+
 public class OrderItemTest {
   @Test
   public void createOrderItem() {
     Position position = new Position(1, "Sprzedawca", 6000, 7000);
     Address address = new Address(1, "Mleczna", "Warszawa", "00-001");
     Employee employee = new Employee(1, "Jan", "Kowalski", "jan.kowalski@example.com", "123456789", 7000, address, position);
-    Order order = new Order(1, null, employee, null, null);
+    LocalDate date = LocalDate.of(2025, 1, 14);
+    Order order = new Order(1, null, date, employee, null, null);
     Item item = new Item(1, "chair", 199f, "blue", 60, 70, 150, null);
 
     OrderItem orderItem = new OrderItem(1, 3, item, order);

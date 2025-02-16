@@ -19,6 +19,7 @@ import shopapp.gui.views.OrderItemsTableView;
 import shopapp.model.Order;
 import shopapp.service.OrderItemService;
 import shopapp.service.OrderService;
+import java.time.LocalDate;
 
 public class NewOrderPanel extends WelcomePanel {
   // Services
@@ -94,7 +95,8 @@ public class NewOrderPanel extends WelcomePanel {
   }
 
   private void createNewOrder() {
-    Order order = new Order(null, null, MainWindow.getEmployee(), null, null);
+    LocalDate today = LocalDate.now();
+    Order order = new Order(null, null, today, MainWindow.getEmployee(), null, null);
     try {
       orderService.create(order);
     } catch (Exception e) {
