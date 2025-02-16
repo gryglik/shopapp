@@ -19,84 +19,90 @@ import shopapp.service.OrderService;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public class OrderStatusPanel extends WelcomePanel {
     private final TableView<Order> orderTableView = new TableView<>();
-    private final OrderService orderService;
-    private final OrderItemService orderItemService;
+    private final OrderService orderService = new OrderService();
     private final TextField searchField = new TextField();
+    private Map<Order, Float> ordersWithPrice;
     private ObservableList<Order> allOrders;
 
-    public OrderStatusPanel(Stage stage) {
-      super(stage);
-      orderService = new OrderService();
-      orderItemService = new OrderItemService();
-      allOrders = FXCollections.observableArrayList();
+  public OrderStatusPanel(Stage stage) {
+    super(stage);
 
-      VBox vbox = new VBox(10);
-      vbox.getStyleClass().add("vbox");
+    searchField.setPromptText("Wyszukaj zamówienie po ID");
+    searchField.textProperty().addListener((observable, oldValue, newValue) -> filterOrders(newValue));
 
-      searchField.setPromptText("Wyszukaj zamówienie po ID");
-      searchField.textProperty().addListener((observable, oldValue, newValue) -> filterOrders(newValue));
+    TableColumn<Order, Integer> idCol = new TableColumn<>("Id");
+    idCol.setCellValueFactory(cellData ->
+        new SimpleIntegerProperty(cellData.getValue().getId()).asObject()
+    );
 
-      TableColumn<Order, Integer> idCol = new TableColumn<>("Id");
-      idCol.setCellValueFactory(cellData -> new SimpleIntegerProperty(cellData.getValue().getId()).asObject());
+    TableColumn<Order, String> statusCol = new TableColumn<>("Status");
+    statusCol.setCellValueFactory(cellData ->
+        new SimpleStringProperty(cellData.getValue().getStatus().name())
+    );
 
-      TableColumn<Order, String> statusCol = new TableColumn<>("Status");
-      statusCol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getStatus().name()));
+    TableColumn<Order, Float> totalPriceCol = new TableColumn<>("Suma");
+    totalPriceCol.setCellValueFactory(cellData -> {
+      Order order = cellData.getValue();
+      Float totalPrice = ordersWithPrice.getOrDefault(order, 0.0f);
+      return new SimpleFloatProperty(totalPrice).asObject();
+    });
 
-      TableColumn<Order, Float> totalPriceCol = new TableColumn<>("Suma");
-      totalPriceCol.setCellValueFactory(cellData -> {
-        Order order = cellData.getValue();
-        float totalPrice = orderItemService.getTotalPrice(order);
-        return new SimpleFloatProperty(totalPrice).asObject();
-      });
+    TableColumn<Order, String> clientCol = new TableColumn<>("Klient");
+    clientCol.setCellValueFactory(cellData -> {
+      Order order = cellData.getValue();
+      if (order.getClient() != null) {
+        String fullName = order.getClient().getFirstName() + " " + order.getClient().getLastName();
+        return new SimpleStringProperty(fullName);
+      } else {
+        return new SimpleStringProperty("Nieznany klient");
+      }
+    });
 
-      TableColumn<Order, String> clientCol = new TableColumn<>("Klient");
-      clientCol.setCellValueFactory(cellData -> {
-        Order order = cellData.getValue();
-        if (order.getClient() != null) {
-            String fullName = order.getClient().getFirstName() + " " + order.getClient().getLastName();
-            return new SimpleStringProperty(fullName);
-        } else {
-            return new SimpleStringProperty("Nieznany klient");
+    DateTimeFormatter format = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    TableColumn<Order, String> dateCol = new TableColumn<>("Data");
+    dateCol.setCellValueFactory(cellData ->
+        new SimpleStringProperty(cellData.getValue().getDate().format(format))
+    );
+
+    orderTableView.getColumns().addAll(Arrays.asList(idCol, statusCol, totalPriceCol, clientCol, dateCol));
+
+    orderTableView.setRowFactory(tv -> {
+    TableRow<Order> row = new TableRow<>();
+    row.setOnMouseClicked(event -> {
+        if (!row.isEmpty() && event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) {
+            Order clickedOrder = row.getItem();
+            showOrderDetailsPopup(clickedOrder);
         }
-      });
+    });
+    return row;
+    });
 
-      DateTimeFormatter Format = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-      TableColumn<Order, String> dateCol = new TableColumn<>("Data");
-      dateCol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getDate().format(Format)));
+    VBox vbox = new VBox(10);
+    vbox.getStyleClass().add("vbox");
 
-      orderTableView.getColumns().addAll(Arrays.asList(idCol, statusCol, totalPriceCol, clientCol, dateCol));
+    VBox.setVgrow(orderTableView, Priority.ALWAYS);
+    vbox.getChildren().addAll(searchField, orderTableView);
 
-      orderTableView.setRowFactory(tv -> {
-      TableRow<Order> row = new TableRow<>();
-      row.setOnMouseClicked(event -> {
-          if (!row.isEmpty() && event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) {
-              Order clickedOrder = row.getItem();
-              showOrderDetailsPopup(clickedOrder);
-          }
-      });
-      return row;
-      });
+    allOrders = FXCollections.observableArrayList(orderService.getAllOrders());
+    refresh();
 
-      VBox.setVgrow(orderTableView, Priority.ALWAYS);
-      vbox.getChildren().addAll(searchField, orderTableView);
+    AnchorPane.setTopAnchor(vbox, 0.0);
+    AnchorPane.setBottomAnchor(vbox, 0.0);
+    AnchorPane.setLeftAnchor(vbox, 0.0);
+    AnchorPane.setRightAnchor(vbox, 0.0);
 
-      refresh();
-
-      AnchorPane.setTopAnchor(vbox, 0.0);
-      AnchorPane.setBottomAnchor(vbox, 0.0);
-      AnchorPane.setLeftAnchor(vbox, 0.0);
-      AnchorPane.setRightAnchor(vbox, 0.0);
-
-      pane.getChildren().add(vbox);
+    pane.getChildren().add(vbox);
     }
 
     private void refresh() {
         allOrders.clear();
         List<Order> orders = orderService.getAllOrders();
+        ordersWithPrice = orderService.findAllOrdersWithPrice();
         allOrders.addAll(orders);
         orderTableView.setItems(allOrders);
     }

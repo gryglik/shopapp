@@ -38,7 +38,7 @@ public class Order {
   @ColumnDefault("'NEW'")
   private OrderStatus status;
 
-  @Column(name = "date", nullable = false)
+  @Column(name = "order_date", nullable = false)
   private LocalDate date;
 
   @ManyToOne

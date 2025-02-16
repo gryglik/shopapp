@@ -2,6 +2,8 @@ package shopapp.service;
 
 import shopapp.model.Order;
 import java.util.List;
+import java.util.Map;
+
 import shopapp.repository.OrderRepository;
 
 public class OrderService {
@@ -22,4 +24,6 @@ public class OrderService {
   public List<Order> getAllOrders() {
     return orderRepository.findAll();
   }
+
+  public Map<Order, Float> findAllOrdersWithPrice() { return orderRepository.findAllOrdersWithPrice(); }
 }
